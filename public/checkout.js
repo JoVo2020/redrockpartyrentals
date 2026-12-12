@@ -343,6 +343,54 @@ function getOrderTotal() {
   return calculateOrderTotals(cart).total;
 }
 
+// Party Rentals OS checkout (Phase 7). The live site uses the production app; every other address (the
+// dev.redrockpartyrentals.com branch deploy, local testing) uses the development app with Stripe test mode.
+const APP_CHECKOUT_URLS = {
+  production: 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/website-checkout',
+  development: 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/website-checkout',
+};
+
+function appCheckoutUrl() {
+  const host = window.location.hostname;
+  const live = host === 'redrockpartyrentals.com' || host === 'www.redrockpartyrentals.com';
+  return live ? APP_CHECKOUT_URLS.production : APP_CHECKOUT_URLS.development;
+}
+
+// Everything the app needs to save the order before payment, in cents. Same data the thank-you page sends to n8n.
+function buildAppCheckoutPayload() {
+  const cart = getCart();
+  const contact = getContactInfo();
+  const address = getAddressInfo();
+  const dropoff = JSON.parse(localStorage.getItem('rrpr_dropoff'));
+  const pickup = JSON.parse(localStorage.getItem('rrpr_pickup'));
+  if (!cart.length || !contact || !address || !dropoff || !pickup) return null;
+
+  const cents = (n) => Math.round((Number(n) || 0) * 100);
+  const formatISO = (d) => new Date(d).toISOString().split('T')[0];
+  const { subtotal, tax, total } = calculateOrderTotals(cart);
+  const notes = getNoteText();
+  const source = localStorage.getItem('Source');
+
+  return {
+    customer: { name: contact.name, email: contact.email, phone: contact.phone || undefined },
+    address: { street: address.street, unit: address.unit || undefined, city: address.city, state: address.state, postal_code: address.zip },
+    dropoff: { date: formatISO(dropoff.dropoffDate), window: dropoff.dropoffWindow || undefined },
+    pickup: { date: formatISO(pickup.pickupDate), window: pickup.pickupWindow || undefined },
+    items: cart.map((item) => ({
+      website_product_id: String(item.product_id || item.id || item.item_id || '') || undefined,
+      name: item.name,
+      quantity: Number(item.qty),
+      unit_price_cents: cents(item.price),
+    })),
+    subtotal_cents: cents(subtotal),
+    delivery_fee_cents: cents(DELIVERY_FEE),
+    tax_cents: cents(tax),
+    total_cents: cents(total),
+    notes: notes || undefined,
+    source: source || undefined,
+  };
+}
+
 async function payNow() {
 	
 	const notesInput = document.getElementById('notes');
@@ -356,19 +404,16 @@ async function payNow() {
 	}
 	
   try {
-    // You should already be calculating this earlier
-    // Stripe expects cents
-    const totalInCents = Math.round(getOrderTotal() * 100);
-    //const totalInCents = Math.round(1 * 100);
-
-    const payload = {
-      amount: totalInCents,
-      order_id: `rrpr_${Date.now()}`, // simple unique ID for now
-      origin: window.location.origin
-    };
+    // Party Rentals OS saves the order details first, then creates the Stripe checkout page (Phase 7). Prices and
+    // totals are still worked out here in the browser, as before; the thank-you page and its n8n call are unchanged.
+    const payload = buildAppCheckoutPayload();
+    if (!payload) {
+      alert('Missing order information. Please refresh and try again.');
+      return;
+    }
 
     const response = await fetch(
-      "/.netlify/functions/create-checkout-session",
+      appCheckoutUrl(),
       {
         method: "POST",
         headers: {
