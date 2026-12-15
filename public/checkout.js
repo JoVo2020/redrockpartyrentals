@@ -391,7 +391,35 @@ function buildAppCheckoutPayload() {
   };
 }
 
+// While payment is being started the Pay button shows a spinner and further taps are ignored, so one booking is sent
+// once. It stays that way until the browser has moved on to Stripe.
+let payInProgress = false;
+
+function setPayBusy(busy) {
+  payInProgress = busy;
+  const btn = document.getElementById('payBtn');
+  if (!btn) return;
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.disabled = busy;
+  btn.setAttribute('aria-busy', String(busy));
+  btn.classList.toggle('is-busy', busy);
+  btn.textContent = busy ? 'Taking you to secure payment…' : btn.dataset.label;
+  if (busy) {
+    const spinner = document.createElement('span');
+    spinner.className = 'pay-spinner';
+    spinner.setAttribute('aria-hidden', 'true');
+    btn.prepend(spinner);
+  }
+}
+
+// Coming back from Stripe with the browser's Back button can show this page exactly as it was left: free the button.
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && payInProgress) setPayBusy(false);
+});
+
 async function payNow() {
+	if (payInProgress) return;
+	setPayBusy(true);
 	
 	const notesInput = document.getElementById('notes');
 
@@ -408,6 +436,7 @@ async function payNow() {
     // totals are still worked out here in the browser, as before; the thank-you page and its n8n call are unchanged.
     const payload = buildAppCheckoutPayload();
     if (!payload) {
+      setPayBusy(false);
       alert('Missing order information. Please refresh and try again.');
       return;
     }
@@ -438,6 +467,7 @@ async function payNow() {
 
   } catch (err) {
     console.error("payNow error:", err);
+    setPayBusy(false);
     alert(
       "We couldn’t start payment. Please refresh the page and try again."
     );
