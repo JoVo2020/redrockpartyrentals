@@ -134,6 +134,25 @@ body { font-size: 16px; }
 #scheduleInfo .cart-row { padding: 0 0 8px 15px !important; }
 .checking-availability-message a, .pay-terms a { color: var(--pop); font-weight: 400; text-underline-offset: 2px; }
 .summary-line.total { font-size: 18px; font-weight: 700; }
+/* Room to breathe on phones */
+@media (max-width: 599px) {
+  .checkout-title { margin-top: 28px; }
+  .accordion-header { min-height: 68px; }
+  .accordion-content { padding-bottom: 22px; }
+  .cart-row { padding: 6px 0; }
+  .checkout-header { margin: 40px 0 18px; }
+  .form-group { margin-bottom: 22px; }
+  .form-group label { margin-bottom: 8px; }
+  #scheduleInfo .cart-row { padding-bottom: 18px !important; line-height: 1.65; }
+  .checking-availability-message { padding: 14px 0; line-height: 1.6; }
+  .pay-terms { margin-top: 26px; line-height: 1.6; }
+  .button-row { margin-top: 30px; }
+  .checkout-container .summary, body > .summary { margin-top: 36px; padding-top: 22px; }
+  .summary-line { padding: 7px 0; }
+  .summary-line.total { margin-top: 10px; padding-top: 16px; }
+  body > .summary { margin-bottom: 40px; }
+}
+
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
 
