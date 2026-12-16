@@ -85,7 +85,7 @@
 	<header>
 	  <nav class="navbar" id="navbar" style="position:static;">
 		<div class="logo">
-		  <a href="index.html"><img src="/images/logo.png" alt="Red Rock Logo" /><span style="color:rgba(0,0,0,.8);">Red Rock Party Rentals</span></a>
+		  <a href="index.html"><img src="/images/logo.webp" alt="Red Rock Logo" /><span style="color:rgba(0,0,0,.8);">Red Rock Party Rentals</span></a>
 		</div>
 		<div style="display:flex;">
 		  <button class="cart-toggle-mobile" aria-label="Open cart" onclick="openCart()"><i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i></button>
@@ -105,8 +105,8 @@
 
 	<div class="tac-hero">
 	  <picture>
-	    <source media="(max-width: 600px)" srcset="/images/headers/tables-and-chairs-1-mobile.png" />
-	    <img src="/images/headers/tables-and-chairs-1.png" alt="Tables and Chairs for Any Occasion" />
+	    <source media="(max-width: 600px)" srcset="/images/headers/tables-and-chairs-1-mobile.webp" />
+	    <img src="/images/headers/tables-and-chairs-1.webp" alt="Tables and Chairs for Any Occasion" />
 	  </picture>
 	</div>
 
@@ -240,7 +240,7 @@
 
 	const viewAllCard = document.createElement("div");
 	viewAllCard.className = "rr-card";
-	viewAllCard.innerHTML = `<a href="/rentals"><img class="rr-card__img" src="/images/headers/view%20all%20rentals%201080x1080.png" /></a><div class="rr-card__body"><div class="rr-card__name">View All Rentals</div><a class="rr-btn-addToCart" href="/rentals" style="display:inline-block;text-decoration:none;">Browse All →</a></div>`;
+	viewAllCard.innerHTML = `<a href="/rentals"><img class="rr-card__img" src="/images/headers/view%20all%20rentals%201080x1080.webp" /></a><div class="rr-card__body"><div class="rr-card__name">View All Rentals</div><a class="rr-btn-addToCart" href="/rentals" style="display:inline-block;text-decoration:none;">Browse All →</a></div>`;
 	document.getElementById("partyExtrasGrid").appendChild(viewAllCard);
 
 	function hasCartItems() { return JSON.parse(localStorage.getItem("cart") || "[]").length > 0; }

@@ -62,7 +62,7 @@ h4 { font-size: 1.5rem; margin-bottom: 1rem; color: #8b0000; font-weight: 400; f
 
 /* Hero Section */
 .hero {
-  background: url('images/hero.jpg') no-repeat center center;
+  background: url('images/hero.webp') no-repeat center center;
   background-size: cover;
   min-height: 480px;
   position: relative; padding-top: 64px;

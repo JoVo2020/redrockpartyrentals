@@ -11,12 +11,12 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion", "tac-rectangular", "tac-cat-tables", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/6ft-table-0.png",
+      "Image": "/images/6ft-table-0.webp",
       "Images": [
-        "https://redrockpartyrentals.com/images/6ft-table-0.png",
-		"https://redrockpartyrentals.com/images/table.jpg",
-        "https://redrockpartyrentals.com/images/6ft-table-2.png",
-		"https://redrockpartyrentals.com/images/6ft-table-1.png"
+        "/images/6ft-table-0.webp",
+		"/images/table.webp",
+        "/images/6ft-table-2.webp",
+		"/images/6ft-table-1.webp"
       ]
     },
 
@@ -30,11 +30,11 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion", "tac-rectangular", "tac-cat-tables", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/8ft-rectangular-table-1.png",
+      "Image": "/images/8ft-rectangular-table-1.webp",
       "Images": [
-        "https://redrockpartyrentals.com/images/8ft-rectangular-table-1.png",
-        "https://redrockpartyrentals.com/images/8ft-rectangular-table-2.png",
-		"https://redrockpartyrentals.com/images/8ft-rectangular-table-3.png"
+        "/images/8ft-rectangular-table-1.webp",
+        "/images/8ft-rectangular-table-2.webp",
+		"/images/8ft-rectangular-table-3.webp"
 		]
     },
 	
@@ -48,8 +48,8 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion", "tac-round", "tac-cat-tables", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/6ft-round-table.png",
-      "Images": ["https://redrockpartyrentals.com/images/6ft-round-table.png"]
+      "Image": "/images/6ft-round-table.webp",
+      "Images": ["/images/6ft-round-table.webp"]
     },
 
 
@@ -64,10 +64,10 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion", "tac-cat-chairs", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/white-folding-chair-0.png",
+      "Image": "/images/white-folding-chair-0.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/chair3.jpg",
-				"https://redrockpartyrentals.com/images/white-folding-chair-0.png"
+				"/images/chair3.webp",
+				"/images/white-folding-chair-0.webp"
 				]
     },
 
@@ -81,10 +81,10 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion", "tac-cat-chairs", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/garden-chair-0.png",
+      "Image": "/images/garden-chair-0.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/garden-chair-main.png",
-				"https://redrockpartyrentals.com/images/garden-chair-0.png"
+				"/images/garden-chair-main.webp",
+				"/images/garden-chair-0.webp"
 				]
     },
 	
@@ -98,8 +98,8 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion", "tac-cocktail", "tac-cat-tables", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/cocktail-table-0.png",
-      "Images": ["https://redrockpartyrentals.com/images/cocktail-table-0.png"]
+      "Image": "/images/cocktail-table-0.webp",
+      "Images": ["/images/cocktail-table-0.webp"]
     },	
 	
     {
@@ -112,8 +112,8 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["tables-and-chairs-for-any-occasion", "tac-cat-chairs", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/bar-stool-0.png",
-      "Images": ["https://redrockpartyrentals.com/images/bar-stool-0.png"]
+      "Image": "/images/bar-stool-0.webp",
+      "Images": ["/images/bar-stool-0.webp"]
     },
     {
       "Item_ID": "Black_Bar_Stool_with_Back",
@@ -125,8 +125,8 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["tables-and-chairs-for-any-occasion", "tac-cat-chairs", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/bar-stool-with-back-0.png",
-      "Images": ["https://redrockpartyrentals.com/images/bar-stool-with-back-0.png"]
+      "Image": "/images/bar-stool-with-back-0.webp",
+      "Images": ["/images/bar-stool-with-back-0.webp"]
     },	
 	
 	{
@@ -139,11 +139,11 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion", "tac-rectangular", "tac-cat-tables", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/6ft-chestnut-table-1.png",
+      "Image": "/images/6ft-chestnut-table-1.webp",
       "Images": [
-        "https://redrockpartyrentals.com/images/6ft-chestnut-table-1.png",
-        "https://redrockpartyrentals.com/images/6ft-chestnut-table-2.png",
-		"https://redrockpartyrentals.com/images/6ft-chestnut-table-4.png"
+        "/images/6ft-chestnut-table-1.webp",
+        "/images/6ft-chestnut-table-2.webp",
+		"/images/6ft-chestnut-table-4.webp"
 		]
     },
 
@@ -160,11 +160,11 @@ window.PRODUCT_DATA = [
       "Category": "Tables And Chairs",
 	  "CategoryPath": "tables-chairs",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion", "tac-cat-chairs", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/chestnut-chair-1.png",
+      "Image": "/images/chestnut-chair-1.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/chestnut-chair-3.png",
-				"https://redrockpartyrentals.com/images/chestnut-chair-1.png",
-				"https://redrockpartyrentals.com/images/chestnut-chair2.png"
+				"/images/chestnut-chair-3.webp",
+				"/images/chestnut-chair-1.webp",
+				"/images/chestnut-chair-2.webp"
 				]
     },
 
@@ -180,8 +180,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/tablecloth-regular.jpg",
-      "Images": ["https://redrockpartyrentals.com/images/tablecloth-regular.jpg"],
+      "Image": "/images/tablecloth-regular.webp",
+      "Images": ["/images/tablecloth-regular.webp"],
       "Sizes": [
         { "Size": "70x120", "Product_ID": "7069036000001145033" },
         { "Size": "96x156", "Product_ID": "7069036000003851009" }
@@ -199,8 +199,8 @@ window.PRODUCT_DATA = [
 	  "CategoryPath": "table-covers",
 	  "category_tags": [],
 	  "HideFromListings": true,
-      "Image": "https://redrockpartyrentals.com/images/white-xl-table-cloth-1.png",
-      "Images": ["https://redrockpartyrentals.com/images/white-xl-table-cloth-1.png"],
+      "Image": "/images/white-xl-table-cloth-1.webp",
+      "Images": ["/images/white-xl-table-cloth-1.webp"],
       "Sizes": [
         { "Size": "70x120", "Product_ID": "7069036000001145033" },
         { "Size": "96x156", "Product_ID": "7069036000003851009" }
@@ -217,8 +217,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/table-cloth-beige.png",
-      "Images": ["https://redrockpartyrentals.com/images/table-cloth-beige.png"]
+      "Image": "/images/table-cloth-beige.webp",
+      "Images": ["/images/table-cloth-beige.webp"]
     },
     {
       "Item_ID": "Cream_Table_Cloth",
@@ -230,8 +230,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/table-cloth-cream.png",
-      "Images": ["https://redrockpartyrentals.com/images/table-cloth-cream.png"]
+      "Image": "/images/table-cloth-cream.webp",
+      "Images": ["/images/table-cloth-cream.webp"]
     },
     {
       "Item_ID": "Sage_Green_Table_Cloth",
@@ -243,8 +243,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/sage-green-table-cloth.png",
-      "Images": ["https://redrockpartyrentals.com/images/sage-green-table-cloth.png"]
+      "Image": "/images/sage-green-table-cloth.webp",
+      "Images": ["/images/sage-green-table-cloth.webp"]
     },
     {
       "Item_ID": "Fitted_Table_Cover",
@@ -256,8 +256,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/tablecloth-fitted.jpg",
-      "Images": ["https://redrockpartyrentals.com/images/tablecloth-fitted.jpg"]
+      "Image": "/images/tablecloth-fitted.webp",
+      "Images": ["/images/tablecloth-fitted.webp"]
     },
 	
     {
@@ -270,8 +270,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-round", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/white-round-table-cloth-1.png",
-      "Images": ["https://redrockpartyrentals.com/images/white-round-table-cloth-1.png"]
+      "Image": "/images/white-round-table-cloth-1.webp",
+      "Images": ["/images/white-round-table-cloth-1.webp"]
     },
 	
     {
@@ -284,8 +284,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-round", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/navy-round-table-cloth-1.png",
-      "Images": ["https://redrockpartyrentals.com/images/navy-round-table-cloth-1.png"]
+      "Image": "/images/navy-round-table-cloth-1.webp",
+      "Images": ["/images/navy-round-table-cloth-1.webp"]
     },
 	
     {
@@ -298,8 +298,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-round", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/black-round-table-cloth-1.png",
-      "Images": ["https://redrockpartyrentals.com/images/black-round-table-cloth-1.png"]
+      "Image": "/images/black-round-table-cloth-1.webp",
+      "Images": ["/images/black-round-table-cloth-1.webp"]
     },
 	
     {
@@ -312,8 +312,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-round", "tac-cat-linens"],
-      "Image": "https://redrockpartyrentals.com/images/ivory-round-table-cloth-1.png",
-      "Images": ["https://redrockpartyrentals.com/images/ivory-round-table-cloth-1.png"]
+      "Image": "/images/ivory-round-table-cloth-1.webp",
+      "Images": ["/images/ivory-round-table-cloth-1.webp"]
     },
 	
     {
@@ -326,8 +326,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-cocktail", "tac-cat-linens", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/cocktail-tablecover-white.jpg",
-      "Images": ["https://redrockpartyrentals.com/images/cocktail-tablecover-white.jpg"]
+      "Image": "/images/cocktail-tablecover-white.webp",
+      "Images": ["/images/cocktail-tablecover-white.webp"]
     },
     {
       "Item_ID": "Fitted_Cocktail_Table_Cover_Black",
@@ -339,8 +339,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-cocktail", "tac-cat-linens", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/cocktail-tablecover-black.jpg",
-      "Images": ["https://redrockpartyrentals.com/images/cocktail-tablecover-black.jpg"]
+      "Image": "/images/cocktail-tablecover-black.webp",
+      "Images": ["/images/cocktail-tablecover-black.webp"]
     },
     {
       "Item_ID": "Fitted_Cocktail_Table_Cover_Pink",
@@ -352,8 +352,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-cocktail", "tac-cat-linens", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/pink-fitted-cocktail-table-cover.png",
-      "Images": ["https://redrockpartyrentals.com/images/pink-fitted-cocktail-table-cover.png"]
+      "Image": "/images/pink-fitted-cocktail-table-cover.webp",
+      "Images": ["/images/pink-fitted-cocktail-table-cover.webp"]
     },
     {
       "Item_ID": "White_Draped_Cocktail_Table_Cover",
@@ -365,8 +365,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Covers",
 	  "CategoryPath": "table-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-cocktail", "tac-cat-linens", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/draped-white-cocktail-table-cover.png",
-      "Images": ["https://redrockpartyrentals.com/images/draped-white-cocktail-table-cover.png"]
+      "Image": "/images/draped-white-cocktail-table-cover.webp",
+      "Images": ["/images/draped-white-cocktail-table-cover.webp"]
     },
     {
       "Item_ID": "Blue_Table_Runner",
@@ -378,8 +378,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Runners",
 	  "CategoryPath": "table-runners",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-round", "tac-cat-linens", "tac-table-runner"],
-      "Image": "https://redrockpartyrentals.com/images/tablerunner-dustyblue.jpg",
-      "Images": ["https://redrockpartyrentals.com/images/tablerunner-dustyblue.jpg"]
+      "Image": "/images/tablerunner-dustyblue.webp",
+      "Images": ["/images/tablerunner-dustyblue.webp"]
     },
     {
       "Item_ID": "Green_Table_Runner",
@@ -391,8 +391,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Runners",
 	  "CategoryPath": "table-runners",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-round", "tac-cat-linens", "tac-table-runner"],
-      "Image": "https://redrockpartyrentals.com/images/tablerunner-sagegreen.png",
-      "Images": ["https://redrockpartyrentals.com/images/tablerunner-sagegreen.png"]
+      "Image": "/images/tablerunner-sagegreen.webp",
+      "Images": ["/images/tablerunner-sagegreen.webp"]
     },
 
     {
@@ -405,8 +405,8 @@ window.PRODUCT_DATA = [
       "Category": "Chair Covers",
 	  "CategoryPath": "chair-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-cat-chairs", "tac-chair-linens"],
-      "Image": "https://redrockpartyrentals.com/images/white-chair-cover.png",
-      "Images": ["https://redrockpartyrentals.com/images/white-chair-cover.png"]
+      "Image": "/images/white-chair-cover.webp",
+      "Images": ["/images/white-chair-cover.webp"]
     },
 
     {
@@ -419,8 +419,8 @@ window.PRODUCT_DATA = [
       "Category": "Chair Covers",
 	  "CategoryPath": "chair-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-cat-chairs", "tac-chair-linens"],
-      "Image": "https://redrockpartyrentals.com/images/purple-chair-sash.png",
-      "Images": ["https://redrockpartyrentals.com/images/purple-chair-sash.png"]
+      "Image": "/images/purple-chair-sash.webp",
+      "Images": ["/images/purple-chair-sash.webp"]
     },
 	
     {
@@ -433,12 +433,12 @@ window.PRODUCT_DATA = [
       "Category": "Chair Covers",
 	  "CategoryPath": "chair-covers",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-cat-chairs", "tac-chair-linens"],
-      "Image": "https://redrockpartyrentals.com/images/gold-chair-sash-1.png",
+      "Image": "/images/gold-chair-sash-1.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/gold-chair-sash-1.png",
-				"https://redrockpartyrentals.com/images/gold-chair-sash-2.png",
-				"https://redrockpartyrentals.com/images/gold-chair-sash-3.png",
-				"https://redrockpartyrentals.com/images/gold-chair-sash-4.png"
+				"/images/gold-chair-sash-1.webp",
+				"/images/gold-chair-sash-2.webp",
+				"/images/gold-chair-sash-3.webp",
+				"/images/gold-chair-sash-4.webp"
 				]
     },
 
@@ -452,8 +452,8 @@ window.PRODUCT_DATA = [
       "Category": "Games",
 	  "CategoryPath": "games",
 	  "category_tags": ["party-games", "tables-and-chairs-for-any-occasion-extras", "tac-cat-games"],
-      "Image": "https://redrockpartyrentals.com/images/GiantConnect4.jpg",
-      "Images": ["https://redrockpartyrentals.com/images/GiantConnect4.jpg"]
+      "Image": "/images/GiantConnect4.webp",
+      "Images": ["/images/GiantConnect4.webp"]
     },
     {
       "Item_ID": "Corn_Hole_Game",
@@ -465,8 +465,8 @@ window.PRODUCT_DATA = [
       "Category": "Games",
 	  "CategoryPath": "games",
 	  "category_tags": ["beat-the-heat-extras", "party-games", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion-extras", "tac-cat-games"],
-      "Image": "https://redrockpartyrentals.com/images/Cornhole.jpg",
-      "Images": ["https://redrockpartyrentals.com/images/Cornhole.jpg"]
+      "Image": "/images/Cornhole.webp",
+      "Images": ["/images/Cornhole.webp"]
     },
 	
     {
@@ -479,8 +479,8 @@ window.PRODUCT_DATA = [
       "Category": "Games",
 	  "CategoryPath": "games",
 	  "category_tags": ["beat-the-heat-extras", "party-games", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion-extras", "tac-cat-games"],
-      "Image": "https://redrockpartyrentals.com/images/beer-pong-0.png",
-      "Images": ["https://redrockpartyrentals.com/images/beer-pong-0.png"]
+      "Image": "/images/beer-pong-0.webp",
+      "Images": ["/images/beer-pong-0.webp"]
     },
 
     {
@@ -493,9 +493,9 @@ window.PRODUCT_DATA = [
       "Category": "Games",
 	  "CategoryPath": "games",
 	  "category_tags": ["party-games", "tables-and-chairs-for-any-occasion-extras", "tac-cat-games"],
-      "Image": "https://redrockpartyrentals.com/images/guess-who-1.png",
-      "Images": ["https://redrockpartyrentals.com/images/guess-who-1.png",
-				"https://redrockpartyrentals.com/images/guess-who-0.png"]
+      "Image": "/images/guess-who-1.webp",
+      "Images": ["/images/guess-who-1.webp",
+				"/images/guess-who-0.webp"]
     },
 	
     {
@@ -508,8 +508,8 @@ window.PRODUCT_DATA = [
       "Category": "Games",
 	  "CategoryPath": "games",
 	  "category_tags": ["party-games", "tables-and-chairs-for-any-occasion-extras", "tac-cat-games"],
-      "Image": "https://redrockpartyrentals.com/images/legos-1.png",
-      "Images": ["https://redrockpartyrentals.com/images/legos-1.png"]
+      "Image": "/images/legos-1.webp",
+      "Images": ["/images/legos-1.webp"]
     },
 	
     {
@@ -535,8 +535,8 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion-extras", "tac-cat-extras", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/popcorn-machine-1.png",
-      "Images": ["https://redrockpartyrentals.com/images/popcorn-machine-1.png"]
+      "Image": "/images/popcorn-machine-1.webp",
+      "Images": ["/images/popcorn-machine-1.webp"]
     },
 
     {
@@ -549,11 +549,11 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["Other", "beat-the-heat", "party-games-extras"],
-      "Image": "https://redrockpartyrentals.com/images/mist-fan-4.png",
+      "Image": "/images/mist-fan-4.webp",
       "Images": [
-		"https://redrockpartyrentals.com/images/mist-fan-4.png",
-		"https://redrockpartyrentals.com/images/mist-fan-main.png",
-		"https://redrockpartyrentals.com/images/mist-fan-2.png"
+		"/images/mist-fan-4.webp",
+		"/images/mist-fan-main.webp",
+		"/images/mist-fan-2.webp"
 		]
     },
 
@@ -567,8 +567,8 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["Other", "beat-the-heat"],
-      "Image": "https://redrockpartyrentals.com/images/fan-main.png",
-      "Images": ["https://redrockpartyrentals.com/images/fan-main.png"]
+      "Image": "/images/fan-main.webp",
+      "Images": ["/images/fan-main.webp"]
     },
 	
     {
@@ -581,8 +581,8 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["beat-the-heat", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion-extras", "tac-cat-extras", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/StandingCooler.jpg",
-      "Images": ["https://redrockpartyrentals.com/images/StandingCooler.jpg"]
+      "Image": "/images/StandingCooler.webp",
+      "Images": ["/images/StandingCooler.webp"]
     },
 	
     {
@@ -595,11 +595,11 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion-extras", "tac-cat-extras", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/speaker-1.png",
+      "Image": "/images/speaker-1.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/speaker-1.png",
-				"https://redrockpartyrentals.com/images/speaker-2.png",
-				"https://redrockpartyrentals.com/images/speaker-3.png"
+				"/images/speaker-1.webp",
+				"/images/speaker-2.webp",
+				"/images/speaker-3.webp"
 				]
     },	
 	
@@ -613,11 +613,11 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["beat-the-heat-extras", "party-games-extras", "outdoor-heaters-extras", "tables-and-chairs-for-any-occasion-extras", "tac-cat-extras", "cocktail-party-extras"],
-      "Image": "https://redrockpartyrentals.com/images/monster-speaker-1.png",
+      "Image": "/images/monster-speaker-1.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/monster-speaker-3.png",
-				"https://redrockpartyrentals.com/images/monster-speaker-1.png",
-				"https://redrockpartyrentals.com/images/monster-speaker-2.png"
+				"/images/monster-speaker-3.webp",
+				"/images/monster-speaker-1.webp",
+				"/images/monster-speaker-2.webp"
 				]
     },	
 	
@@ -631,12 +631,12 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["party-games-extras", "outdoor-heaters", "tables-and-chairs-for-any-occasion-extras", "tac-cat-extras", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/heater-1.png",
+      "Image": "/images/heater-1.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/heater-2.png",
-				"https://redrockpartyrentals.com/images/heater-1.png",
-				"https://redrockpartyrentals.com/images/heater-3.png",
-				"https://redrockpartyrentals.com/images/heater-4.png"
+				"/images/heater-2.webp",
+				"/images/heater-1.webp",
+				"/images/heater-3.webp",
+				"/images/heater-4.webp"
 				]
     },	
 
@@ -650,9 +650,9 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["party-games-extras", "outdoor-heaters", "tables-and-chairs-for-any-occasion-extras", "tac-cat-extras", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/small-fire-pit-1.png",
+      "Image": "/images/small-fire-pit-1.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/small-fire-pit-1.png",
+				"/images/small-fire-pit-1.webp",
 				]
     },	
 
@@ -666,9 +666,9 @@ window.PRODUCT_DATA = [
       "Category": "Other",
 	  "CategoryPath": "party-essentials",
 	  "category_tags": ["party-games-extras", "outdoor-heaters", "tables-and-chairs-for-any-occasion-extras", "tac-cat-extras", "cocktail-party"],
-      "Image": "https://redrockpartyrentals.com/images/oval-fire-pit-1.png",
+      "Image": "/images/oval-fire-pit-1.webp",
       "Images": [
-				"https://redrockpartyrentals.com/images/oval-fire-pit-1.png",
+				"/images/oval-fire-pit-1.webp",
 				]
     },	
 
@@ -684,8 +684,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Runners",
 	  "CategoryPath": "table-runners",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-round", "tac-cat-linens", "tac-table-runner"],
-      "Image": "https://redrockpartyrentals.com/images/tablerunner-lightpink.png",
-      "Images": ["https://redrockpartyrentals.com/images/tablerunner-lightpink.png"]
+      "Image": "/images/tablerunner-lightpink.webp",
+      "Images": ["/images/tablerunner-lightpink.webp"]
     },
     {
       "Item_ID": "Beige_Table_Runner",
@@ -697,8 +697,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Runners",
 	  "CategoryPath": "table-runners",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-round", "tac-cat-linens", "tac-table-runner"],
-      "Image": "https://redrockpartyrentals.com/images/tablerunner-beige.png",
-      "Images": ["https://redrockpartyrentals.com/images/tablerunner-beige.png"]
+      "Image": "/images/tablerunner-beige.webp",
+      "Images": ["/images/tablerunner-beige.webp"]
     },
     {
       "Item_ID": "Orange_Table_Runner",
@@ -710,8 +710,8 @@ window.PRODUCT_DATA = [
       "Category": "Table Runners",
 	  "CategoryPath": "table-runners",
 	  "category_tags": ["tables-and-chairs-for-any-occasion-linens", "tac-rectangular", "tac-round", "tac-cat-linens", "tac-table-runner"],
-      "Image": "https://redrockpartyrentals.com/images/tablerunner-dustyorange.png",
-      "Images": ["https://redrockpartyrentals.com/images/tablerunner-dustyorange.png"]
+      "Image": "/images/tablerunner-dustyorange.webp",
+      "Images": ["/images/tablerunner-dustyorange.webp"]
     },
     {
       "Item_ID": "Tetris_Game",
@@ -723,11 +723,11 @@ window.PRODUCT_DATA = [
       "Category": "Games",
 	  "CategoryPath": "games",
 	  "category_tags": ["party-games", "tables-and-chairs-for-any-occasion-extras", "tac-cat-games"],
-      "Image": "https://redrockpartyrentals.com/images/tetris-0.png",
-      "Images": ["https://redrockpartyrentals.com/images/tetris-0.png",
-				"https://redrockpartyrentals.com/images/tetris-1.png",
-				"https://redrockpartyrentals.com/images/tetris-2.png",
-				"https://redrockpartyrentals.com/images/tetris-3.png"]
+      "Image": "/images/tetris-0.webp",
+      "Images": ["/images/tetris-0.webp",
+				"/images/tetris-1.webp",
+				"/images/tetris-2.webp",
+				"/images/tetris-3.webp"]
     },
     {
       "Item_ID": "Marquee_BABY",
@@ -738,8 +738,8 @@ window.PRODUCT_DATA = [
       "Rental Price": 150,
       "Category": "Marquee Letters",
 	  "CategoryPath": "marquee-letters",
-      "Image": "https://redrockpartyrentals.com/images/marquee-BABY.png",
-      "Images": ["https://redrockpartyrentals.com/images/marquee-BABY.png"]
+      "Image": "/images/Marquee-BABY.webp",
+      "Images": ["/images/Marquee-BABY.webp"]
     },
     {
       "Item_ID": "Marquee_GIRL",
@@ -750,8 +750,8 @@ window.PRODUCT_DATA = [
       "Rental Price": 150,
       "Category": "Marquee Letters",
 	  "CategoryPath": "marquee-letters",
-      "Image": "https://redrockpartyrentals.com/images/marquee-GIRL.png",
-      "Images": ["https://redrockpartyrentals.com/images/marquee-GIRL.png"]
+      "Image": "/images/Marquee-GIRL.webp",
+      "Images": ["/images/Marquee-GIRL.webp"]
     },
     {
       "Item_ID": "Marquee_BOY",
@@ -762,8 +762,8 @@ window.PRODUCT_DATA = [
       "Rental Price": 125,
       "Category": "Marquee Letters",
 	  "CategoryPath": "marquee-letters",
-      "Image": "https://redrockpartyrentals.com/images/marquee-BOY.png",
-      "Images": ["https://redrockpartyrentals.com/images/marquee-BOY.png"]
+      "Image": "/images/Marquee-BOY.webp",
+      "Images": ["/images/Marquee-BOY.webp"]
     },
     {
       "Item_ID": "Marquee_GRAD",
@@ -774,8 +774,8 @@ window.PRODUCT_DATA = [
       "Rental Price": 150,
       "Category": "Marquee Letters",
 	  "CategoryPath": "marquee-letters",
-      "Image": "https://redrockpartyrentals.com/images/marquee-GRAD.png",
-      "Images": ["https://redrockpartyrentals.com/images/marquee-GRAD.png"]
+      "Image": "/images/Marquee-GRAD.webp",
+      "Images": ["/images/Marquee-GRAD.webp"]
     },
     {
       "Item_ID": "Marquee_LOVE",
@@ -786,8 +786,8 @@ window.PRODUCT_DATA = [
       "Rental Price": 150,
       "Category": "Marquee Letters",
 	  "CategoryPath": "marquee-letters",
-      "Image": "https://redrockpartyrentals.com/images/marquee-LOVE.png",
-      "Images": ["https://redrockpartyrentals.com/images/marquee-LOVE.png"]
+      "Image": "/images/Marquee-LOVE.webp",
+      "Images": ["/images/Marquee-LOVE.webp"]
     },
     {
       "Item_ID": "Marquee_XV",
@@ -798,7 +798,7 @@ window.PRODUCT_DATA = [
       "Rental Price": 100,
       "Category": "Marquee Letters",
 	  "CategoryPath": "marquee-letters",
-      "Image": "https://redrockpartyrentals.com/images/marquee-XV.png",
-      "Images": ["https://redrockpartyrentals.com/images/marquee-XV.png"]
+      "Image": "/images/Marquee-XV.webp",
+      "Images": ["/images/Marquee-XV.webp"]
     }
 ];
