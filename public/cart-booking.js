@@ -1,4 +1,11 @@
 (function () {
+
+  // '2027-02-25' as a local date. The calendars show month/day/year, so given the text itself they
+  // misread it (month "20") and always landed on August 7, 2027.
+  function calendarDate(iso) {
+    var p = iso.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
   if (!document.getElementById('cart-booking-info')) return;
 
   // ── Cart-local helpers ──────────────────────────────────────────────────────
@@ -177,8 +184,8 @@
     if (iso === previousDate && storedDropoff && storedPickup) {
       var fp1 = document.getElementById('dateStart');
       var fp2 = document.getElementById('dateStart2');
-      if (fp1 && fp1._flatpickr) fp1._flatpickr.setDate(iso, false);
-      if (fp2 && fp2._flatpickr) fp2._flatpickr.setDate(iso, false);
+      if (fp1 && fp1._flatpickr) fp1._flatpickr.setDate(calendarDate(iso), false);
+      if (fp2 && fp2._flatpickr) fp2._flatpickr.setDate(calendarDate(iso), false);
       document.getElementById('cartDateEdit').style.display = 'none';
       document.getElementById('cartDateRow').style.display  = 'flex';
       refreshCartBookingInfo();
@@ -193,8 +200,8 @@
     // Sync both flatpickr inputs (false = don't re-fire onChange)
     var fp1 = document.getElementById('dateStart');
     var fp2 = document.getElementById('dateStart2');
-    if (fp1 && fp1._flatpickr) fp1._flatpickr.setDate(iso, false);
-    if (fp2 && fp2._flatpickr) fp2._flatpickr.setDate(iso, false);
+    if (fp1 && fp1._flatpickr) fp1._flatpickr.setDate(calendarDate(iso), false);
+    if (fp2 && fp2._flatpickr) fp2._flatpickr.setDate(calendarDate(iso), false);
 
     // Collapse date edit form
     document.getElementById('cartDateEdit').style.display = 'none';
@@ -360,7 +367,7 @@
     if (storedDate) {
       var fp2 = document.getElementById('dateStart2');
       if (fp2 && fp2._flatpickr) {
-        fp2._flatpickr.setDate(storedDate, false);
+        fp2._flatpickr.setDate(calendarDate(storedDate), false);
       }
     }
 
