@@ -382,7 +382,12 @@ window.RR = (function () {
     button.disabled = status.inCart;
     button.textContent = status.inCart ? 'In your order' : isShort ? 'Add what is free' : `Add for ${money(status.price)}`;
     button.setAttribute('aria-label', `${button.textContent}: ${set.name}`);
-    button.onclick = () => addSet(set, { takeWhatIsFree: isShort });
+    button.onclick = () => {
+      if (addSet(set, { takeWhatIsFree: isShort })) return;
+      // The stock changed since this was drawn: show what is left and say why nothing was added
+      sync();
+      announce(`${set.name} was not added. ${shortText(setStatus(set))}`);
+    };
   }
 
   // /book?set=party-24, from the homepage: add it once the stock for the dates is known
