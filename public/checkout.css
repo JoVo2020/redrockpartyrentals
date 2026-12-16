@@ -134,6 +134,9 @@ body { font-size: 16px; }
 #scheduleInfo .cart-row { padding: 0 0 8px 15px !important; }
 .checking-availability-message a, .pay-terms a { color: var(--pop); font-weight: 400; text-underline-offset: 2px; }
 .summary-line.total { font-size: 18px; font-weight: 700; }
+.special-times { margin-left: 15px; } /* lines up with the times above it */
+.special-times strong { color: var(--ink); }
+
 /* Room to breathe on phones */
 @media (max-width: 599px) {
   .checkout-title { margin-top: 28px; }
