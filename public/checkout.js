@@ -388,7 +388,21 @@ function buildAppCheckoutPayload() {
     total_cents: cents(total),
     notes: notes || undefined,
     source: source || undefined,
+    check_stock: true, // look at the stock once more before payment
   };
+}
+
+// Something in the cart was just booked by someone else: say what, then go back to the cart, which asks for fresh numbers
+// and lowers the quantities.
+function handleNotEnoughStock(items) {
+  const lines = (items || []).map((i) => i.available > 0
+    ? `• ${i.name}: only ${i.available} left (you have ${i.needed})`
+    : `• ${i.name}: none left`);
+  alert(`Sorry, some items were just booked by someone else:\n\n${lines.join('\n')}\n\nYou haven’t been charged. We’ll take you back to your cart to update your order.`);
+  const state = JSON.parse(localStorage.getItem('rrpr_availability_state') || 'null');
+  if (state) localStorage.setItem('rrpr_availability_state', JSON.stringify({ ...state, checkedAt: null }));
+  const eventDate = JSON.parse(localStorage.getItem('rrpr_event_date') || 'null') || state?.event_date;
+  window.location.href = eventDate ? `/book?date=${eventDate}` : '/book';
 }
 
 // While payment is being started the Pay button shows a spinner and further taps are ignored, so one booking is sent
@@ -451,6 +465,15 @@ async function payNow() {
         body: JSON.stringify(payload)
       }
     );
+
+    if (response.status === 409) {
+      const refusal = await response.json().catch(() => null);
+      if (refusal?.error === 'not_enough_stock') {
+        setPayBusy(false);
+        handleNotEnoughStock(refusal.items);
+        return;
+      }
+    }
 
     if (!response.ok) {
       throw new Error(`Checkout session failed: ${response.status}`);

@@ -11,8 +11,12 @@ window.AvailabilityService = (function () {
   const STORAGE_KEY = 'rrpr_availability_state';
   const CACHE_TTL_MINUTES = 20;
 
-  const AVAILABILITY_ENDPOINT =
-	'https://script.google.com/macros/s/AKfycbwiQbTdtwT0VtIIxGVDnu1IP9q6JXnL6zIhWe7wsnM2O9laf4OProuyfzi9PafriDEoUw/exec?action=availability';
+  // Party Rentals OS (Phase 7): what is left comes from the app. The live site asks the production app, every other
+  // address the development app, as the Pay button does. It replaced the Google Sheet's link and answers in the same form.
+  const LIVE_SITE = ['redrockpartyrentals.com', 'www.redrockpartyrentals.com'].includes(window.location.hostname);
+  const AVAILABILITY_ENDPOINT = LIVE_SITE
+    ? 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/website-availability'
+    : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/website-availability';
 
 
   let inflightPromise = null;
@@ -186,7 +190,7 @@ window.AvailabilityService = (function () {
     if (inflightPromise && inflightKey === key) return inflightPromise;
 
     const url =
-      `${AVAILABILITY_ENDPOINT}&start_date=${start}&end_date=${end}`;
+      `${AVAILABILITY_ENDPOINT}?start_date=${start}&end_date=${end}`;
 
     inflightKey = key;
     const promise = fetch(url)
