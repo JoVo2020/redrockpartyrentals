@@ -191,6 +191,12 @@ legend { font-weight: 700; font-size: 19px; margin-bottom: 8px; }
 .time-option-card:has(:focus-visible) { outline: 3px solid var(--pop); outline-offset: 2px; }
 .time-option-card input:focus-visible { outline: none; }
 
+/* One quiet line where times are chosen, and by the notes */
+.special-times { font-size: 15px; color: var(--mute); }
+.special-times a { display: inline-block; padding: 11px 9px; margin: -11px -9px; font-weight: 600; color: var(--pop); }
+.dates .special-times { margin-bottom: 16px; }
+.co-notes .special-times { margin-top: 10px; }
+
 /* ---------- Order page ---------- */
 .order { display: grid; gap: 0; padding-block: 22px 0; }
 .order h1 { margin-bottom: 14px; }
