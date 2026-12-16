@@ -1,114 +1,104 @@
 /* ------------------------------------------------------------------
-   brand.css: the visual guide, loaded last on every page.
+   brand.css: gives the rental, event and booking pages the homepage's look.
    Lettering, colors and banners only. Layout stays in the other files.
-   Deep red #8B0000, espresso #1A1210, brass #BD995C, sand #F5EBDE, white.
-   Headlines: bold Georgia, one phrase in deep red italics. Everything else: Arial.
+   The values are the ones in index.html. The homepage does not load this file.
 ------------------------------------------------------------------- */
-:root, .info-page {
+.brand-page {
   --crimson: #8b0000;
-  --crimson-pale: #f5ebde;
+  --crimson-pale: #f9f0f0;
   --ink: #1a1210;
-  --muted: #5c524d;
-  --border: #e3d8cb;
-  --warm-white: #fff;
-  --gold: #bd995c;
-  --gold-text: #8b0000;
-  --off-white: #fbf7f1;
+  --muted: #6b6460;
+  --border: #e8e0da;
+  --warm-white: #fdfaf8;
+  --gold: #c9a96e;
+  --off-white: #fff;
   --red: #8b0000;
-  --red-hover: #6e0000;
-  /* checkout pages */
-  --display: Georgia, 'Times New Roman', serif;
-  --display-weight: 700;
-  --mute: #5c524d;
-  --line: #e3d8cb;
-  --act-2: #6e0000;
-  --r: 4px;
-  --rf: 4px;
+  --red-hover: #a01010;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  height: auto;
+  min-height: 100%;
+  font-family: var(--font-body);
+  background: var(--warm-white);
+  color: var(--ink);
 }
-html, body { font-family: Arial, Helvetica, sans-serif; color: #1a1210; }
-.rr-card, button, input, select, textarea { font-family: Arial, Helvetica, sans-serif; }
+.brand-page :is(button, input, select, textarea, .rr-card, .flatpickr-input) { font-family: var(--font-body); }
 
 /* ---------- Headlines ---------- */
-h1, h2, h3, .category-header, .product-title, .sl-question, .section-title, .hero-h1, .cta-title,
-.product-name, .step-title, .step-number, .hero-stat-number, .site-footer__brand,
-.info-hero h1, .info-main h2,
-[class$="-section-head"], [class$="-final-cta"] h2 {
-  font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -.02em; color: #1a1210;
+.brand-page :is(.banner h1, .category-header, .product-title, .sl-question, .booking :is(h2, h3), [class$="-section-head"], [class$="-final-cta"] h2) {
+  font-family: var(--font-display); font-weight: 300; letter-spacing: 0; line-height: 1.1; color: var(--ink); text-shadow: none; text-wrap: balance;
 }
-h1 em, h2 em, .section-title em, .hero-h1 em { font-style: italic; color: #8b0000; }
-.cta-title, .site-footer__brand, [class$="-final-cta"] h2 { color: #fff; }
-.cta-title em { color: #bd995c; }
-.info-main h3 { font-weight: 700; }
+.brand-page .category-header { font-size: clamp(38px, 4vw, 52px); }
+.brand-page .product-title { font-size: clamp(36px, 3.6vw, 46px); }
+.brand-page .booking :is(h2, h3) { font-size: clamp(34px, 3.5vw, 46px); }
+.brand-page .sl-question { font-size: 36px; font-weight: 400; }
+.brand-page [class$="-section-head"] { font-size: clamp(32px, 3.5vw, 46px); margin-bottom: 8px; }
+.brand-page [class$="-final-cta"] h2 { font-size: clamp(34px, 3.5vw, 48px); color: #fff; }
 
-/* Bold Georgia runs wider than the old lettering, so these are a step smaller */
-.hero-h1 { font-size: clamp(42px, 4.6vw, 64px); line-height: 1.05; }
-.section-title { font-size: clamp(31px, 3.1vw, 44px); }
-.cta-title { font-size: clamp(31px, 3.1vw, 46px); }
-.step-title { font-size: 23px; }
-.product-name { font-size: 21px; }
-.step-number { font-size: 54px; color: #bd995c; }
-.hero-stat-number { font-size: 36px; color: #8b0000; }
-.info-hero h1 { font-size: clamp(36px, 5vw, 54px); }
-.info-main h2 { font-size: 27px; }
-.review-text, .about-review p { font-weight: 400; font-size: 17px; }
-.category-header { font-size: 36px; line-height: 1.15; }
-.product-title { font-size: 34px; line-height: 1.15; }
-[class$="-section-head"], .info-hero h1, .info-main h2 { line-height: 1.2; text-wrap: balance; }
-
-/* ---------- Small labels ---------- */
-.eyebrow-text, .section-eyebrow, .info-eyebrow, .booking-card-label { color: #8b0000; font-weight: 700; }
-.cta-eyebrow { font-weight: 700; }
-.eyebrow-line { background: #8b0000; }
-.hero-sub, .product-price, .step-desc, .cta-desc { font-weight: 400; }
-.product-card .product-price { font-size: 15px; }
-.cta-desc, .contact-alt { color: rgba(255,255,255,.75); }
-
-/* ---------- Banners: words on white, photo beside them ---------- */
-.banner { display: grid; grid-template-columns: 1fr 1fr; background: #fff; }
-.banner-text { align-self: center; padding: 40px 56px 40px 80px; }
-.banner h1 { font-size: clamp(38px, 4.6vw, 64px); line-height: 1.05; margin: 0; text-shadow: none; }
-.banner h1 em { display: inline-block; text-wrap: balance; }
-.banner p { max-width: 25em; margin-top: 20px; font-size: 17px; line-height: 1.5; color: #1a1210; }
-.banner img { display: block; width: 100%; height: 460px; object-fit: cover; }
-.info-hero { background: #f5ebde; }
-[class$="-temp-bar"] { background: #8b0000; font-weight: 700; }
+/* ---------- Banners: like the top of the homepage ---------- */
+.banner { display: grid; grid-template-columns: 1fr 1fr; background: var(--warm-white); }
+.banner-text { align-self: center; padding: 40px 60px 40px 80px; }
+.brand-page .banner h1 { font-size: clamp(46px, 5.5vw, 78px); line-height: 1.04; margin: 0; }
+.banner h1 em { display: inline-block; font-style: italic; color: var(--crimson); }
+.banner p { max-width: 400px; margin-top: 22px; font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+.banner img { display: block; width: 100%; height: 480px; object-fit: cover; }
+/* The strip above a banner matches the dark strip on the homepage */
+.brand-page [class$="-temp-bar"] { background: var(--ink); color: rgba(255,255,255,.8); font-size: 13px; letter-spacing: .04em; text-transform: none; padding: 12px 20px; }
 @media (max-width: 900px) {
   .banner { grid-template-columns: 1fr; }
   .banner img { order: -1; height: 300px; }
-  .banner-text { padding: 32px 28px 12px; }
+  .banner-text { padding: 40px 28px 16px; }
 }
 
-/* ---------- Buttons and fields ---------- */
-.btn-book, .btn-cta-submit, .info-btn, .sl-next-btn, .bk-cart-bar-btn, .btn-primary, .checkout-btn,
-.continue-btn, [class$="-final-cta-btn"] {
-  font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none;
-  border-radius: 4px;
+/* ---------- Buttons ---------- */
+.brand-page :is(.sl-next-btn, .bk-cart-bar-btn, .btn-primary, #RentalPageBookNowBtn) {
+  background: var(--crimson); color: #fff; border: 0; border-radius: 0;
+  font-size: 14px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: 18px 26px;
 }
-.btn-book, .info-btn, .sl-next-btn, .bk-cart-bar-btn, .btn-primary, .checkout-btn, .continue-btn, [class$="-final-cta-btn"] { background: #8b0000; color: #fff; }
-.btn-book:hover, .info-btn:hover, .sl-next-btn:hover, .bk-cart-bar-btn:hover, .btn-primary:hover,
-.checkout-btn:hover, .continue-btn:hover, [class$="-final-cta-btn"]:hover { background: #6e0000; }
-.rr-btn-addToCart { border: 1px solid #8b0000; border-radius: 4px; color: #8b0000; font-weight: 700; }
-#RentalPageBookNowBtn { border: 0; font-size: 16px; font-weight: 700; letter-spacing: 0; }
-.back-btn, .back-btn2 { border-radius: 4px; }
-.input-group, .booking-card, .hero-stat-bubble, .cta-input, .dropdown-wrapper, .time-option-card, .contact-form input, .contact-form textarea,
-.review-card, .about-review, .step-card, .cart-item, .cart-qty, .size-option, .order-summary, .bk-cart-bar { border-radius: 4px; }
-.section-link { font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 15px; }
+.brand-page :is(.sl-next-btn, .bk-cart-bar-btn, .btn-primary, #RentalPageBookNowBtn):hover { background: #a01010; }
+.brand-page .rr-btn-addToCart {
+  background: #fff; color: var(--crimson); border: 1px solid var(--crimson); border-radius: 0;
+  font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: 12px 14px; margin-top: 8px;
+}
+.brand-page .rr-btn-addToCart:hover { background: var(--crimson); color: #fff; }
+.brand-page [class$="-final-cta-btn"] {
+  background: var(--gold); color: var(--ink); border-radius: 0;
+  font-size: 14px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: 18px 28px;
+}
+.brand-page [class$="-final-cta-btn"]:hover { background: var(--gold); opacity: .88; }
 
-/* ---------- Text colors ---------- */
-.rr-card__name, .rr-card__price, .product-wrapper .product-price, .inventory-item p, .cart-item-info-name, .cart-summary,
-.cart-price, .cart-item-total, .time-option-card__date, .sl-ctx-body, .cart-info-value { color: #1a1210; }
-.accordion-header { color: #1a1210; -webkit-text-fill-color: #1a1210; }
-[class$="-section-sub"], .time-option-card__day, .time-option-card__window { color: #5c524d; }
+/* ---------- Items ---------- */
+.brand-page .rr-card__name { font-size: 18px; line-height: 1.3; color: var(--ink); }
+.brand-page .rr-card__body { padding: 10px 10px 16px; }
+.brand-page .product-wrapper .product-price { font-family: var(--font-body); font-size: 22px; font-weight: 400; color: var(--muted); }
+.brand-page .product-wrapper p { color: var(--muted); }
+.brand-page .accordion { gap: 0; }
+.brand-page .accordion-header { font-family: var(--font-display); font-size: 27px; font-weight: 400; color: var(--ink); -webkit-text-fill-color: var(--ink); background: none; border-bottom: 1px solid var(--border); }
+.brand-page .accordion-icon { font-family: var(--font-body); color: var(--crimson); -webkit-text-fill-color: var(--crimson); }
+.brand-page .accordion-header:hover { background: none; color: var(--crimson); -webkit-text-fill-color: var(--crimson); }
 
-/* ---------- Sand instead of pinks and grays ---------- */
-.time-option-card:has(input:checked), .time-option-card:has(input:checked):hover { background: #fbf7f1; }
-[class$="-extras-section"] { background: #f5ebde; }
-[class$="-proof"] { background: #fff; border-color: #e3d8cb; }
-[class$="-final-cta"] { background: #1a1210; }
-[class$="-final-cta"] p { color: rgba(255,255,255,.75); }
-.cart-scroll-area, .cart-scroll-area .cart-items { background-color: #fbf7f1; }
-#cart-booking-info { background: #f5ebde !important; border-bottom-color: #e3d8cb !important; }
-.tac-extras-section .accordion-item { border-color: #e3d8cb; border-radius: 4px; box-shadow: none; }
-.tac-extras-section .accordion-header { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: #1a1210; }
-.tac-extras-section .accordion-header:hover, .tac-extras-section .accordion-item.open .accordion-header { background: #fbf7f1; }
-.cart-item-info { color: #8b0000; } /* the availability note under each item */
+/* ---------- Event pages ---------- */
+.brand-page [class$="-section-sub"] { color: var(--muted); font-size: 15px; font-weight: 300; }
+.brand-page [class$="-extras-section"] { background: var(--crimson-pale); }
+.brand-page [class$="-divider"] { display: none; }
+.brand-page [class$="-extras-section"] > [class$="-section-head"] { margin-top: 0; padding-top: 48px; }
+.brand-page .tac-extras-section .accordion-item { background: #fff; border: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+.brand-page .tac-extras-section .accordion-header { font-family: var(--font-display); font-size: 25px; border-left: 0; border-bottom: 0; }
+.brand-page .tac-extras-section :is(.accordion-header:hover, .accordion-item.open .accordion-header) { background: #fff; }
+.brand-page .tac-extras-section .accordion-icon { border-color: var(--crimson); color: var(--crimson); }
+.brand-page [class$="-proof"] { background: var(--warm-white); border-color: var(--border); padding-block: 40px; }
+.brand-page [class$="-proof-text"] strong { color: var(--ink); font-weight: 500; }
+.brand-page [class$="-proof-text"] span { color: var(--muted); }
+.brand-page [class$="-final-cta"] { background: var(--ink); padding-block: 64px; }
+.brand-page [class$="-final-cta"] p { color: rgba(255,255,255,.65); font-weight: 300; }
+
+/* ---------- Booking steps ---------- */
+.brand-page .sl-subtext { font-size: 15px; font-weight: 300; }
+.brand-page .time-option-card { border-width: 1px; border-color: var(--border); }
+.brand-page .time-option-card:has(input:checked) { border-color: var(--crimson); background: var(--crimson-pale); box-shadow: inset 0 0 0 1px var(--crimson); }
+.brand-page .time-option-card:is(:hover, :has(input:checked):hover) { background: var(--crimson-pale); }
+.brand-page :is(.time-option-card__date, .time-option-card:has(input:checked) .time-option-card__date) { color: var(--ink); font-weight: 500; }
+.brand-page :is(.time-option-card__day, .time-option-card__window, .time-option-card:has(input:checked) .time-option-card__window) { color: var(--muted); }
+.brand-page .dropdown-wrapper { border-color: var(--border); box-shadow: none; }
+.brand-page .cart-item-info { color: #8b0000; } /* the availability note under each item, as on the homepage */

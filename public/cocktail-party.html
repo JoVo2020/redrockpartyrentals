@@ -16,6 +16,7 @@
 	<link rel="stylesheet" href="/cart.css" />
 	<link rel="stylesheet" href="/book-now-component.css" />
 	<link rel="stylesheet" href="/product.css" />
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
 	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
@@ -24,17 +25,17 @@
 	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
 	<style>
 	.cp-temp-bar {
-	  background: #8b0000; color: #fff; font-family: Arial, Helvetica, sans-serif;
+	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
 	  font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
 	  letter-spacing: 0.08em; text-transform: uppercase;
 	}
 	.cp-section-head {
 	  text-align: center; margin: 2rem 1rem 0.25rem;
-	  font-family: Arial, Helvetica, sans-serif; font-size: 1.6rem; color: #8b0000; font-weight: 400;
+	  font-family: 'DM Sans', sans-serif; font-size: 1.6rem; color: #8b0000; font-weight: 400;
 	}
 	.cp-section-sub {
 	  text-align: center; color: #666; font-size: 0.95rem;
-	  margin-bottom: 0.25rem; font-family: Arial, Helvetica, sans-serif;
+	  margin-bottom: 0.25rem; font-family: 'DM Sans', sans-serif;
 	}
 	.cp-divider { border: none; border-top: 1px solid #eee; margin: 1.5rem 2rem 0; }
 	.cp-extras-section { background: #f9f6f0; padding-bottom: 1.5rem; margin-top: 1rem; }
@@ -45,7 +46,7 @@
 	.cp-proof {
 	  background: #f9f9f9; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
 	  padding: 1.5rem 2rem; display: flex; gap: 1.5rem;
-	  justify-content: center; flex-wrap: wrap; font-family: Arial, Helvetica, sans-serif;
+	  justify-content: center; flex-wrap: wrap; font-family: 'DM Sans', sans-serif;
 	}
 	.cp-proof-item { display: flex; align-items: flex-start; gap: 0.75rem; max-width: 280px; }
 	.cp-proof-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
@@ -53,25 +54,25 @@
 	.cp-proof-text span { color: #777; font-size: 0.85rem; }
 	.cp-final-cta {
 	  background: #111; color: #fff; text-align: center;
-	  padding: 2.5rem 2rem; font-family: Arial, Helvetica, sans-serif;
+	  padding: 2.5rem 2rem; font-family: 'DM Sans', sans-serif;
 	}
 	.cp-final-cta h2 { font-size: 1.6rem; color: #fff; font-weight: 400; margin-bottom: 0.5rem; }
 	.cp-final-cta p { color: #aaa; font-size: 0.95rem; margin-bottom: 1.5rem; }
 	.cp-final-cta-btn {
-	  background: #8b0000; color: #fff; font-family: Arial, Helvetica, sans-serif;
+	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
 	  font-size: 1rem; padding: 0.8rem 2.25rem; border-radius: 4px;
 	  border: none; cursor: pointer; transition: background 0.2s;
 	}
-	.cp-final-cta-btn:hover { background: #6e0000; }
+	.cp-final-cta-btn:hover { background: #a01010; }
 	</style>
   <link rel="stylesheet" href="/brand.css">
 </head>
-<body>
+<body class="brand-page">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<header>
 	  <nav class="navbar" id="navbar" style="position:static;">
 		<div class="logo">
-		  <a href="index.html"><img src="/images/logo.webp" alt="Red Rock Logo" /><span style="color:rgba(0,0,0,.8);">Red Rock Party Rentals</span></a>
+		  <a href="index.html"><img src="/images/logo/rrpr-horizontal.svg" alt="Red Rock Party Rentals" width="154" height="52" /></a>
 		</div>
 		<div style="display:flex;">
 		  <button class="cart-toggle-mobile" aria-label="Open cart" onclick="openCart()"><i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i></button>
@@ -140,7 +141,7 @@
 		      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;"><div class="cart-info-label" style="margin-bottom:0;">Select Dropoff &amp; Pickup Times</div><button id="cartCancelTimesBtn" type="button" class="cart-info-edit">Cancel</button></div>
 		      <div class="schedule-group"><div class="schedule-group-title">Dropoff</div><div id="cartDropoffOptions" class="time-option-grid"></div></div>
 		      <div class="schedule-group"><div class="schedule-group-title">Pickup</div><div id="cartPickupOptions" class="time-option-grid"></div></div>
-		      <div style="display:none;"><textarea id="cartDeliveryNotes" style="width:100%;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;font-size:0.85rem;padding:8px 10px;border:1px solid #ddd;resize:none;height:60px;color:#333;"></textarea></div>
+		      <div style="display:none;"><textarea id="cartDeliveryNotes" style="width:100%;box-sizing:border-box;font-family:'DM Sans', sans-serif;font-size:0.85rem;padding:8px 10px;border:1px solid #ddd;resize:none;height:60px;color:#333;"></textarea></div>
 		      <button id="cartConfirmTimesBtn" type="button" class="find-rentals-btn" style="font-size:0.82rem;padding:0.65rem 1rem;width:100%;margin-top:0.25rem;">Confirm Times</button>
 		    </div>
 		    <div id="CheckingAvailabilityNote" class="checking-availability-message" style="display:none;padding:14px 0;font-size:1rem;"><i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i>Checking availability&hellip;</div>
