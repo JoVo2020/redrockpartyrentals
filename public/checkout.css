@@ -131,11 +131,21 @@ body { font-size: 16px; }
 .continue-btn, .back-btn2 { font-size: 17px; font-weight: 400; min-height: 50px; border-width: 1px; }
 .back-btn2 { background: #fff; border-color: #949494; color: #1c1c1c; }
 .back-btn2:hover { background: #f0f0f0; }
-#scheduleInfo .cart-row { padding: 0 0 8px 15px !important; }
 .checking-availability-message a, .pay-terms a { color: var(--pop); font-weight: 400; text-underline-offset: 2px; }
 .summary-line.total { font-size: 18px; font-weight: 700; }
 .special-times { margin-left: 15px; } /* lines up with the times above it */
 .special-times strong { color: var(--ink); }
+
+/* Review and thank-you: every part looks the same */
+.review-part { padding: 24px 0; border-top: 1px solid var(--line); }
+.checkout-container > .review-part:first-child, [data-order-details] > .review-part:first-child { border-top: 0; padding-top: 8px; }
+.review-part h2 { font-size: 22px; margin: 0 0 12px; }
+.review-text { padding-left: 15px; }
+.review-text .cart-row, #scheduleInfo .cart-row { padding: 0 !important; line-height: 1.6; }
+#scheduleInfo .cart-row + .cart-row { margin-top: 14px; }
+.review-part .special-times { padding: 14px 0 0; }
+.review-part.form-group { margin-bottom: 0; padding-bottom: 8px; }
+#notesPart:has(#divnotes:empty) { display: none; }
 
 /* Room to breathe on phones */
 @media (max-width: 599px) {
@@ -146,7 +156,11 @@ body { font-size: 16px; }
   .checkout-header, .form-group .checkout-header { margin: 40px 0 18px; }
   .form-group { margin-bottom: 22px; }
   .form-group label { margin-bottom: 8px; }
-  #scheduleInfo .cart-row { padding-bottom: 18px !important; line-height: 1.65; }
+  .review-part { padding: 28px 0; }
+  .review-part h2 { margin-bottom: 14px; }
+  .review-text .cart-row, #scheduleInfo .cart-row { line-height: 1.65; }
+  #scheduleInfo .cart-row + .cart-row { margin-top: 18px; }
+  .review-part .special-times { padding-top: 20px; }
   .checking-availability-message { padding: 14px 0; line-height: 1.6; }
   .pay-terms { margin-top: 26px; line-height: 1.6; }
   .button-row { margin-top: 30px; }

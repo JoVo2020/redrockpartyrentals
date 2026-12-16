@@ -50,51 +50,30 @@
 
   <div data-order-details style="display:none;">
 
-  <!-- CART ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header">
-        Your Items
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="checkoutCartItems">
-	  </div>
-    </div>
-  </div>
+  <section class="review-part">
+    <h2>Your Items</h2>
+    <div class="review-text" id="checkoutCartItems"></div>
+  </section>
 
-  <!-- CONTACT INFO ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header">
-        Contact Info
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="contactInfo">
-	  </div>
-    </div>
-  </div>
+  <section class="review-part">
+    <h2>Contact Info</h2>
+    <div class="review-text" id="contactInfo"></div>
+  </section>
 
-  <!-- ADDRESS INFO ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header">
-        Delivery Address
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="addressInfo">
-	  </div>
-    </div>
-  </div>
+  <section class="review-part">
+    <h2>Delivery Address</h2>
+    <div class="review-text" id="addressInfo"></div>
+  </section>
 
-	  <!-- SCHEDULE INFO -->
-    <h2 class="checkout-header">Dropoff & Pickup Schedule</h2>
-
-	<div id="scheduleInfo"></div>
+  <section class="review-part">
+    <h2>Dropoff &amp; Pickup Schedule</h2>
+    <div class="review-text" id="scheduleInfo"></div>
+  </section>
 
 
-    <div class="form-group">
-		<h2 id="divnotesheader" class="checkout-header">Notes</h2>
-      <div id="divnotes" rows="3" cols="30"></div>
+    <div class="form-group review-part" id="notesPart">
+		<h2 id="divnotesheader">Notes</h2>
+      <div class="review-text" id="divnotes"></div>
     </div>
 
 	<!--<div class="checking-availability-message">Payment via cash or Zelle due at time of drop off.</div> -->
@@ -132,7 +111,6 @@
 </div>
 
 
-<script src="/accordion.js"></script>
 <script src="/pricing.js"></script>
 <script src="/checkout.js"></script>
 
