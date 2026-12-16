@@ -26,7 +26,7 @@
 .brand-page :is(button, input, select, textarea, .rr-card, .flatpickr-input) { font-family: var(--font-body); }
 
 /* ---------- Headlines ---------- */
-.brand-page :is(.banner h1, .category-header, .product-title, .sl-question, .booking :is(h2, h3), [class$="-section-head"], [class$="-final-cta"] h2) {
+.brand-page :is(.banner h1, .title-band h1, .category-header, .product-title, .sl-question, .booking :is(h2, h3), [class$="-section-head"], [class$="-final-cta"] h2) {
   font-family: var(--font-display); font-weight: 300; letter-spacing: 0; line-height: 1.1; color: var(--ink); text-shadow: none; text-wrap: balance;
 }
 .brand-page .category-header { font-size: clamp(38px, 4vw, 52px); }
@@ -42,13 +42,19 @@
 .brand-page .banner h1 { font-size: clamp(46px, 5.5vw, 78px); line-height: 1.04; margin: 0; }
 .banner h1 em { display: inline-block; font-style: italic; color: var(--crimson); }
 .banner p { max-width: 400px; margin-top: 22px; font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--muted); }
-.banner img { display: block; width: 100%; height: 480px; object-fit: cover; }
+.banner img { display: block; width: 100%; height: clamp(480px, 30vw, 600px); object-fit: cover; }
+/* A short page title: the same band as About and FAQ */
+.title-band { background: var(--crimson-pale); padding: 64px 24px; text-align: center; }
+.brand-page .title-band h1 { font-size: clamp(40px, 6vw, 64px); margin: 0; }
+.brand-page #inventoryAccordion { max-width: 1180px; margin: 40px auto 0; padding: 0 24px; }
 /* The strip above a banner matches the dark strip on the homepage */
 .brand-page [class$="-temp-bar"] { background: var(--ink); color: rgba(255,255,255,.8); font-size: 13px; letter-spacing: .04em; text-transform: none; padding: 12px 20px; }
 @media (max-width: 900px) {
   .banner { grid-template-columns: 1fr; }
   .banner img { order: -1; height: 300px; }
   .banner-text { padding: 40px 28px 16px; }
+  .title-band { padding: 44px 16px; }
+  .brand-page #inventoryAccordion { margin-top: 20px; padding: 0 8px; }
 }
 
 /* ---------- Buttons ---------- */
@@ -102,3 +108,4 @@
 .brand-page :is(.time-option-card__day, .time-option-card__window, .time-option-card:has(input:checked) .time-option-card__window) { color: var(--muted); }
 .brand-page .dropdown-wrapper { border-color: var(--border); box-shadow: none; }
 .brand-page .cart-item-info { color: #8b0000; } /* the availability note under each item, as on the homepage */
+.brand-page .inventory-item p { color: var(--ink); font-size: 18px; }
