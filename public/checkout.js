@@ -686,7 +686,7 @@ const ORDER_STATES = {
   checking: { heading: 'Checking your payment…', message: 'This only takes a moment. Please keep this page open.' },
   placed: { heading: 'Your order has been placed!', message: 'You will receive a confirmation email shortly.', details: true },
   placedNoEmail: { heading: 'Your order has been placed!', details: true,
-    message: `We received your payment. If you don’t get a confirmation email within an hour, please contact us at ${CONTACT_LINKS}. There’s no need to order again.` },
+    message: '<strong>Thank you! We received your payment.</strong> If you don’t see a confirmation email soon, please <a href="/contact" target="_blank" rel="noopener">contact us</a>.' },
   unpaid: { heading: 'Your payment didn’t go through', action: ['Back to checkout', () => { window.location.href = '/checkout-place-order'; }],
     message: `Your order hasn’t been placed, and everything is still in your cart. If you think you were charged, please contact us at ${CONTACT_LINKS} before trying again.` },
   unknown: { heading: 'We couldn’t check your payment', action: ['Check again', () => window.location.reload()],
