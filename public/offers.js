@@ -345,7 +345,7 @@ window.RR = (function () {
   const setText = set => setStatus(set).parts.map(p => `${p.qty} × ${p.name}`).join(', ');
 
   // "Round tables: 2 of 4 free"
-  const shortText = status => status.short.map(p => `${p.name}: ${p.free ? `${p.free} of ${p.qty} free` : 'none free'}`).join('. ') + '.';
+  const shortText = status => status.short.map(p => `${p.name}: ${p.free ? `${p.free} of ${p.qty} available` : 'none available'}`).join('. ') + '.';
 
   // Makes sure the order holds at least the set. Refuses when part of it isn't free, unless the
   // customer has just been told and chose to take the rest.
@@ -355,7 +355,7 @@ window.RR = (function () {
     setCartQtys(status.parts
       .filter(p => p.item)
       .map(p => ({ item: toCartItem(p.item), qty: Math.max(cartQty(p.id), Math.min(p.qty, p.free)) })));
-    announce(status.short.length ? `Added what is free from ${set.name}.` : `${set.name} added.`);
+    announce(status.short.length ? `Added what’s available from ${set.name}.` : `${set.name} added.`);
     return true;
   }
 
@@ -376,11 +376,11 @@ window.RR = (function () {
     box.querySelector('.set-items').textContent = setText(set);
     const warn = box.querySelector('.set-short');
     warn.hidden = !isShort;
-    warn.textContent = isShort ? `Not all free for your dates. ${shortText(status)}` : '';
+    warn.textContent = isShort ? `Not all available for your dates. ${shortText(status)}` : '';
     const anyFree = status.parts.some(p => Math.min(p.free, p.qty) > cartQty(p.id));
     button.hidden = isShort && !anyFree;
     button.disabled = status.inCart;
-    button.textContent = status.inCart ? 'In your order' : isShort ? 'Add what is free' : `Add for ${money(status.price)}`;
+    button.textContent = status.inCart ? 'In your order' : isShort ? 'Add what’s available' : `Add for ${money(status.price)}`;
     button.setAttribute('aria-label', `${button.textContent}: ${set.name}`);
     button.onclick = () => {
       if (addSet(set, { takeWhatIsFree: isShort })) return;

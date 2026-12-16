@@ -165,7 +165,7 @@ function renderCart() {
       const name = document.createElement('span');
       const price = document.createElement('span');
       name.textContent = `${item.qty} × ${item.name}`;
-      price.textContent = isItemUnavailable(item) ? 'Not free' : shortMoney(item.price * item.qty);
+      price.textContent = isItemUnavailable(item) ? 'Not available' : shortMoney(item.price * item.qty);
       li.append(name, price);
       return li;
     }));
