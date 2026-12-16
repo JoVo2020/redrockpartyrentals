@@ -164,10 +164,10 @@ body { font-size: 16px; }
   .checking-availability-message { padding: 14px 0; line-height: 1.6; }
   .pay-terms { margin-top: 26px; line-height: 1.6; }
   .button-row { margin-top: 30px; }
-  .checkout-container .summary, body > .summary { margin-top: 36px; padding-top: 22px; }
-  .summary-line { padding: 7px 0; }
-  .summary-line.total { margin-top: 10px; padding-top: 16px; }
-  body > .summary { margin-bottom: 40px; }
+  .checkout-container .summary, body > .summary { margin-top: 24px; padding-top: 14px; }
+  .summary-line { padding: 3px 0; }
+  .summary-line.total { margin-top: 8px; padding-top: 10px; }
+  body > .summary { margin-top: 0; margin-bottom: 24px; }
 }
 
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
