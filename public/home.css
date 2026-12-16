@@ -1,0 +1,88 @@
+/* ------------------------------------------------------------------
+   home.css: the homepage's own sections. VERSION A.
+   It brings its own colors (the block below), so this file and the
+   pictures in /images/spots can move to the other version as they are.
+------------------------------------------------------------------- */
+.home {
+  --bg: #fff; --ink: #191614; --mute: #5d5650; --soft: #f5f1ed; --line: #ddd7d1;
+  --act: #c0301f; --act-2: #a02415; --on: #fff; --pop: #b52b1b; --price: #191614;
+  --field: #fff; --field-line: #191614;
+}
+
+.hero { background: var(--act); color: #fff; }
+.hero picture { display: block; }
+.hero img { width: 100%; height: 250px; object-fit: cover; object-position: 60% 60%; }
+.hero-text { padding: 24px 16px 20px; }
+.hero h1 { font-size: 39px; font-weight: 900; }
+.hero-text > p { margin: 10px 0 18px; max-width: 32em; }
+.date-box { padding: 16px; border-radius: 18px; background: #fff; color: var(--ink); }
+.date-box .btn { width: 100%; margin-top: 10px; background: var(--ink); border-color: var(--ink); }
+.date-box .btn:hover { background: #3a332e; border-color: #3a332e; }
+
+.needs .wrap { padding-block: 34px 30px; }
+.needs ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; margin: 16px 0 10px; }
+.needs li a { display: block; text-decoration: none; }
+.needs img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.needs span { display: block; margin-top: 8px; font-size: 18px; font-weight: 700; line-height: 1.2; }
+.needs a:hover span { text-decoration: underline; }
+.needs b { color: var(--pop); }
+
+.home-sets { background: var(--soft); padding-block: 40px 44px; }
+.home-sets .wrap p { margin-top: 8px; color: var(--mute); }
+#homeSets { display: grid; gap: 16px; max-width: var(--max); margin: 20px auto 0; padding-inline: 16px; }
+#homeSets > li { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #fff; }
+#homeSets img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+#homeSets > li > div { flex: 1; display: flex; flex-direction: column; padding: 16px; }
+#homeSets h3 { font-size: 24px; }
+#homeSets ul { margin: 8px 0 16px; }
+#homeSets ul li { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+#homeSets .btn { margin-top: auto; }
+
+.lights img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.lights > div { padding: 26px 16px 40px; }
+.lights p { margin: 8px 0; }
+.lights .caption { color: var(--mute); font-size: 15px; }
+.lights .btn { width: fit-content; margin-top: 16px; }
+
+.how { border-top: 1px solid var(--line); }
+.how .wrap { padding-block: 40px; }
+.how ol { display: grid; gap: 18px; margin-top: 18px; counter-reset: step; }
+.how li { position: relative; padding-left: 54px; counter-increment: step; }
+.how li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--act); color: #fff; font-weight: 800; }
+.how b { font-size: 19px; }
+
+.reviews { background: var(--ink); color: #fff; }
+.reviews .wrap { padding-block: 42px; }
+.reviews ul { display: grid; gap: 24px; margin-top: 18px; }
+blockquote { font-size: 19px; font-weight: 600; line-height: 1.4; }
+.reviews li p { margin-top: 6px; color: #d9d2cb; }
+.proof { margin-top: 26px; font-weight: 700; }
+
+.good-to-know .wrap { padding-block: 42px; }
+details { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; font-weight: 700; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 26px; color: var(--pop); }
+details[open] summary::after { content: "\2212"; }
+details p { max-width: 60ch; padding-bottom: 16px; }
+
+@media (min-width: 760px) {
+  .needs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; }
+  .needs .wrap, .how .wrap, .reviews .wrap, .good-to-know .wrap, .home-sets { padding-block: 60px; }
+  #homeSets { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+  #homeSets > li { grid-column: span 2; }
+  #homeSets > li:nth-child(-n+2) { grid-column: span 3; }
+  .lights { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; max-width: var(--max); margin: 60px auto; padding-inline: 16px; gap: 50px; }
+  .lights img { border-radius: 18px; }
+  .lights > div { padding: 0; }
+  .how ol, .reviews ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
+}
+@media (min-width: 1000px) {
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; }
+  .hero picture { order: 2; position: relative; }
+  .hero img { position: absolute; inset: 0; height: 100%; }
+  .hero-text { padding: 56px 50px 56px max(16px, calc((100vw - var(--max)) / 2 + 16px)); }
+  .hero h1 { font-size: 56px; }
+  .hero-text > p { font-size: 19px; }
+  .good-to-know .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+}

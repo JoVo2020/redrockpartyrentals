@@ -1,53 +1,33 @@
 /* Shared styles for the About, FAQ, Contact, and policy pages.
-   Colors and fonts match the homepage (index.html). */
-.info-page {
-  --crimson: #8b0000;
-  --crimson-pale: #f9f0f0;
-  --ink: #1a1210;
-  --muted: #6b6460;
-  --border: #e8e0da;
-  --warm-white: #fdfaf8;
-  --gold: #c9a96e;
-  --gold-text: #8a6a2f;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'DM Sans', sans-serif;
-
-  font-family: var(--font-body);
-  background: var(--warm-white);
-  color: var(--ink);
-  /* style.css sets body to height:100%, which stops this background at the first screen */
-  height: auto;
-  min-height: 100%;
-}
+*/
+/* Colors and type come from theme.css */
+.info-main ul { list-style: disc; }
 
 .info-hero {
-  background: var(--crimson-pale);
+  background: var(--soft);
   padding: 64px 24px;
   text-align: center;
 }
 .info-eyebrow {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold-text);
+  
+  color: var(--mute);
   margin-bottom: 12px;
 }
 .info-hero h1 {
-  font-family: var(--font-display);
+  font-family: var(--display);
   font-size: clamp(40px, 6vw, 64px);
-  font-weight: 300;
+  font-weight: var(--display-weight);
   line-height: 1.1;
-  letter-spacing: 0;
   color: var(--ink);
-  text-shadow: none;
   margin-bottom: 12px;
 }
 .info-hero p.info-lead {
   max-width: 600px;
   margin: 0 auto;
   font-size: 17px;
-  color: var(--muted);
+  color: var(--mute);
 }
 
 .info-main {
@@ -59,9 +39,9 @@
 }
 .info-main--wide { max-width: 1040px; }
 .info-main h2 {
-  font-family: var(--font-display);
+  font-family: var(--display);
   font-size: 32px;
-  font-weight: 400;
+  font-weight: var(--display-weight);
   line-height: 1.2;
   text-align: left;
   color: var(--ink);
@@ -69,7 +49,7 @@
 }
 .info-main h2:first-child { margin-top: 0; }
 .info-main h3 {
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: 18px;
   font-weight: 500;
   line-height: 1.4;
@@ -79,78 +59,77 @@
 .info-main p { margin-bottom: 14px; }
 .info-main ul { margin: 0 0 14px 22px; }
 .info-main li { margin-bottom: 6px; }
-.info-main a { color: var(--crimson); text-decoration: underline; }
-.info-date { font-size: 14px; color: var(--muted); }
+.info-main a { color: var(--pop); text-decoration: underline; }
+.info-date { font-size: 14px; color: var(--mute); }
 
 /* Policy table */
 .info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 16px; }
 .info-table th,
-.info-table td { text-align: left; vertical-align: top; padding: 12px; border: 1px solid var(--border); }
-.info-table th { background: var(--crimson-pale); font-weight: 500; }
+.info-table td { text-align: left; vertical-align: top; padding: 12px; border: 1px solid var(--line); }
+.info-table th { background: var(--soft); font-weight: 500; }
 
 /* FAQ */
-.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary {
   cursor: pointer;
   padding: 16px 0;
   font-weight: 500;
   font-size: 18px;
 }
-.faq-item p { color: var(--muted); }
+.faq-item p { color: var(--mute); }
 
 /* About */
 .about-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
 .about-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .about-reviews { display: grid; gap: 16px; margin-bottom: 20px; }
-.about-review { background: #fff; border: 1px solid var(--border); padding: 24px; }
-.about-review p { font-family: var(--font-display); font-size: 20px; font-style: italic; margin-bottom: 8px; }
-.about-review cite { font-size: 14px; font-style: normal; color: var(--muted); }
+.about-review { background: var(--field); border: 1px solid var(--line); padding: 24px; }
+.about-review p {
+  font-family: var(--display); font-size: 20px; font-style: italic; margin-bottom: 8px; }
+.about-review cite { font-size: 14px; font-style: normal; color: var(--mute); }
 
 /* Buttons */
 .info-btn {
+  border-radius: var(--r);
   display: inline-block;
-  background: var(--crimson);
-  color: #fff;
+  background: var(--act);
+  color: var(--on);
   border: none;
   padding: 16px 28px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 700;
   cursor: pointer;
 }
-.info-main a.info-btn { color: #fff; text-decoration: none; }
-.info-btn:hover { background: #a01010; }
+.info-main a.info-btn {
+  border-radius: var(--r); color: var(--on); text-decoration: none; }
+.info-btn:hover { background: var(--act-2); }
 .info-btn:disabled { opacity: 0.6; cursor: default; }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; }
-/* book-now-component.css sets white label text for its dark booking form */
 .contact-form label {
   display: block;
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 4px;
   color: var(--ink);
-  -webkit-text-fill-color: var(--ink);
 }
 .contact-form input,
 .contact-form textarea {
   width: 100%;
   padding: 12px 14px;
   margin-bottom: 16px;
-  border: 1px solid var(--border);
-  background: #fff;
-  font-family: var(--font-body);
+  border: 1px solid var(--line);
+  background: var(--field);
+  font-family: var(--font);
   font-size: 16px;
   color: var(--ink);
 }
 .contact-form input:focus,
-.contact-form textarea:focus { outline: 2px solid var(--crimson); outline-offset: -1px; }
+.contact-form textarea:focus { outline: 2px solid var(--pop); outline-offset: -1px; }
 .contact-status { margin-top: 16px; }
-.contact-status--success { color: #1f6b34; }
-.contact-status--error { color: var(--crimson); }
+.contact-status--success { color: var(--ink); font-weight: 700; }
+.contact-status--error { color: var(--pop); }
 .contact-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
 .contact-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
 

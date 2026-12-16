@@ -2,40 +2,15 @@
 // The picker uses whichever is later: this date or tomorrow.
 const MIN_EVENT_DATE = '2026-10-01';
 
-document.addEventListener('DOMContentLoaded', () => {
-	const btn = document.getElementById('findRentalsBtn');
-	if (!btn) return; // fail quietly if button isn't on this page
-
-	btn.addEventListener('click', () => {
-	  const dateRaw = document.getElementById('dateStart').value;
-
-	  if (!dateRaw) {
-		alert('Please select event date.');
-		return;
-	  }
-
-	  const [month, day, year] = dateRaw.split('/');
-	  const iso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-
-	  AvailabilityService.setRentalDates(iso);
-
-	  const params = new URLSearchParams({
-		date: iso
-	  });
-
-	  window.location.href = `/book?${params.toString()}`;
-	});
-
-});
-
-
 const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
 // Build as a local date; new Date('YYYY-MM-DD') would parse as UTC and land a day early in Vegas
 const [minYear, minMonth, minDay] = MIN_EVENT_DATE.split('-').map(Number);
 const minEventDate = new Date(Math.max(new Date(minYear, minMonth - 1, minDay), tomorrow));
+// The calendar on the booking steps. data-inline keeps it open on the page.
   flatpickr("#dateStart", {
 	disableMobile: true,
+	inline: document.getElementById('dateStart')?.hasAttribute('data-inline') || false,
     dateFormat: "m/d/Y",
     minDate: minEventDate,
     onChange: function(selectedDates, dateStr) {
@@ -44,62 +19,6 @@ const minEventDate = new Date(Math.max(new Date(minYear, minMonth - 1, minDay), 
       const iso = `${year}-${month.padStart(2,'0')}-${day.padStart(2,'0')}`;
       if (typeof window.onDateSelected === 'function') window.onDateSelected(iso);
     },
-    onClose: function() {
-      if (typeof window.cancelDateEdit === 'function') window.cancelDateEdit();
-    }
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  const params = new URLSearchParams(window.location.search);
-  const urlDate = params.get('date');
-
-  if (urlDate) {
-    const [year, month, day] = urlDate.split('-');
-    const formatted = `${month}/${day}/${year}`;
-
-    const desktopInput = document.getElementById('dateStart');
-    if (desktopInput) {
-      desktopInput.value = formatted;
-    }
-
-    const mobileInput = document.querySelector('.flatpickr-mobile');
-    if (mobileInput) {
-      mobileInput.value = urlDate;
-    }
-  }
-
-});
-
-
-
-// PART 2
-document.addEventListener('DOMContentLoaded', () => {
-	const btn = document.getElementById('findRentalsBtn2');
-	if (!btn) return; // fail quietly if button isn't on this page
-
-	btn.addEventListener('click', async () => {
-	  const dateRaw = document.getElementById('dateStart2').value;
-
-	  if (!dateRaw) {
-		alert('Please select event date.');
-		return;
-	  }
-
-	  const [month, day, year] = dateRaw.split('/');
-	  const iso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-
-	  AvailabilityService.setRentalDates(iso);
-	  let availability;
-	  availability = await AvailabilityService.ensureAvailability();
-	  
-	    if (typeof renderCart === "function") {
-			refreshCartAvailability();
-			renderCart();
-		}
-	  
-	});
-
 });
 
 flatpickr("#dateStart2", {
@@ -118,10 +37,12 @@ flatpickr("#dateStart2", {
 	},
 	onClose: function() {
 	  var cartDateEdit = document.getElementById('cartDateEdit');
-	  if (cartDateEdit && cartDateEdit.style.display !== 'none') {
-	    cartDateEdit.style.display = 'none';
+	  if (cartDateEdit && !cartDateEdit.hidden) {
+	    cartDateEdit.hidden = true;
 	    var cartDateRow = document.getElementById('cartDateRow');
-	    if (cartDateRow) cartDateRow.style.display = 'flex';
+	    if (cartDateRow) cartDateRow.hidden = false;
+	    // Closed without a new date: checkout can go ahead again
+	    if (typeof renderCart === 'function') renderCart();
 	  }
 	}
 

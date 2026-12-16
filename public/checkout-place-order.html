@@ -13,9 +13,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Checkout | Red Rock Party Rentals</title>
 
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="accordion.css" />
-  <link rel="stylesheet" href="cart.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/theme.css" />
+
 
 	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
 	<link rel="icon" type="image/png" href="/images/other-assets/favicon.png">
@@ -26,17 +27,30 @@
 
 <body data-page="checkout-place-order">
 
-<h3 style="text-align: center;margin-top: 30px;">Review</h3>
+  <header class="site-head site-head--slim">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/images/logo.webp" alt="" width="44" height="44" />
+        <span>Red Rock Party Rentals</span>
+      </a>
+      <div class="head-tools">
+        <a href="tel:+17027062455"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg><span>702-706-2455</span></a>
+      </div>
+    </div>
+  </header>
+
+
+<h1 class="checkout-title">Review</h1>
 <div class="checkout-container">
 
   <!-- CART ACCORDION -->
   <div class="accordion">
     <div class="accordion-item open">
-      <button class="accordion-header" style="font-size:30px;padding: 16px 16px 16px 0;">
+      <button class="accordion-header">
         Your Items
         <span class="accordion-icon">+</span>
       </button>
-      <div class="accordion-content" id="checkoutCartItems" style="padding-left: 15px; padding-right: 15px;">
+      <div class="accordion-content" id="checkoutCartItems">
 	  </div>
     </div>
   </div>
@@ -44,11 +58,11 @@
   <!-- CONTACT INFO ACCORDION -->
   <div class="accordion">
     <div class="accordion-item open">
-      <button class="accordion-header" style="font-size:30px;padding: 16px 16px 16px 0;margin-top:30px;">
+      <button class="accordion-header">
         Contact Info
         <span class="accordion-icon">+</span>
       </button>
-      <div class="accordion-content" id="contactInfo" style="padding-left: 15px;">
+      <div class="accordion-content" id="contactInfo">
 	  </div>
     </div>
   </div>
@@ -56,39 +70,39 @@
   <!-- ADDRESS INFO ACCORDION -->
   <div class="accordion">
     <div class="accordion-item open">
-      <button class="accordion-header" style="font-size:30px;padding: 16px 16px 16px 0;margin-top:30px;">
+      <button class="accordion-header">
         Delivery Address
         <span class="accordion-icon">+</span>
       </button>
-      <div class="accordion-content" id="addressInfo" style="padding-left: 15px;">
+      <div class="accordion-content" id="addressInfo">
 	  </div>
     </div>
   </div>
 
 	  <!-- SCHEDULE INFO -->
-    <h3 class="checkout-header" >Dropoff & Pickup Schedule</h3>
+    <h2 class="checkout-header">Dropoff & Pickup Schedule</h2>
 
 	<div id="scheduleInfo"></div>
 
-	<div class="checking-availability-message" style="padding:15px;color:rgba(0,0,0,.8);">If you need a different dropoff/pickup schedule or you have special delivery instructions please let us know below. </div>
+	<div class="checking-availability-message">If you need a different dropoff/pickup schedule or you have special delivery instructions please let us know below. </div>
 
     <div class="form-group">
-		<h3 class="checkout-header">Notes:</h3>
-      <textarea id="notes" rows="3" cols="30" style="font-size: 20px;font-family: 'Lora', serif;"></textarea>
+		<h2 class="checkout-header">Notes:</h2>
+      <textarea id="notes" aria-label="Notes" rows="3" cols="30"></textarea>
     </div>
 
-	<!-- <div class="checking-availability-message" style="padding:15px;color:rgba(0,0,0,.8);">Payment via cash or Zelle due at time of drop off.</div> -->
+	<!-- <div class="checking-availability-message">Payment via cash or Zelle due at time of drop off.</div> -->
 
-	<p style="font-size:16px;color:rgba(0,0,0,.8);margin-bottom:12px;">By paying, you agree to our <a href="/terms.html" target="_blank" rel="noopener" style="color:#8b0000;text-decoration:underline;">Terms of Service</a> and <a href="/rental-policy.html" target="_blank" rel="noopener" style="color:#8b0000;text-decoration:underline;">Rental Policy</a>.</p>
+	<p class="pay-terms">By paying, you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/rental-policy.html" target="_blank" rel="noopener">Rental Policy</a>.</p>
 
-	<div class="button-row" style="display:flex;gap:10px;">
+	<div class="button-row">
 		<button class="back-btn2" onclick="goBackToCheckoutDeliveryPage()">Back</button>
 		<button class="continue-btn" id="payBtn" type="button" onclick="payNow()" >Confirm & Pay</button>
 	</div>
 </div>
 
   <!-- SUMMARY -->
-  <div class="section summary" style="padding:16px;">
+  <div class="section summary">
     <div class="summary-line">
       <span>Subtotal</span>
       <span id="subtotal">$0.00</span>
@@ -109,9 +123,9 @@
 
 </div>
 
-<script src="accordion.js"></script>
-<script src="pricing.js"></script>
-<script src="checkout.js"></script>
+<script src="/accordion.js"></script>
+<script src="/pricing.js"></script>
+<script src="/checkout.js"></script>
 
 <script src="/site-footer.js" data-variant="slim"></script>
 </body>

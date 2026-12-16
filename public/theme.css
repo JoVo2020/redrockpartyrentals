@@ -1,0 +1,65 @@
+/* ------------------------------------------------------------------
+   theme.css: the look of every page except the homepage's own sections
+   (those are in home.css). VERSION A: white, logo red, photo bands.
+------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --font: Figtree, system-ui, sans-serif;
+  --display: Figtree, system-ui, sans-serif;
+  --display-weight: 800;
+  --max: 1180px;
+
+  --bg: #fff;            /* page */
+  --ink: #191614;        /* text */
+  --mute: #5d5650;       /* quieter text */
+  --soft: #f5f1ed;       /* tinted boxes */
+  --line: #ddd7d1;
+  --act: #c0301f;        /* main buttons */
+  --act-2: #a02415;      /* the same, pointed at */
+  --on: #fff;            /* text on main buttons */
+  --pop: #b52b1b;        /* links and outlined buttons */
+  --price: #191614;
+  --warn: #9c2415;
+
+  --field: #fff;
+  --field-line: #191614;
+  --head: #fff;          --head-ink: #191614;   --logo-r: 0;
+  --when: #191614;       --when-ink: #fff;
+  --chips: #fff;
+  --bar: #fff;           --bar-ink: #191614;
+  --say: #191614;        --say-ink: #fff;
+  --deep: #191614;       --deep-ink: #fff;      --deep-mute: #d9d2cb;
+  --foot: #f5f1ed;       --foot-ink: #191614;   --foot-line: #ddd7d1;
+
+  --r: 12px;             /* corners: buttons */
+  --rs: 12px;            /* small buttons */
+  --rf: 10px;            /* fields */
+  --rc: 14px;            /* boxes */
+  --pic: 72px;           /* item pictures in the list */
+}
+
+h1, h2, h3 { letter-spacing: -.02em; }
+
+/* Item list: rounded group links, and a photo on top of every group */
+.mast img { display: none; }
+.chips > div { gap: 8px; }
+.chips a { padding: 0 13px; border-radius: 22px; background: var(--soft); }
+.chips a:hover { background: var(--ink); color: #fff; }
+.sets-strip { margin-top: 18px; }
+.sets-strip h2 { font-size: 25px; }
+.group { margin-top: 26px; }
+.band { position: relative; height: 130px; margin-inline: -16px; overflow: hidden; }
+.band img { height: 100%; object-position: 50% 60%; }
+.band h2 { position: absolute; left: 0; bottom: 0; padding: 8px 18px 0 16px; border-radius: 0 14px 0 0; background: var(--bg); font-size: 25px; }
+
+@media (min-width: 760px) {
+  .band { height: 170px; margin-inline: 0; border-radius: 16px 16px 16px 0; }
+  .band h2 { font-size: 30px; }
+}
+@media (min-width: 1000px) {
+  .shop { grid-template-columns: minmax(0, 1fr) 320px; gap: 44px; }
+  .list .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 34px; }
+  .list .rows .sug { grid-column: 1 / -1; }
+  .sum { border: 2px solid var(--ink); }
+}
