@@ -16,7 +16,6 @@
 	<link rel="stylesheet" href="/cart.css" />
 	<link rel="stylesheet" href="/book-now-component.css" />
 	<link rel="stylesheet" href="/product.css" />
-	<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
 	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
@@ -24,25 +23,18 @@
 	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
 	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
 	<style>
-	.bth-hero { position: relative; width: 100%; line-height: 0; }
-	.bth-hero img { width: 100%; height: auto; display: block; }
-	.bth-hero::after {
-	  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-	  height: 15%; background: linear-gradient(to bottom, transparent, #111);
-	  pointer-events: none;
-	}
 	.bth-temp-bar {
-	  background: #ff5e1a; color: #fff; font-family: 'Lora', serif;
+	  background: #8b0000; color: #fff; font-family: Arial, Helvetica, sans-serif;
 	  font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
 	  letter-spacing: 0.08em; text-transform: uppercase;
 	}
 	.bth-section-head {
 	  text-align: center; margin: 2rem 1rem 0.25rem;
-	  font-family: 'Lora', serif; font-size: 1.6rem; color: #8b0000; font-weight: 400;
+	  font-family: Arial, Helvetica, sans-serif; font-size: 1.6rem; color: #8b0000; font-weight: 400;
 	}
 	.bth-section-sub {
 	  text-align: center; color: #666; font-size: 0.95rem;
-	  margin-bottom: 0.25rem; font-family: 'Lora', serif;
+	  margin-bottom: 0.25rem; font-family: Arial, Helvetica, sans-serif;
 	}
 	.bth-divider { border: none; border-top: 1px solid #eee; margin: 1.5rem 2rem 0; }
 	.bth-extras-section { background: #f9f6f0; padding-bottom: 1.5rem; margin-top: 1rem; }
@@ -53,7 +45,7 @@
 	.bth-proof {
 	  background: #f9f9f9; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
 	  padding: 1.5rem 2rem; display: flex; gap: 1.5rem;
-	  justify-content: center; flex-wrap: wrap; font-family: 'Lora', serif;
+	  justify-content: center; flex-wrap: wrap; font-family: Arial, Helvetica, sans-serif;
 	}
 	.bth-proof-item { display: flex; align-items: flex-start; gap: 0.75rem; max-width: 280px; }
 	.bth-proof-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
@@ -61,17 +53,18 @@
 	.bth-proof-text span { color: #777; font-size: 0.85rem; }
 	.bth-final-cta {
 	  background: #111; color: #fff; text-align: center;
-	  padding: 2.5rem 2rem; font-family: 'Lora', serif;
+	  padding: 2.5rem 2rem; font-family: Arial, Helvetica, sans-serif;
 	}
 	.bth-final-cta h2 { font-size: 1.6rem; color: #fff; font-weight: 400; margin-bottom: 0.5rem; }
 	.bth-final-cta p { color: #aaa; font-size: 0.95rem; margin-bottom: 1.5rem; }
 	.bth-final-cta-btn {
-	  background: #ff5e1a; color: #fff; font-family: 'Lora', serif;
+	  background: #8b0000; color: #fff; font-family: Arial, Helvetica, sans-serif;
 	  font-size: 1rem; padding: 0.8rem 2.25rem; border-radius: 4px;
 	  border: none; cursor: pointer; transition: background 0.2s;
 	}
-	.bth-final-cta-btn:hover { background: #e04a08; }
+	.bth-final-cta-btn:hover { background: #6e0000; }
 	</style>
+  <link rel="stylesheet" href="/brand.css">
 </head>
 <body>
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -96,11 +89,12 @@
 
 	<div class="bth-temp-bar">☀️ Las Vegas summer rentals — book before your dates fill up</div>
 
-	<div class="bth-hero">
-	  <picture>
-	    <source media="(max-width: 600px)" srcset="/images/headers/beat-the-heat-mobile.webp" />
-	    <img src="/images/headers/beat-the-heat.webp" alt="Beat The Heat - Stay Cool, Party On" />
-	  </picture>
+	<div class="banner">
+	  <div class="banner-text">
+	    <h1>Beat the Heat<br><em>Stay Cool. Party On.</em></h1>
+	    <p>Fans and Mist Fans to keep the party going, no matter how hot it gets.</p>
+	  </div>
+	  <img src="/images/headers/banner-beat-the-heat.webp" alt="Beat The Heat - Stay Cool, Party On" style="object-position:50% 50%;">
 	</div>
 
 	<div class="bth-section-head" id="coolingSection">Rentals to Keep Your Guests Cool</div>
@@ -147,7 +141,7 @@
 		      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;"><div class="cart-info-label" style="margin-bottom:0;">Select Dropoff &amp; Pickup Times</div><button id="cartCancelTimesBtn" type="button" class="cart-info-edit">Cancel</button></div>
 		      <div class="schedule-group"><div class="schedule-group-title">Dropoff</div><div id="cartDropoffOptions" class="time-option-grid"></div></div>
 		      <div class="schedule-group"><div class="schedule-group-title">Pickup</div><div id="cartPickupOptions" class="time-option-grid"></div></div>
-		      <div style="display:none;"><textarea id="cartDeliveryNotes" style="width:100%;box-sizing:border-box;font-family:'Lora',serif;font-size:0.85rem;padding:8px 10px;border:1px solid #ddd;resize:none;height:60px;color:#333;"></textarea></div>
+		      <div style="display:none;"><textarea id="cartDeliveryNotes" style="width:100%;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;font-size:0.85rem;padding:8px 10px;border:1px solid #ddd;resize:none;height:60px;color:#333;"></textarea></div>
 		      <button id="cartConfirmTimesBtn" type="button" class="find-rentals-btn" style="font-size:0.82rem;padding:0.65rem 1rem;width:100%;margin-top:0.25rem;">Confirm Times</button>
 		    </div>
 		    <div id="CheckingAvailabilityNote" class="checking-availability-message" style="display:none;padding:14px 0;font-size:1rem;"><i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i>Checking availability&hellip;</div>
