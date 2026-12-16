@@ -147,6 +147,8 @@ body { font-size: 16px; }
 .review-part.form-group { margin-bottom: 0; padding-bottom: 8px; }
 #notesPart:has(#divnotes:empty) { display: none; }
 
+@media (min-width: 600px) { .pay-terms { margin-top: 14px; } }
+
 /* Room to breathe on phones */
 @media (max-width: 599px) {
   .checkout-title { margin-top: 28px; }
