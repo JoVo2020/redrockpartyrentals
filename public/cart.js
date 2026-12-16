@@ -1,11 +1,3 @@
-/**
- * cart.js
- * ----------------------------------------
- * The cart itself (kept in localStorage), the running total, and the order page (/review).
- * Adding an item never opens anything: the page's + and - buttons, the cart count and the
- * bar at the bottom update instead.
- */
-
 const CART_KEY = 'rrpr_cart';
 const AVAILABILITY_STATE_KEY = 'rrpr_availability_state';
 
@@ -40,184 +32,316 @@ function isItemUnavailable(item) {
   return !liveItem || liveItem.availableQty === 0;
 }
 
-// The most of this item the cart may hold: what is free on the chosen dates, or, before
-// dates are chosen, the quantity the item came with
-function stockLimit(item) {
-  if (AvailabilityService.getRentalDates() && hasAvailabilityData()) {
-    return Number(AvailabilityService.getProductAvailability(item.id)?.availableQty) || 0;
-  }
-  const own = Number(item.availableQty);
-  return Number.isFinite(own) ? own : 999;
-}
-
-function cartQty(id) {
-  return getCart().find(i => i.id === id)?.qty || 0;
-}
-
 /* --------------------
    Cart actions
 -------------------- */
 
-// Sets quantities for one or more items, never above what is available, and redraws once.
-// changes: [{ item, qty }]. Returns the items that had to be lowered: [{ name, limit }].
-function setCartQtys(changes) {
+function addToCart(item) {
+  const overlay = document.getElementById("cartOverlay");
   const cart = getCart();
-  const lowered = [];
 
-  changes.forEach(({ item, qty }) => {
-    const limit = stockLimit(item);
-    const asked = Math.max(0, Math.floor(Number(qty) || 0));
-    const next = Math.min(asked, limit);
-    if (next < asked) lowered.push({ name: item.name, limit });
+  // Default qty to 1 if not provided (grid compatibility)
+  const qtyToAdd = Number(item.qty) || 1;
 
-    const at = cart.findIndex(i => i.id === item.id);
-    if (next === 0) {
-      if (at >= 0) cart.splice(at, 1);
-    } else if (at >= 0) {
-      cart[at].qty = next;
-      cart[at].availableQty = limit;
-      cart[at].adjustedForAvailability = false;
-    } else {
-      cart.push({ ...item, availableQty: limit, qty: next });
+  const existing = cart.find(i => i.id === item.id);
+
+  if (existing) {
+
+    const newQty = existing.qty + qtyToAdd;
+
+    if (newQty > existing.availableQty) {
+		item.adjustedForAvailability = true;
+		item.adjustedAt = Date.now();
+		saveCart(cart);
+		if (overlay) {
+			openCart();
+			renderCart();
+		}
+		return;
     }
-  });
+
+    existing.qty = newQty;
+
+  } else {
+
+    cart.push({
+      ...item,
+      qty: qtyToAdd
+    });
+
+  }
 
   saveCart(cart);
-  renderCart();
-  return lowered;
+
+  // Safe open (works on product page too)
+  if (overlay) {
+    openCart();
+    renderCart();
+  }
 }
 
-function setCartQty(item, qty) {
-  const lowered = setCartQtys([{ item, qty }]);
-  if (lowered.length) announce(limitText(lowered[0]));
-  return cartQty(item.id);
-}
-
-function limitText({ name, limit }) {
-  const when = AvailabilityService.getRentalDates() ? ' for your dates' : '';
-  return limit > 0 ? `${name}: ${limit} is all we have${when}.` : `${name}: none left${when}.`;
-}
-
-function addToCart(item) {
-  const { qty, ...rest } = item;
-  const before = cartQty(item.id);
-  const after = setCartQty(rest, before + (Number(qty) || 1));
-  if (after > before) announce(`${item.name} added. You have ${after}.`);
-}
 
 function removeFromCart(id) {
-  saveCart(getCart().filter(i => i.id !== id));
+  const cart = getCart().filter(i => i.id !== id);
+  saveCart(cart);
   renderCart();
 }
 
-/* --------------------
-   Short messages (also read out by screen readers)
--------------------- */
-let announceTimer = null;
 
-function announce(text) {
-  let el = document.getElementById('toast');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'toast';
-    el.className = 'toast';
-    el.setAttribute('role', 'status');
-    document.body.appendChild(el);
+
+function updateQty(id, delta) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+
+  const nextQty = item.qty + delta;
+
+  if (nextQty < 1) {
+    removeFromCart(id);
+    return;
   }
-  el.textContent = text;
-  el.classList.add('show');
-  clearTimeout(announceTimer);
-  announceTimer = setTimeout(() => el.classList.remove('show'), 4000);
+
+  if (nextQty > item.availableQty) {
+		item.adjustedForAvailability = true;
+		item.adjustedAt = Date.now();
+		saveCart(cart);
+		alert(`Only ${item.availableQty} available for this item.`);
+		renderCart();
+		setTimeout(renderCart, 3000);
+		return;
+  }
+
+  item.adjustedForAvailability = false;
+  item.qty = nextQty;
+  saveCart(cart);
+  renderCart();
+
 }
+
+
+
+
+
+function commitQty(id, value) {
+  let qty = parseInt(value, 10);
+
+  if (!Number.isFinite(qty) || qty < 1) {
+    qty = 1;
+  }
+
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+
+  if (qty > item.availableQty) {
+    alert(`Only ${item.availableQty} available for this item.`);
+    qty = item.availableQty;
+  }
+
+  // No-op if unchanged
+  if (item.qty === qty) return;
+
+  item.qty = qty;
+  saveCart(cart);
+  renderCart();
+}
+
+
+
 
 /* --------------------
    Render
 -------------------- */
-function shortMoney(n) {
-  return '$' + (Number.isInteger(n) ? n : n.toFixed(2));
-}
-
-// Redraws everything that depends on the cart, on whichever page we are
 function renderCart() {
   const cart = getCart();
-  // Totals only count items that can actually be booked
-  const bookable = cart.filter(item => !isItemUnavailable(item));
-  const count = bookable.reduce((n, i) => n + i.qty, 0);
-  const { subtotal, total } = calculateOrderTotals(bookable);
-  const fill = (key, text) => document.querySelectorAll(`[data-${key}]`).forEach(el => { el.textContent = text; });
+  const container = document.getElementById("cartItems");
 
-  document.querySelectorAll('[data-cart-count]').forEach(el => {
-    el.textContent = count;
-    el.hidden = count === 0;
-  });
+  container.innerHTML = "";
 
-  renderOrderBar(cart, count);
-  fill('order-subtotal', shortMoney(subtotal));
-  fill('order-delivery', shortMoney(DELIVERY_FEE));
-  fill('order-total', shortMoney(count ? total : 0));
-  fill('order-line', count
-    ? `${count} ${count === 1 ? 'item' : 'items'}, delivery included`
-    : `Delivery is a flat ${shortMoney(DELIVERY_FEE)}`);
-
-  document.querySelectorAll('[data-order-lines]').forEach(list => {
-    list.replaceChildren(...cart.map(item => {
-      const li = document.createElement('li');
-      const name = document.createElement('span');
-      const price = document.createElement('span');
-      name.textContent = `${item.qty} × ${item.name}`;
-      price.textContent = isItemUnavailable(item) ? 'Not available' : shortMoney(item.price * item.qty);
-      li.append(name, price);
-      return li;
-    }));
-    if (!cart.length) list.textContent = 'Nothing added yet.';
-  });
-
-  renderCheckoutButton(cart, bookable);
-  document.dispatchEvent(new CustomEvent('rrpr:cart'));
-}
-
-// The bar at the bottom. Pages with the item list always show it; others once something is in the cart.
-function renderOrderBar(cart, count) {
-  const mode = document.body.dataset.bar || 'auto';
-  if (mode === 'none') return;
-
-  let bar = document.getElementById('orderBar');
-  if (!bar) {
-    bar = document.createElement('div');
-    bar.id = 'orderBar';
-    bar.className = 'bar';
-    bar.innerHTML =
-      '<div class="wrap"><div><b data-order-total></b><span data-order-line></span></div>' +
-      '<a class="btn" href="/review">Review order</a></div>';
-    document.body.insertBefore(bar, document.querySelector('.site-footer'));
+  if (cart.length === 0) {
+    container.innerHTML =
+      '<div class="cart-empty-state">' +
+        '<i class="fa-solid fa-cart-shopping cart-empty-state__icon"></i>' +
+        '<p class="cart-empty-state__msg">Your cart is empty</p>' +
+      '</div>';
   }
-  bar.hidden = mode !== 'always' && cart.length === 0;
+
+  cart.forEach(item => {
+    const itemTotal = item.price * item.qty;
+    const unavailable = isItemUnavailable(item);
+    const dimStyle = unavailable ? ' style="opacity:0.5;"' : '';
+    const disabledAttr = unavailable ? ' disabled' : '';
+    const availabilityStyle = unavailable
+      ? 'font-size:16px; color:#c0392b; font-weight:600;'
+      : 'font-size:16px;';
+
+    const row = document.createElement("div");
+    row.className = "cart-item" + (unavailable ? " cart-item--unavailable" : "");
+
+    row.innerHTML = `
+		<div class="cart-item-info-header">
+		  <img src="${item.image}" alt=""${dimStyle}>
+		  <div class="cart-item-info">
+			<div class="cart-item-info-name"${dimStyle}>${item.name}</div>
+			<div class="cart-price"${dimStyle}>$${item.price.toFixed(2)}</div>
+			<div style="${availabilityStyle}">${getAvailabilityText(item)} </div>
+		  </div>
+		  <button class="cart-delete" onclick="removeFromCart('${item.id}')">
+			🗑
+		  </button>		  
+		</div>
+		
+		<div class="cart-item-footer-container"${dimStyle}>
+			<label style="color:#505050;">Quantity</label>
+			<div class="cart-item-info-footer">
+			  <div class="cart-qty">
+				<button onclick="updateQty('${item.id}', -1)"${disabledAttr}>−</button>
+					<input
+					  type="number"
+					  min="1"
+					  step="1"
+					  value="${item.qty}"
+					  class="cart-qty-input"
+					  onblur="commitQty('${item.id}', this.value)"
+					  onkeydown="if (event.key === 'Enter') this.blur()"${disabledAttr}
+					/>
+				<button onclick="updateQty('${item.id}', 1)"${disabledAttr}>+</button>
+			  </div>
+
+			  <div class="cart-item-total">
+				${unavailable ? '—' : '$' + itemTotal.toFixed(2)}
+			  </div>
+
+
+			</div>
+		</div>
+    `;
+
+    container.appendChild(row);
+  });
+
+  // If any item is still in the "Adjusted" flash phase, schedule a re-render
+  // timed to when the first label needs to change (3s from adjustedAt)
+  var earliestRefreshMs = null;
+  cart.forEach(function(item) {
+    if (!item.adjustedForAvailability) return;
+    var secs = (Date.now() - (item.adjustedAt || 0)) / 1000;
+    if (secs < 3) {
+      var ms = (3 - secs) * 1000 + 100;
+      if (earliestRefreshMs === null || ms < earliestRefreshMs) earliestRefreshMs = ms;
+    }
+  });
+  if (earliestRefreshMs !== null) setTimeout(renderCart, earliestRefreshMs);
+
+  // Totals only count items that can actually be booked
+  const availableItems = cart.filter(item => !isItemUnavailable(item));
+  renderCartTotals(availableItems);
+
+
+  //disable checkout button if cart is empty or has unavailable items
+	const checkoutBtn = document.getElementById("checkoutBtn");
+
+	if (checkoutBtn) {
+
+	  const hasUnavailable = availableItems.length < cart.length;
+	  const canCheckout = cart.length > 0 && !hasUnavailable;
+
+	  if (canCheckout) {
+		checkoutBtn.disabled = false;
+		checkoutBtn.classList.remove("disabled");
+	  } else {
+		checkoutBtn.disabled = true;
+		checkoutBtn.classList.add("disabled");
+	  }
+
+	  renderUnavailableNote(checkoutBtn, hasUnavailable);
+
+	}
+
+
+
 }
 
-function renderCheckoutButton(cart, bookable) {
-  const btn = document.getElementById('checkoutBtn');
-  if (!btn) return;
-  const hasUnavailable = bookable.length < cart.length;
-  // Nor while a new date or time is being picked and not yet saved
-  const editing = ['cartDateEdit', 'cartTimesEdit'].some(id => document.getElementById(id)?.hidden === false);
-  btn.disabled = cart.length === 0 || hasUnavailable || editing;
-  const note = document.getElementById('cartUnavailableNote');
-  if (note) note.hidden = !hasUnavailable;
+function renderUnavailableNote(checkoutBtn, show) {
+  let note = document.getElementById("cartUnavailableNote");
+
+  if (!note) {
+    note = document.createElement("p");
+    note.id = "cartUnavailableNote";
+    note.style.cssText = "color:#c0392b; font-size:14px; margin:8px 0 0; text-align:center;";
+    note.textContent = "Remove unavailable items or choose a different date to continue.";
+    const anchor = checkoutBtn.parentElement || checkoutBtn;
+    anchor.insertAdjacentElement("afterend", note);
+  }
+
+  note.style.display = show ? "block" : "none";
+}
+
+function renderCartTotals(cart) {
+  const { subtotal, tax, total } = calculateOrderTotals(cart);
+  const isEmpty = cart.length === 0;
+
+  const values = {
+    cartSubtotal: subtotal,
+    cartDelivery: DELIVERY_FEE,
+    cartTax: isEmpty ? 0 : tax,
+    cartTotal: isEmpty ? 0 : total
+  };
+
+  Object.keys(values).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = formatMoney(values[id]);
+  });
 }
 
 /* --------------------
-   Going to the order and to checkout
+   Open / Close
 -------------------- */
+let savedScrollY = 0;
+
 function openCart() {
-  window.location.href = '/review';
+  savedScrollY = window.scrollY;
+
+  document.body.style.position = "fixed";
+  document.body.style.top = `-${savedScrollY}px`;
+  document.body.style.left = "0";
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+
+  document.getElementById("cartOverlay").classList.add("open");
 }
+
+function closeCart() {
+  const overlay = document.getElementById("cartOverlay");
+
+  overlay.classList.remove("open");
+  overlay.classList.add("closing");
+
+  document.body.style.position = "";
+  document.body.style.top = "";
+  document.body.style.left = "";
+  document.body.style.right = "";
+  document.body.style.width = "";
+
+  window.scrollTo(0, savedScrollY);
+
+  setTimeout(() => {
+    overlay.classList.remove("closing");
+  }, 400);
+}
+
+/* Close when clicking backdrop */
+document.getElementById('cartOverlay').addEventListener('click', e => {
+  if (e.target.id === 'cartOverlay') closeCart();
+});
+
 
 function goToCheckout() {
   if (getCart().some(isItemUnavailable)) {
-    if (document.getElementById('checkoutBtn')) renderCart();
-    else openCart();
+    renderCart();
     return;
   }
+  closeCart();
   const rentalDates   = AvailabilityService.getRentalDates();
   const storedDropoff = localStorage.getItem('rrpr_dropoff');
   const storedPickup  = localStorage.getItem('rrpr_pickup');
@@ -309,9 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Page restored from the back/forward cache
 window.addEventListener('pageshow', e => {
-  if (!e.persisted) return;
-  renderCart();
-  checkCartOnReturn();
+  if (e.persisted) checkCartOnReturn();
 });
 
 // Tab left open and viewed again
@@ -319,14 +441,9 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') checkCartOnReturn();
 });
 
-// The cart was changed in another tab
-window.addEventListener('storage', e => {
-  if (e.key === CART_KEY) renderCart();
-});
-
 
 // Brings each cart item in line with the latest availability check.
-// Unavailable items stay in the cart (they are labelled and block checkout);
+// Unavailable items stay in the cart (renderCart labels them and blocks checkout);
 // quantities above what's available are lowered.
 // Returns only what changed in this check, for the "items changed" banner.
 function refreshCartAvailability() {
@@ -356,14 +473,15 @@ function refreshCartAvailability() {
     }
 
     // Clamp qty if it exceeds new availability
-    if (item.qty > newAvailableQty) {
-      item.adjustedForAvailability = true;
-      item.adjustedAt = Date.now();
-      item.qty = newAvailableQty;
+	if (item.qty > newAvailableQty) {
 
-      changes.reduced.push({ name: item.name, qty: newAvailableQty });
-      changed = true;
-    }
+	  item.adjustedForAvailability = true;
+	  item.adjustedAt = Date.now();
+	  item.qty = newAvailableQty;
+
+	  changes.reduced.push({ name: item.name, qty: newAvailableQty });
+	  changed = true;
+	}
   });
 
   if (changed) {
@@ -380,30 +498,115 @@ function refreshCartAvailability() {
 function showCartChangesBanner(changes) {
   if (!changes || (changes.unavailable.length === 0 && changes.reduced.length === 0)) return;
 
-  document.getElementById('cartChangesBanner')?.remove();
+  const existing = document.getElementById('cartChangesBanner');
+  if (existing) existing.remove();
 
   const banner = document.createElement('div');
   banner.id = 'cartChangesBanner';
-  banner.className = 'banner';
-  banner.setAttribute('role', 'alert');
+  banner.setAttribute('role', 'status');
+  banner.style.cssText =
+    'position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:10000;' +
+    'width:calc(100% - 32px); max-width:560px; box-sizing:border-box;' +
+    'background:#fff8e5; color:#333; border:1px solid #f0c36d; border-radius:8px;' +
+    'box-shadow:0 4px 16px rgba(0,0,0,0.15); padding:14px 40px 14px 16px; font-size:15px; line-height:1.4;';
 
-  const message = document.createElement('p');
-  message.textContent = 'Some items in your order changed for these dates:';
-  const list = document.createElement('ul');
-  const line = text => {
-    const li = document.createElement('li');
-    li.textContent = text;
-    list.appendChild(li);
-  };
-  changes.unavailable.forEach(name => line(`${name}: not available`));
-  changes.reduced.forEach(r => line(`${r.name}: lowered to ${r.qty}, all we have`));
+  const message = document.createElement('div');
+  message.textContent = 'Some items in your cart are no longer available for the selected dates:';
+  banner.appendChild(message);
 
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.setAttribute('aria-label', 'Close message');
-  close.textContent = '×';
-  close.onclick = () => banner.remove();
+  const lines = [];
+  changes.unavailable.forEach(name => lines.push([name, ' - no longer available']));
+  changes.reduced.forEach(r => lines.push([r.name, ` - only ${r.qty} available`]));
 
-  banner.append(message, list, close);
+  const list = document.createElement('div');
+  list.style.cssText = 'margin-top:6px;';
+  lines.forEach(([name, text]) => {
+    const line = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = name;
+    line.appendChild(strong);
+    line.appendChild(document.createTextNode(text));
+    list.appendChild(line);
+  });
+  banner.appendChild(list);
+
+  if (document.getElementById('cartOverlay')) {
+    const viewBtn = document.createElement('button');
+    viewBtn.type = 'button';
+    viewBtn.textContent = 'View cart';
+    viewBtn.style.cssText =
+      'margin-top:10px; padding:6px 14px; border:none; border-radius:6px;' +
+      'background:#333; color:#fff; font-size:14px; cursor:pointer;';
+    viewBtn.addEventListener('click', () => {
+      banner.remove();
+      openCart();
+      renderCart();
+    });
+    banner.appendChild(viewBtn);
+  }
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', 'Dismiss');
+  closeBtn.textContent = '×';
+  closeBtn.style.cssText =
+    'position:absolute; top:8px; right:10px; border:none; background:none;' +
+    'font-size:22px; line-height:1; color:#666; cursor:pointer;';
+  closeBtn.addEventListener('click', () => banner.remove());
+  banner.appendChild(closeBtn);
+
   document.body.appendChild(banner);
+}
+
+
+
+function getAvailabilityText(item) {
+
+  const dates = AvailabilityService.getRentalDates();
+
+  // No event date selected
+  if (!dates) {
+    return "Select date for availability";
+  }
+
+  if (isItemUnavailable(item)) {
+    return "Unavailable for selected date";
+  }
+
+  // Get LIVE availability from cache
+  const liveItem = AvailabilityService.getProductAvailability(item.id);
+
+  if (!liveItem) {
+    return "Checking availability...";
+  }
+
+  const availableQty = liveItem.availableQty;
+  const requestedQty = item.qty;
+
+  if (availableQty === 0) {
+    return "Unavailable for selected date";
+  }
+
+  // Show adjustment message for 3 seconds
+  if (item.adjustedForAvailability) {
+
+    const secondsSinceAdjustment =
+      (Date.now() - (item.adjustedAt || 0)) / 1000;
+
+    if (secondsSinceAdjustment < 3) {
+      return `Adjusted to available quantity (${availableQty})`;
+    }
+
+    if (secondsSinceAdjustment < 60) {
+      return `Only ${availableQty} available for selected date`;
+    }
+
+    return "Available";
+  }
+  
+  if (requestedQty < availableQty) {
+    return "Available";
+  }
+
+  return "Available";
 }

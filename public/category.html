@@ -14,13 +14,22 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
 	<title>Red Rock Party Rentals</title>
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/theme.css" />
 	
+	<link rel="stylesheet" href="/style.css" />
+	<link rel="stylesheet" href="/cart.css" />
+	<link rel="stylesheet" href="/book-now-component.css" />
+	<link rel="stylesheet" href="/product.css" />
 
+
+
+	<!-- Lora font for all text -->
+	<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&display=swap" rel="stylesheet">
+
+	<!-- datepicker -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 	
+	<!-- font awesome cart icon -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
 
 
 	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
@@ -28,47 +37,173 @@
 	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
 	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
 
+	<style>
+	.category-header {
+	  text-align: center;
+	  font-size: 36px;
+	  margin: 30px 0 10px;
+	  color: #8b0000;
+	}
+
+	.rr-category-grid {
+		margin-top: 14px;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-evenly;
+		gap: 18px;
+		padding:1.5rem;
+	}
+
+
+
+
+	</style>
+
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+	
+	<header>
+	  <nav class="navbar" id="navbar" style="position:static;">
+		<div class="logo">
+			<a href="index.html" >
+				<img src="/images/logo.webp" alt="Red Rock Logo" />
+				<span style="Color:rgba(0,0,0,.8);">Red Rock Party Rentals</span>
+			</a>
+		</div>
+		<div style="display:flex;">
+			<button class="cart-toggle-mobile" aria-label="Open cart" onclick="openCart()">
+			  <i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i>
+			</button>
+			<button class="menu-toggle" id="menu-toggle" aria-label="Open Menu" style="color:#ccc;">&#9776;</button>
+		</div>
+		<ul class="nav-links" id="nav-links">
+		  <li><a href="index.html" style="color: rgba(0,0,0,.8);">Home</a></li>
+		  <li><a href="rentals.html" style="color: rgba(0,0,0,.8);">Rentals</a></li>
+		  <li><a href="book.html" style="color: rgba(0,0,0,.8);">Book</a></li>
+		  <li><a href="contact.html" style="color: rgba(0,0,0,.8);">Contact</a></li>
+		  <button class="cart-toggle" aria-label="Open cart" onclick="openCart()">
+			  <i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i>
+		  </button>
+		</ul>
+	  </nav>
+	</header>
 
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="/">
-        <img src="/images/logo.webp" alt="" width="44" height="44" />
-        <span>Red Rock Party Rentals</span>
-      </a>
-      <nav class="nav-links" id="nav-links" aria-label="Main">
-        <a href="/">Home</a>
-        <a href="/rentals">Rentals</a>
-        <a href="/book">Book</a>
-        <a href="/contact">Contact</a>
-      </nav>
-      <div class="head-tools">
-        <a href="tel:+17027062455" aria-label="Call 702-706-2455"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg></a>
-        <a class="bag" href="/review" aria-label="Your order"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 12.4h11L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span data-cart-count hidden></span></a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      </div>
-    </div>
-  </header>
+	<div class="breadcrumb" id="breadcrumb" style="margin:0.75rem 1.5rem;padding:0px;"></div>
 
-  <main class="wrap page">
-    <div class="breadcrumb" id="breadcrumb"></div>
-    <h1 id="categoryTitle"></h1>
-    <p class="date-hint" id="dateHint"></p>
-    <ul class="rows" id="categoryGrid"></ul>
-    <a class="more" href="/rentals">See all rentals</a>
-  </main>
+	<div class="category-header" id="categoryTitle"></div>
 
-  <script src="/navbar-scroll.js"></script>
-  <script src="/availabilityService.js"></script>
-  <script src="/product_data.js"></script>
-  <script src="/pricing.js"></script>
-  <script src="/cart.js"></script>
-  <script src="/offers.js"></script>
-  <script>
+	<div class="rr-category-grid" id="categoryGrid"></div>
+
+	<!-- CART OVERLAY -->
+	<div id="cartOverlay" class="cart-overlay">
+	  <div class="cart-panel cart-panel--fullscreen">
+
+		<header class="cart-header">
+		  <button class="cart-back" style="font-size:30px;" onclick="closeCart()">←</button>
+		  <h2 style="margin-bottom:0;font-size:30px;">Cart</h2>
+		  <button class="cart-close" onclick="closeCart()">✕</button>
+		</header>
+
+
+		<div class="cart-scroll-area">
+		  <div id="cart-booking-info" style="background:#eee; padding:14px 16px; border-bottom:1px solid #ddd;">
+
+		    <div class="cart-info-row" id="cartDateRow">
+		      <div>
+		        <div class="cart-info-label">Event Date</div>
+		        <div class="cart-info-value" id="cartDateValue">Not selected</div>
+		      </div>
+		      <button class="cart-info-edit" id="cartEditDateBtn">Edit</button>
+		    </div>
+
+		    <div id="cartDateEdit" style="display:none; padding-top:8px;">
+		      <div class="cart-info-label" style="margin-bottom:8px;">Select Event Date</div>
+		      <div id="cart-panel-booking-form">
+		        <div class="dropdown-wrapper" style="width:100%;">
+		          <div class="dropdown-icon-calendar"></div>
+		          <div class="dropdown-divider"></div>
+		          <input type="text" id="dateStart2" placeholder="Select a date" required>
+		        </div>
+		      </div>
+		    </div>
+
+		    <div class="cart-info-sep"></div>
+
+		    <div class="cart-info-row" id="cartTimesRow">
+		      <div style="flex:1; min-width:0;">
+		        <div class="cart-info-label">Dropoff &amp; Pickup</div>
+		        <div class="cart-info-value" id="cartTimesValue">Not selected</div>
+		      </div>
+		      <button class="cart-info-edit" id="cartEditTimesBtn">Edit</button>
+		    </div>
+
+		    <div id="cartTimesEdit" style="display:none; padding-top:10px;">
+		      <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;">
+		        <div class="cart-info-label" style="margin-bottom:0;">Select Dropoff &amp; Pickup Times</div>
+		        <button id="cartCancelTimesBtn" type="button" class="cart-info-edit">Cancel</button>
+		      </div>
+		      <div class="schedule-group">
+		        <div class="schedule-group-title">Dropoff</div>
+		        <div id="cartDropoffOptions" class="time-option-grid"></div>
+		      </div>
+		      <div class="schedule-group">
+		        <div class="schedule-group-title">Pickup</div>
+		        <div id="cartPickupOptions" class="time-option-grid"></div>
+		      </div>
+		      <div style="display:none;">
+		        <label style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); display:block; margin-bottom:0.4rem;">Notes (optional)</label>
+		        <textarea id="cartDeliveryNotes" placeholder="Gate code or delivery instructions? If you need a specific time, please contact us before ordering."
+		                  style="width:100%; box-sizing:border-box; font-family:'Lora',serif; font-size:0.85rem; padding:8px 10px; border:1px solid #ddd; resize:none; height:60px; color:#333;"></textarea>
+		      </div>
+		      <button id="cartConfirmTimesBtn" type="button" class="find-rentals-btn"
+		              style="font-size:0.82rem; padding:0.65rem 1rem; width:100%; margin-top:0.25rem;">
+		        Confirm Times
+		      </button>
+		    </div>
+
+		    <div id="CheckingAvailabilityNote" class="checking-availability-message"
+		         style="display:none; padding:14px 0; font-size:1rem;">
+		      <i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i>Checking availability&hellip;
+		    </div>
+
+		  </div>
+		  <div id="cartItems" class="cart-items"></div>
+		</div><!-- /cart-scroll-area -->
+
+		<footer class="cart-footer">
+		  <div class="cart-summary">
+		  	<div class="cart-line"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+		  	<div class="cart-line"><span>Delivery</span><strong id="cartDelivery">$40.00</strong></div>
+		  	<div class="cart-line" style="display:none;"><span>Sales tax (8.375%)</span><strong id="cartTax">$0.00</strong></div>
+		  	<div class="cart-line total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+		  </div>
+
+			<div class="button-row" style="display:flex;gap:10px;">
+			  <button class="back-btn" onclick="closeCart()">Continue Shopping</button>
+			  <button id="checkoutBtn" class="checkout-btn" onclick="goToCheckout()">Checkout →</button>
+			</div>		
+		</footer>
+
+	  </div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+	<script src="/navbar-scroll.js"></script>
+	<script src="/availabilityService.js"></script>
+	<script src="/product_data.js"></script>
+	<script src="/pricing.js"></script>
+	<script src="/cart.js"></script>
+	<script src="/book-now-component.js"></script>
+	<script src="/dropoff_pickup_rules.js"></script>
+	<script src="/closed_days.js"></script>
+	<script src="/cart-booking.js"></script>
+
+	<script>
 	/* -------------------------
 	   Get Category from URL
 	------------------------- */
@@ -114,27 +249,49 @@
 	/* -------------------------
 	   Render Products
 	------------------------- */
-	const CLOTH_AFTER = {
-	  [RR.ID.table6]: 'six', [RR.ID.table8]: 'eight', [RR.ID.tableRound]: 'round', [RR.ID.tableCocktail]: 'cocktail'
-	};
+	const grid = document.getElementById("categoryGrid");
 
-	function renderCategory() {
-	  const grid = document.getElementById("categoryGrid");
-	  grid.replaceChildren(...RR.catalog()
-		.filter(i => i.category === categoryName && !i.hidden)
-		.flatMap(i => [RR.row(i), ...(CLOTH_AFTER[i.id] ? [RR.clothLine(CLOTH_AFTER[i.id])] : [])]));
-	  RR.sync();
-	}
-	renderCategory();
+	const money = (v) => "$" + Number(v).toFixed(2);
 
-	const hasDates = !!AvailabilityService.getRentalDates();
-	document.getElementById('dateHint').innerHTML = hasDates
-	  ? 'Showing what’s available for your dates. <a href="/book">See or change your dates</a>'
-	  : 'Add what you like, or <a href="/book">choose your date first</a> to see what’s available that day.';
-	if (hasDates) AvailabilityService.ensureAvailability().then(renderCategory).catch(err => console.warn(err));
+	window.PRODUCT_DATA
+	  .filter(p => p["Category"] === categoryName && !p.HideFromListings)
+	  .forEach(item => {
+
+		const card = document.createElement("div");
+		card.className = "rr-card";
+
+		card.innerHTML = `
+		  <a href="/product?id=${item.Product_ID}">
+			<img class="rr-card__img" src="${item.Image}" />
+		  </a>
+		  <div class="rr-card__body">
+			<div class="rr-card__name">
+			  ${item["Item Name"]} - ${money(item["Rental Price"])}
+			</div>
+			<button class="rr-btn-addToCart">Add To Cart</button>
+		  </div>
+		`;
+
+		card.querySelector("button").onclick = () => {
+		  addToCart({
+			id: item.Product_ID,
+			product_id: item.Product_ID,
+			name: item["Item Name"],
+			price: item["Rental Price"],
+			image: item.Image,
+			availableQty: item["Quantity Available"]
+		  });
+		};
+
+		grid.appendChild(card);
+	  });
 
 	function renderCategoryBreadcrumb(categoryName) {
+
 	  const breadcrumb = document.getElementById("breadcrumb");
+	  if (!breadcrumb) return;
+
+
 	  breadcrumb.innerHTML = `
 		<a href="/">Home</a>
 		<span class="breadcrumb-sep">›</span>
@@ -143,11 +300,13 @@
 		<span>${categoryName}</span>
 	  `;
 	}
-
+	
 	document.addEventListener("DOMContentLoaded", () => {
-		renderCategoryBreadcrumb(categoryTitle);
+		renderCategoryBreadcrumb(categoryName);
 	});
-  </script>
-  <script src="/site-footer.js"></script>
+
+	</script>
+
+<script src="/site-footer.js"></script>
 </body>
 </html>

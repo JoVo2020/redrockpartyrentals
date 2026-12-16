@@ -14,8 +14,7 @@
   <title>Checkout | Red Rock Party Rentals</title>
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/theme.css" />
+  <link rel="stylesheet" href="/checkout.css" />
 
 
 	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
@@ -39,40 +38,82 @@
     </div>
   </header>
 
-<main class="co wrap co-thanks">
-  <div class="co-main">
-    <h1 id="orderHeading" role="status">Checking your payment…</h1>
-    <p class="co-lead" id="orderMessage">This only takes a moment. Please keep this page open.</p>
-    <div class="button-row"><button class="continue-btn" id="orderAction" type="button" style="display:none;"></button></div>
 
-    <div data-order-details style="display:none;">
-    <div class="co-recap"><div><h2>Dropoff and pickup</h2><div id="scheduleInfo"></div></div></div>
-    <div class="co-recap"><div><h2>Delivery address</h2><div id="addressInfo"></div></div></div>
-    <div class="co-recap"><div><h2>Contact</h2><div id="contactInfo"></div></div></div>
-    <div class="co-recap co-recap-notes"><div><h2 id="divnotesheader">Notes</h2><div id="divnotes"></div></div></div>
+<h1 class="checkout-title" id="orderHeading" role="status">Checking your payment…</h1>
 
-    <p>Please contact us if you have any questions or updates to your order.</p>
-    <div class="button-row">
-      <button class="continue-btn" type="button" onclick="goToContactPage()">Contact Us</button>
+
+<div class="checkout-container">
+
+	<div class="checking-availability-message" id="orderMessage">This only takes a moment. Please keep this page open.</div>
+
+	<button class="continue-btn" id="orderAction" type="button" style="display:none;"></button>
+
+  <div data-order-details style="display:none;">
+
+  <section class="review-part">
+    <h2>Your Items</h2>
+    <div class="review-text" id="checkoutCartItems"></div>
+  </section>
+
+  <section class="review-part">
+    <h2>Contact Info</h2>
+    <div class="review-text" id="contactInfo"></div>
+  </section>
+
+  <section class="review-part">
+    <h2>Delivery Address</h2>
+    <div class="review-text" id="addressInfo"></div>
+  </section>
+
+  <section class="review-part">
+    <h2>Dropoff &amp; Pickup Schedule</h2>
+    <div class="review-text" id="scheduleInfo"></div>
+  </section>
+
+
+    <div class="form-group review-part" id="notesPart">
+		<h2 id="divnotesheader">Notes</h2>
+      <div class="review-text" id="divnotes"></div>
     </div>
+
+	<!--<div class="checking-availability-message">Payment via cash or Zelle due at time of drop off.</div> -->
+
+
+
+
+  <!-- SUMMARY -->
+  <div class="section summary">
+    <div class="summary-line">
+      <span>Subtotal</span>
+      <span id="subtotal">$0.00</span>
+    </div>
+    <div class="summary-line">
+      <span>Delivery</span>
+      <span id="delivery">$40.00</span>
+    </div>
+    <div class="summary-line" style="display:none;">
+      <span>Sales tax (8.375%)</span>
+      <span id="tax">$0.00</span>
+    </div>
+    <div class="summary-line total">
+      <span>Total</span>
+      <span id="total">$0.00</span>
     </div>
   </div>
-  <details class="co-summary" id="orderSummary" data-order-details style="display:none;">
-      <summary><span>Your order</span><b id="summaryTotal"></b></summary>
-      <div class="co-summary-body">
-        <h2>Your Order</h2>
-        <div id="checkoutCartItems"></div>
-        <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
-        <div class="summary-line"><span>Delivery and pickup</span><span id="delivery">$40.00</span></div>
-        <div class="summary-line" style="display:none;"><span>Sales tax (8.375%)</span><span id="tax">$0.00</span></div>
-        <div class="summary-line total"><span>Total</span><span id="total">$0.00</span></div>
-      </div>
-    </details>
-</main>
+  
+  </div>
+
+	<div class="checking-availability-message" data-order-details style="display:none;">Please contact us if you have any questions or updates to your order.</div>
+
+    <button class="continue-btn" onclick="goToContactPage()">
+      Contact Us
+    </button>
+</div>
+
 
 <script src="/pricing.js"></script>
 <script src="/checkout.js"></script>
-<script src="/checkout-form.js"></script>
+
 
 <script src="/site-footer.js" data-variant="slim"></script>
 </body>

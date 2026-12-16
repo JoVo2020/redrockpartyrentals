@@ -1,9 +1,3 @@
-/**
- * cart-booking.js
- * ----------------------------------------
- * Saves the event date and the drop-off and pickup times, for every page that asks for them.
- * On the order page (/review) it also runs the box where they can be changed.
- */
 (function () {
 
   // '2027-02-25' as a local date. The calendars show month/day/year, so given the text itself they
@@ -12,20 +6,15 @@
     var p = iso.split('-').map(Number);
     return new Date(p[0], p[1] - 1, p[2]);
   }
-  // Only the order page has the box; the booking steps bring their own choices
-  var hasBox = !!document.getElementById('cart-booking-info');
+  if (!document.getElementById('cart-booking-info')) return;
 
-  // ── Order page helpers ──────────────────────────────────────────────────────
+  // ── Cart-local helpers ──────────────────────────────────────────────────────
 
-  function show(id, visible) {
-    var el = document.getElementById(id);
-    if (el) el.hidden = !visible;
-  }
-
-  // Checkout waits until the change is finished or cancelled; renderCart() frees the button again
   function disableCheckout() {
     var btn = document.getElementById('checkoutBtn');
-    if (btn) btn.disabled = true;
+    if (!btn) return;
+    btn.disabled = true;
+    btn.classList.add('disabled');
   }
 
   function calcDate(eventIso, daysCalc) {
@@ -58,6 +47,7 @@
       var isDefault  = hasDefault ? opt.default : (i === 0);
       return buildCartOptionCard(radioName, actualDate, opt.time, isDefault);
     }).join('');
+    container.style.gridTemplateColumns = '1fr';
   }
 
   function buildCartOptionCard(radioName, actualDate, timeWindow, isDefault) {
@@ -66,8 +56,9 @@
     var value   = JSON.stringify({ date: actualDate.toISOString(), window: timeWindow });
     return '<label class="time-option-card">' +
       '<input type="radio" name="' + radioName + '" value=\'' + value + '\'' + (isDefault ? ' checked' : '') + '>' +
-      '<span class="time-option-card__day">' + dayStr + ', ' + dateStr + '</span>' +
-      '<span class="time-option-card__window">' + timeWindow + '</span>' +
+      '<div class="time-option-card__day">' + dayStr + '</div>' +
+      '<div class="time-option-card__date">' + dateStr + '</div>' +
+      '<div class="time-option-card__window">' + timeWindow + '</div>' +
       '</label>';
   }
 
@@ -112,6 +103,7 @@
         var isDefault  = hasDefault ? opt.default : (i === 0);
         return buildCartOptionCard(radioName, actualDate, opt.time, isDefault);
       }).join('');
+      container.style.gridTemplateColumns = '1fr';
     }
 
     renderOptions('cartDropoffOptions', rule.dropoff, 'cartDropoff');
@@ -143,11 +135,9 @@
         var fmt = function (isoStr) {
           return new Date(isoStr).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
         };
-        // "7:00 AM – 11:00 AM" reads as "7 AM – 11 AM" here; what is saved stays as it was
-        var hours = function (w) { return String(w).replace(/:00/g, ''); };
         timesEl.innerHTML =
-          'Drop-off: ' + fmt(dd.dropoffDate) + ', ' + hours(dd.dropoffWindow) + '<br>' +
-          'Pickup: '  + fmt(pd.pickupDate)  + ', ' + hours(pd.pickupWindow);
+          'Dropoff: ' + fmt(dd.dropoffDate) + ', ' + dd.dropoffWindow + '<br>' +
+          'Pickup: '  + fmt(pd.pickupDate)  + ', ' + pd.pickupWindow;
       } else {
         timesEl.textContent = 'Not selected';
       }
@@ -174,13 +164,13 @@
     var notesEl = document.getElementById('cartDeliveryNotes');
     if (notesEl) notesEl.value = localStorage.getItem('rrpr_notes') || '';
 
-    show('cartTimesRow', false);
-    show('cartTimesEdit', true);
+    document.getElementById('cartTimesRow').style.display  = 'none';
+    document.getElementById('cartTimesEdit').style.display = 'block';
   }
 
   function cartCloseTimesEdit() {
-    show('cartTimesEdit', false);
-    show('cartTimesRow', true);
+    document.getElementById('cartTimesEdit').style.display = 'none';
+    document.getElementById('cartTimesRow').style.display  = 'flex';
   }
 
   // ── Shared actions (work on any page) ───────────────────────────────────────
@@ -196,10 +186,9 @@
       var fp2 = document.getElementById('dateStart2');
       if (fp1 && fp1._flatpickr) fp1._flatpickr.setDate(calendarDate(iso), false);
       if (fp2 && fp2._flatpickr) fp2._flatpickr.setDate(calendarDate(iso), false);
-      show('cartDateEdit', false);
-      show('cartDateRow', true);
+      document.getElementById('cartDateEdit').style.display = 'none';
+      document.getElementById('cartDateRow').style.display  = 'flex';
       refreshCartBookingInfo();
-      if (hasBox) renderCart();
       return;
     }
 
@@ -215,17 +204,17 @@
     if (fp2 && fp2._flatpickr) fp2._flatpickr.setDate(calendarDate(iso), false);
 
     // Collapse date edit form
-    show('cartDateEdit', false);
-    show('cartDateRow', true);
+    document.getElementById('cartDateEdit').style.display = 'none';
+    document.getElementById('cartDateRow').style.display  = 'flex';
 
     refreshCartBookingInfo();
-    if (hasBox) cartOpenTimesEdit();
+    cartOpenTimesEdit();
 
-    // The booking steps ask for the times next
+    // Stepper hook — only present on book2.html
     if (typeof window.stepperOnDateSelected === 'function') {
       window.stepperOnDateSelected(iso);
     } else {
-      // Order page: save the usual times right away; they show on the page with an Edit button
+      // Non-book pages: auto-confirm cart defaults (no stepper to do it)
       var cartDropoffInput = document.querySelector('#cartDropoffOptions input[name="cartDropoff"]:checked');
       var cartPickupInput  = document.querySelector('#cartPickupOptions input[name="cartPickup"]:checked');
       if (cartDropoffInput && cartPickupInput) {
@@ -275,40 +264,57 @@
 
     // Async availability → re-render cart (uses the cache when it's still valid)
     var note = document.getElementById('CheckingAvailabilityNote');
-    if (note) note.hidden = false;
+    if (note) note.style.display = 'block';
     var check = AvailabilityService.ensureAvailability()
       .then(function () {
         var changes = (typeof refreshCartAvailability === 'function') ? refreshCartAvailability() : null;
         if (typeof renderCart === 'function') renderCart();
-        // Say so when the new dates changed the order. On the way to checkout the steps do it.
-        if (document.body.dataset.flow !== 'checkout') showCartChangesBanner(changes);
         return changes;
       })
       .finally(function () {
-        if (note) note.hidden = true;
+        if (note) note.style.display = 'none';
       });
 
-    check.catch(function (err) {
-      console.warn('Availability check failed after confirming times.', err);
-    });
-
     // Stepper hook — receives the availability check so it can wait on it
-    if (typeof window.stepperOnTimesConfirmed === 'function') window.stepperOnTimesConfirmed(check);
+    if (typeof window.stepperOnTimesConfirmed === 'function') {
+      window.stepperOnTimesConfirmed(check);
+    } else {
+      check.catch(function (err) {
+        console.warn('Availability check failed after confirming times.', err);
+      });
+    }
   };
 
-  // ── DOMContentLoaded ────────────────────────────────────────────────────────
-  if (!hasBox) return;
+  // ── Register window callbacks for book-steps.js ─────────────────────────────
+  window.cartRefreshInfo    = refreshCartBookingInfo;
+  window.cartOpenTimesEdit  = cartOpenTimesEdit;
+  window.cartCloseTimesEdit = cartCloseTimesEdit;
 
+  // ── DOMContentLoaded ────────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', function () {
 
     refreshCartBookingInfo();
+
+    // Click on label area → trigger Edit button
+    var cartDateRowDiv = document.querySelector('#cartDateRow > div');
+    if (cartDateRowDiv) {
+      cartDateRowDiv.addEventListener('click', function () {
+        document.getElementById('cartEditDateBtn').click();
+      });
+    }
+    var cartTimesRowDiv = document.querySelector('#cartTimesRow > div');
+    if (cartTimesRowDiv) {
+      cartTimesRowDiv.addEventListener('click', function () {
+        document.getElementById('cartEditTimesBtn').click();
+      });
+    }
 
     // Edit date
     document.getElementById('cartEditDateBtn').addEventListener('click', function () {
       var storedDate = JSON.parse(localStorage.getItem('rrpr_event_date') || 'null');
       var fp2 = document.getElementById('dateStart2');
-      show('cartDateRow', false);
-      show('cartDateEdit', true);
+      document.getElementById('cartDateRow').style.display  = 'none';
+      document.getElementById('cartDateEdit').style.display = 'block';
       disableCheckout();
       if (fp2 && fp2._flatpickr) {
         if (storedDate) {

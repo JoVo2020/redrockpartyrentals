@@ -14,8 +14,7 @@
   <title>Checkout | Red Rock Party Rentals</title>
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/theme.css" />
+  <link rel="stylesheet" href="/checkout.css" />
 
 
 	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
@@ -38,68 +37,106 @@
     </div>
   </header>
 
-<main class="co wrap">
-  <ol class="co-steps" aria-label="Checkout steps"><li class="done"><a href="/checkout">Contact</a></li><li aria-current=step><span>Address</span></li><li><span>Review and pay</span></li></ol>
-  <div class="co-main">
-    <h1>Where Should We <em>Deliver?</em></h1>
-    <p class="co-notice" id="checkoutNotice" role="alert" hidden></p>
-    <div class="co-recap">
-      <div><h2>Contact</h2><div id="contactInfo"></div></div>
-      <a class="co-change" href="/checkout" aria-label="Change contact details">Change</a>
-    </div>
-    <form class="co-form" data-next="continueToPlaceOrder" novalidate>
-        <div class="form-group ">
-          <label for="street">Street address</label>
-          <input type="text" id="street" name="street" autocomplete="address-line1" autocapitalize="words" required aria-describedby="streetError" />
-          <p class="field-error" id="streetError" hidden></p>
-        </div>
-        <div class="form-group ">
-          <label for="unit">Apartment or suite <i>(optional)</i></label>
-          <input type="text" id="unit" name="unit" autocomplete="address-line2" aria-describedby="unitError" />
-          <p class="field-error" id="unitError" hidden></p>
-        </div>
-        <div class="form-group ">
-          <label for="city">City</label>
-          <input type="text" id="city" name="city" autocomplete="address-level2" autocapitalize="words" required aria-describedby="cityError" />
-          <p class="field-error" id="cityError" hidden></p>
-        </div>
-        <div class="form-pair">
-        <div class="form-group ">
-          <label for="state">State</label>
-          <input type="text" id="state" name="state" autocomplete="address-level1" autocapitalize="characters" value="NV" required aria-describedby="stateError" />
-          <p class="field-error" id="stateError" hidden></p>
-        </div>
-        <div class="form-group ">
-          <label for="zip">ZIP code</label>
-          <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required aria-describedby="zipError" />
-          <p class="field-error" id="zipError" hidden></p>
-        </div>
-        </div>
-        <div class="button-row">
-          <button class="back-btn2" type="button" onclick="goBackToCheckoutPage()">Back</button>
-          <button class="continue-btn" type="submit">Continue</button>
-        </div>
-    </form>
-  </div>
-  <details class="co-summary" id="orderSummary">
-      <summary><span>Your order</span><b id="summaryTotal"></b></summary>
-      <div class="co-summary-body">
-        <h2>Your Order</h2>
-        <div id="checkoutCartItems"></div>
-        <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
-        <div class="summary-line"><span>Delivery and pickup</span><span id="delivery">$40.00</span></div>
-        <div class="summary-line" style="display:none;"><span>Sales tax (8.375%)</span><span id="tax">$0.00</span></div>
-        <div class="summary-line total"><span>Total</span><span id="total">$0.00</span></div>
-        <h3>Dates</h3>
-        <div id="scheduleInfo"></div>
-        <a class="co-change" href="/review">Change items or dates</a>
-      </div>
-    </details>
-</main>
+<h1 class="checkout-title">Checkout</h1>
 
+<div class="checkout-container">
+
+  <!-- CART ACCORDION -->
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">
+        Your Items
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-content" id="checkoutCartItems">
+	  </div>
+    </div>
+  </div>
+
+  <!-- DROPOFF & PICKUP ACCORDION -->
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">
+        Dropoff &amp; Pickup
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-content" id="scheduleInfo">
+	  </div>
+    </div>
+  </div>
+
+  <!-- CONTACT INFO ACCORDION -->
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-header">
+        Contact Info
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-content" id="contactInfo">
+	  </div>
+    </div>
+  </div>
+
+
+  <!-- ADDRESS INFO -->
+  <div class="section">
+    <h2 class="checkout-header">Delivery Address</h2>
+
+    <div class="form-group">
+      <label for="street">Street</label>
+      <input type="text" id="street" autocomplete="address-line1" required />
+    </div>
+
+    <div class="form-group">
+      <label for="unit">Unit</label>
+      <input type="text" id="unit" autocomplete="address-line2"/>
+    </div>
+
+    <div class="form-group">
+      <label for="city">City</label>
+      <input type="text" id="city" autocomplete="address-level2" required />
+    </div>
+
+    <div class="form-group">
+      <label for="state">State</label>
+      <input type="text" id="state" autocomplete="address-level1" required />
+    </div>
+    <div class="form-group">
+      <label for="zip">Zip</label>
+      <input type="number" id="zip" autocomplete="postal-code" inputmode="numeric" required />
+    </div>
+
+	<div class="button-row">
+		<button class="back-btn2" onclick="goBackToCheckoutPage()">Back</button>
+		<button class="continue-btn" onclick="continueToPlaceOrder()">Continue →</button>
+	</div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section summary">
+    <div class="summary-line">
+      <span>Subtotal</span>
+      <span id="subtotal">$0.00</span>
+    </div>
+    <div class="summary-line">
+      <span>Delivery</span>
+      <span id="delivery">$40.00</span>
+    </div>
+    <div class="summary-line" style="display:none;">
+      <span>Sales tax (8.375%)</span>
+      <span id="tax">$0.00</span>
+    </div>
+    <div class="summary-line total">
+      <span>Total</span>
+      <span id="total">$0.00</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="/accordion.js"></script>
 <script src="/pricing.js"></script>
 <script src="/checkout.js"></script>
-<script src="/checkout-form.js"></script>
 
 <script src="/site-footer.js" data-variant="slim"></script>
 </body>
