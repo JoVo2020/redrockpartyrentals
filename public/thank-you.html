@@ -26,12 +26,16 @@
 
 <body data-page="thank-you">
 
-<h3 style="text-align: center;margin-top: 30px;">Your order has been placed!</h3>
+<h3 id="orderHeading" role="status" style="text-align: center;margin-top: 30px;">Checking your payment…</h3>
 
 
 <div class="checkout-container">
 
-	<div class="checking-availability-message" style="padding:15px;color:rgba(0,0,0,.8);">You will receive a confirmation email shortly.</div>
+	<div id="orderMessage" class="checking-availability-message" style="padding:15px;color:rgba(0,0,0,.8);">This only takes a moment. Please keep this page open.</div>
+
+	<button class="continue-btn" id="orderAction" type="button" style="display:none;"></button>
+
+  <div data-order-details style="display:none;">
 
   <!-- CART ACCORDION -->
   <div class="accordion" style="padding-left:0;">
@@ -105,7 +109,9 @@
     </div>
   </div>
   
-	<div class="checking-availability-message" style="padding:15px;color:rgba(0,0,0,.8);">Please contact us if you have any questions or updates to your order.</div>
+  </div>
+
+	<div data-order-details class="checking-availability-message" style="display:none;padding:15px;color:rgba(0,0,0,.8);">Please contact us if you have any questions or updates to your order.</div>
 
     <button class="continue-btn" onclick="goToContactPage()">
       Contact Us
