@@ -34,7 +34,7 @@ h4 { font-size: 1.5rem; margin-bottom: 1rem; color: #8b0000; font-weight: 400; f
 }
 .navbar.scrolled { background: rgba(0,0,0,0.93); }
 .logo { display: flex; align-items: center; gap: 0.5rem; color: white; font-size: 1.25rem; }
-.logo img { display: block; height: 52px; width: auto; margin: -10px 0 -10px -8px; } /* the logo file has its own clear space */
+.logo img { height: 32px; vertical-align:bottom;}
 .nav-links { list-style: none; display: flex; gap: 1.5rem; }
 .nav-links a { color: #000; text-decoration: none; font-weight: 400; font-size: 1em; }
 .dropdown { position: relative; }
@@ -228,7 +228,6 @@ hr.solid {
   .navbar,
   .navbar.scrolled { font-size: 1.1rem; padding: 0.45rem 0.7rem; }
   .logo { font-size: 1rem; }
-  .logo img { margin-block: -9px -8px; }
   .menu-toggle { display: block; }
   .cart-toggle-mobile { display: block; }
 

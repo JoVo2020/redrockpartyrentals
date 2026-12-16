@@ -69,7 +69,7 @@ h3 { font-size: 21px; }
 .site-head { background: var(--head); color: var(--head-ink); position: relative; z-index: 20; }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 62px; }
 .brand { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; line-height: 1.1; text-decoration: none; }
-.brand img { width: auto; height: 52px; margin-left: -8px; }
+.brand img { width: 44px; height: 44px; border-radius: var(--logo-r); }
 .head-tools { display: flex; }
 .head-tools > * { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; text-decoration: none; font-weight: 600; }
 /* ---------- Footer ---------- */
