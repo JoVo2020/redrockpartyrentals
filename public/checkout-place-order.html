@@ -13,9 +13,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Checkout | Red Rock Party Rentals</title>
 
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="accordion.css" />
-  <link rel="stylesheet" href="cart.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/checkout.css" />
+
 
 	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
 	<link rel="icon" type="image/png" href="/images/other-assets/favicon.png">
@@ -26,92 +26,73 @@
 
 <body data-page="checkout-place-order">
 
-<h3 style="text-align: center;margin-top: 30px;">Review</h3>
-<div class="checkout-container">
-
-  <!-- CART ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header" style="font-size:30px;padding: 16px 16px 16px 0;">
-        Your Items
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="checkoutCartItems" style="padding-left: 15px; padding-right: 15px;">
-	  </div>
+  <header class="site-head site-head--slim">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/images/logo.webp" alt="" width="44" height="44" />
+        <span>Red Rock Party Rentals</span>
+      </a>
+      <div class="head-tools">
+        <a href="tel:+17027062455"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg><span>702-706-2455</span></a>
+      </div>
     </div>
+  </header>
+
+<main class="co wrap">
+  <ol class="co-steps" aria-label="Checkout steps"><li class="done"><a href="/checkout">Contact</a></li><li class="done"><a href="/checkout-delivery">Address</a></li><li aria-current=step><span>Review and pay</span></li></ol>
+  <div class="co-main">
+    <h1>Review <em>and</em> Pay</h1>
+    <p class="co-notice" id="checkoutNotice" role="alert" hidden></p>
+    <div class="co-recap">
+      <div><h2>Dropoff and pickup</h2><div id="scheduleInfo"></div></div>
+      <a class="co-change" href="/book#cart" aria-label="Change dates and times">Change</a>
+    </div>
+    <div class="co-recap">
+      <div><h2>Delivery address</h2><div id="addressInfo"></div></div>
+      <a class="co-change" href="/checkout-delivery" aria-label="Change delivery address">Change</a>
+    </div>
+    <div class="co-recap">
+      <div><h2>Contact</h2><div id="contactInfo"></div></div>
+      <a class="co-change" href="/checkout" aria-label="Change contact details">Change</a>
+    </div>
+
+    <div class="form-group co-notes">
+      <label for="notes">Anything we should know? <i>(optional)</i></label>
+      <p class="hint" id="notesHint">Have a gate code or delivery instructions? Add them here.</p>
+      <textarea id="notes" rows="3" aria-describedby="notesHint"></textarea>
+      <p class="special-times">Need a specific dropoff or pickup time? Please contact us at <a href="tel:+17027062455">702-706-2455</a> or <a href="mailto:booking@redrockpartyrentals.com">booking@redrockpartyrentals.com</a> before placing your order.</p>
+    </div>
+
+    <div class="co-pay">
+      <p class="co-pay-total"><span>Total, delivery included</span><b data-copy-total></b></p>
+      <button class="continue-btn" id="payBtn" type="button" onclick="payNow()">Confirm &amp; Pay</button>
+      <p class="co-safe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>You pay by card on Stripe's secure page. We never see your card number.</span></p>
+      <ul>
+        <li>Full refund if you cancel at least 24 hours before your dropoff window starts.</li>
+        <li>You get a confirmation by email after you pay.</li>
+        <li>Questions? Call or text <a href="tel:+17027062455">702-706-2455</a>.</li>
+      </ul>
+      <p class="pay-terms">By paying, you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/rental-policy.html" target="_blank" rel="noopener">Rental Policy</a>.</p>
+    </div>
+    <button class="link co-back" type="button" onclick="goBackToCheckoutDeliveryPage()">Back to address</button>
   </div>
+  <details class="co-summary" id="orderSummary">
+      <summary><span>Your order</span><b id="summaryTotal"></b></summary>
+      <div class="co-summary-body">
+        <h2>Your Order</h2>
+        <div id="checkoutCartItems"></div>
+        <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="summary-line"><span>Delivery and pickup</span><span id="delivery">$40.00</span></div>
+        <div class="summary-line" style="display:none;"><span>Sales tax (8.375%)</span><span id="tax">$0.00</span></div>
+        <div class="summary-line total"><span>Total</span><span id="total">$0.00</span></div>
+        <a class="co-change" href="/book#cart">Change items</a>
+      </div>
+    </details>
+</main>
 
-  <!-- CONTACT INFO ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header" style="font-size:30px;padding: 16px 16px 16px 0;margin-top:30px;">
-        Contact Info
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="contactInfo" style="padding-left: 15px;">
-	  </div>
-    </div>
-  </div>
-
-  <!-- ADDRESS INFO ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header" style="font-size:30px;padding: 16px 16px 16px 0;margin-top:30px;">
-        Delivery Address
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="addressInfo" style="padding-left: 15px;">
-	  </div>
-    </div>
-  </div>
-
-	  <!-- SCHEDULE INFO -->
-    <h3 class="checkout-header" >Dropoff & Pickup Schedule</h3>
-
-	<div id="scheduleInfo"></div>
-
-	<div class="checking-availability-message" style="padding:15px;color:rgba(0,0,0,.8);"><strong>Need a specific dropoff or pickup time?</strong> Please contact us at <a href="tel:+17027062455" style="color:#8b0000;">702-706-2455</a> or <a href="mailto:booking@redrockpartyrentals.com" style="color:#8b0000;">booking@redrockpartyrentals.com</a> before placing your order.<br><br>Have a gate code or delivery instructions? Add them to the notes below.</div>
-
-    <div class="form-group">
-		<h3 class="checkout-header">Notes:</h3>
-      <textarea id="notes" rows="3" cols="30" style="font-size: 20px;font-family: 'Lora', serif;"></textarea>
-    </div>
-
-	<!-- <div class="checking-availability-message" style="padding:15px;color:rgba(0,0,0,.8);">Payment via cash or Zelle due at time of drop off.</div> -->
-
-	<p style="font-size:16px;color:rgba(0,0,0,.8);margin-bottom:12px;">By paying, you agree to our <a href="/terms.html" target="_blank" rel="noopener" style="color:#8b0000;text-decoration:underline;">Terms of Service</a> and <a href="/rental-policy.html" target="_blank" rel="noopener" style="color:#8b0000;text-decoration:underline;">Rental Policy</a>.</p>
-
-	<div class="button-row" style="display:flex;gap:10px;">
-		<button class="back-btn2" onclick="goBackToCheckoutDeliveryPage()">Back</button>
-		<button class="continue-btn" id="payBtn" type="button" onclick="payNow()" >Confirm & Pay</button>
-	</div>
-</div>
-
-  <!-- SUMMARY -->
-  <div class="section summary" style="padding:16px;">
-    <div class="summary-line">
-      <span>Subtotal</span>
-      <span id="subtotal">$0.00</span>
-    </div>
-    <div class="summary-line">
-      <span>Delivery</span>
-      <span id="delivery">$40.00</span>
-    </div>
-    <div class="summary-line" style="display:none;">
-      <span>Sales tax (8.375%)</span>
-      <span id="tax">$0.00</span>
-    </div>
-    <div class="summary-line total">
-      <span>Total</span>
-      <span id="total">$0.00</span>
-    </div>
-  </div>
-
-</div>
-
-<script src="accordion.js"></script>
-<script src="pricing.js"></script>
-<script src="checkout.js"></script>
+<script src="/pricing.js"></script>
+<script src="/checkout.js"></script>
+<script src="/checkout-form.js"></script>
 
 <script src="/site-footer.js" data-variant="slim"></script>
 </body>
