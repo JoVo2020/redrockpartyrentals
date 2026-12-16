@@ -149,7 +149,7 @@
     checking = busy;
     var btn = byId('timesNextBtn');
     if (!btn.dataset.label) btn.dataset.label = btn.textContent;
-    btn.textContent = busy ? 'Checking what is free…' : btn.dataset.label;
+    btn.textContent = busy ? 'Checking what’s available…' : btn.dataset.label;
     btn.setAttribute('aria-busy', String(busy));
   }
 
