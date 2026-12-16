@@ -138,7 +138,7 @@ body { font-size: 16px; }
 
 /* Review and thank-you: every part looks the same */
 .review-part { padding: 24px 0; border-top: 1px solid var(--line); }
-.checkout-container > .review-part:first-child, [data-order-details] > .review-part:first-child { border-top: 0; padding-top: 8px; }
+.checkout-container > .review-part:first-child, [data-order-details] > .review-part:first-child { border-top: 0; padding-top: 18px; }
 .review-part h2 { font-size: 22px; margin: 0 0 12px; }
 .review-text { padding-left: 15px; }
 .review-text .cart-row, #scheduleInfo .cart-row { padding: 0 !important; line-height: 1.6; }
