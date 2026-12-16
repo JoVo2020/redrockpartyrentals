@@ -429,12 +429,6 @@ async function checkCartOnReturn() {
 document.addEventListener('DOMContentLoaded', () => {
   renderCart();
   checkCartOnReturn();
-
-  // /book#cart, from the checkout pages' "Change" links
-  if (location.hash === '#cart') {
-    history.replaceState(history.state, '', location.pathname + location.search);
-    openCart();
-  }
 });
 
 // Page restored from the back/forward cache
