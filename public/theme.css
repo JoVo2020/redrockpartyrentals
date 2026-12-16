@@ -1,65 +1,111 @@
 /* ------------------------------------------------------------------
    theme.css: the look of every page except the homepage's own sections
-   (those are in home.css). VERSION A: white, logo red, photo bands.
+   (those are in home.css). VERSION C: the look of the original homepage.
+   Cream paper, dark red, a little gold, square corners, Cormorant
+   Garamond for headings and DM Sans for everything you read or tap.
 ------------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --font: Figtree, system-ui, sans-serif;
-  --display: Figtree, system-ui, sans-serif;
-  --display-weight: 800;
-  --max: 1180px;
+  --font: "DM Sans", system-ui, sans-serif;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --display-weight: 400;
+  --max: 1184px;
 
-  --bg: #fff;            /* page */
-  --ink: #191614;        /* text */
-  --mute: #5d5650;       /* quieter text */
-  --soft: #f5f1ed;       /* tinted boxes */
-  --line: #ddd7d1;
-  --act: #c0301f;        /* main buttons */
-  --act-2: #a02415;      /* the same, pointed at */
+  --bg: #fdfaf8;         /* page: warm white */
+  --ink: #1a1210;        /* text */
+  --mute: #645c58;       /* quieter text */
+  --soft: #f9f0f0;       /* tinted boxes: the pale red */
+  --line: #e8e0da;
+  --act: #8b0000;        /* main buttons: the dark red */
+  --act-2: #a01010;      /* the same, pointed at */
   --on: #fff;            /* text on main buttons */
-  --pop: #b52b1b;        /* links and outlined buttons */
-  --price: #191614;
-  --warn: #9c2415;
+  --pop: #8b0000;        /* links and outlined buttons */
+  --price: #1a1210;
+  --warn: #a01010;
+  --gold: #c9a96e;       /* lines, icons, large shapes, and text on dark */
+  --gold-text: #83632a;  /* the same gold, dark enough for small text on cream */
 
   --field: #fff;
-  --field-line: #191614;
-  --head: #fff;          --head-ink: #191614;   --logo-r: 0;
-  --when: #191614;       --when-ink: #fff;
-  --chips: #fff;
-  --bar: #fff;           --bar-ink: #191614;
-  --say: #191614;        --say-ink: #fff;
-  --deep: #191614;       --deep-ink: #fff;      --deep-mute: #d9d2cb;
-  --foot: #f5f1ed;       --foot-ink: #191614;   --foot-line: #ddd7d1;
+  --field-line: #a2958c;
+  --head: #fdfaf8;       --head-ink: #332e2c;   --logo-r: 0;
+  --when: #1a1210;       --when-ink: #fff;
+  --chips: #fdfaf8;
+  --bar: #fff;           --bar-ink: #1a1210;
+  --say: #1a1210;        --say-ink: #fff;
+  --deep: #1a1210;       --deep-ink: #fff;      --deep-mute: #c9c2be;
+  --foot: #1a1210;       --foot-ink: #d8d2cf;   --foot-line: #4b4340;
 
-  --r: 12px;             /* corners: buttons */
-  --rs: 12px;            /* small buttons */
-  --rf: 10px;            /* fields */
-  --rc: 14px;            /* boxes */
-  --pic: 72px;           /* item pictures in the list */
+  --r: 0;                /* corners: square everywhere */
+  --rs: 0;
+  --rf: 0;
+  --rc: 0;
+  --pic: 76px;           /* item pictures in the list */
 }
 
-h1, h2, h3 { letter-spacing: -.02em; }
+/* ---------- Type ---------- */
+h1 { font-size: clamp(42px, 5.5vw, 64px); font-weight: 300; line-height: 1.06; }
+h2 { font-size: clamp(32px, 3.5vw, 46px); }
+h1 em, h2 em { color: var(--pop); }
+.eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
 
-/* Item list: rounded group links, and a photo on top of every group */
-.mast img { display: none; }
-.chips > div { gap: 8px; }
-.chips a { padding: 0 13px; border-radius: 22px; background: var(--soft); }
-.chips a:hover { background: var(--ink); color: #fff; }
-.sets-strip { margin-top: 18px; }
-.sets-strip h2 { font-size: 25px; }
-.group { margin-top: 26px; }
-.band { position: relative; height: 130px; margin-inline: -16px; overflow: hidden; }
-.band img { height: 100%; object-position: 50% 60%; }
-.band h2 { position: absolute; left: 0; bottom: 0; padding: 8px 18px 0 16px; border-radius: 0 14px 0 0; background: var(--bg); font-size: 25px; }
+/* ---------- Buttons: the main one is spaced capitals, as on the homepage ---------- */
+.btn, .continue-btn, .back-btn2 { font-size: 15px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; }
+.more { letter-spacing: .07em; text-transform: uppercase; font-size: 14px; font-weight: 600; }
+.btn-2, .sug button, .set button { border-width: 1px; font-weight: 600; }
+.bar .btn, .pay .btn { padding-inline: 16px; letter-spacing: .06em; }
+.bar b, .pay .total, .sum .total { font-weight: 600; }
 
-@media (min-width: 760px) {
-  .band { height: 170px; margin-inline: 0; border-radius: 16px 16px 16px 0; }
-  .band h2 { font-size: 30px; }
-}
+/* ---------- Header and footer ---------- */
+.brand { font-weight: 400; font-size: 18px; white-space: nowrap; }
+/* On a phone the name keeps one line, as before; the number is in the menu's Contact page and the footer */
+@media (max-width: 479px) { .site-head:not(.site-head--slim) [href^="tel:"] { display: none; } }
+.brand img { width: 40px; height: 40px; }
+.nav-links a, .head-tools > * { font-weight: 400; }
+.nav-links a { font-size: 18px; }
+.site-footer__heading { color: var(--gold); font-size: 14px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; }
+.site-footer__brand { font: 400 19px/1.4 var(--font); color: #fff; }
+.site-footer a:hover { color: var(--gold); }
+
+/* ---------- Item list ---------- */
+.row-pic img, .extras img, .rr-card, .product-image > img, .product-thumbnails button, .sum, .toast, .banner, .availability-badge, .flatpickr-calendar, .steps-track { border-radius: 0; }
+.info h3, .extras h3 { font-weight: 600; }
+.row-price { font-weight: 600; }
+.step { border: 1px solid var(--line); background: #fff; }
+.step.on { border-color: var(--act); background: var(--act); }
+.sug { border-left: 2px solid var(--gold); }
+.set { background: #fff; border: 1px solid var(--line); }
+.set h3 { font-size: 25px; font-weight: 500; }
+.mast { height: 190px; overflow: hidden; background: var(--deep); }
+.mast img { height: 100%; object-position: 50% 30%; }
+.mast::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#1a121022, #1a1210d9); }
+.mast h1 { position: absolute; z-index: 1; left: 0; right: 0; bottom: 4px; color: #fff; }
+.mast h1 em { color: #fff; }
+.chips a { padding: 0 13px; font-weight: 500; }
+.chips > div { padding: 5px 4px; }
+.chips a:hover, .rail a:hover { color: var(--pop); text-decoration: underline; }
+.sets-strip { margin-top: 24px; }
+.group { margin-top: 34px; }
+.band { display: grid; grid-template-columns: minmax(0, 1fr) 40%; align-items: end; border-bottom: 1px solid var(--gold); }
+.band h2 { grid-row: 1; padding-bottom: 10px; }
+.band img { grid-column: 2; height: 104px; object-position: 50% 60%; }
+.sum { background: #fff; border: 1px solid var(--line); }
+.sum h2 { font-size: 30px; }
+.dates, .extras { background: #fff; border: 1px solid var(--line); }
+.dates h2 { font-weight: 500; }
+.extras-head h2 { font-size: 28px; }
+.step-page h1, .order h1, .page h1 { font-size: clamp(42px, 5vw, 56px); }
+.toast { box-shadow: 0 6px 24px #0004; }
+.page .product-price { color: var(--pop); }
+
 @media (min-width: 1000px) {
-  .shop { grid-template-columns: minmax(0, 1fr) 320px; gap: 44px; }
-  .list .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 34px; }
-  .list .rows .sug { grid-column: 1 / -1; }
-  .sum { border: 2px solid var(--ink); }
+  .mast { height: 260px; }
+  .mast h1 { bottom: 14px; }
+  .chips { display: none; }
+  .list section { scroll-margin-top: 12px; }
+  .shop { grid-template-columns: 170px minmax(0, 1fr) 310px; gap: 38px; }
+  .rail { display: grid; position: sticky; top: 24px; margin-top: 30px; }
+  .rail a { display: flex; align-items: center; min-height: 46px; font-size: 17px; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .band img { height: 130px; }
 }
+@media (min-width: 900px) { .pay { background: #fff; border: 1px solid var(--line); border-radius: 0; } .sum { border-radius: 0; } }

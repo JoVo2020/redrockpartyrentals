@@ -1,21 +1,31 @@
-# Photo spots
+# Photo spots (version C)
 
-Every mood picture on the redesigned pages is a file in `public/images/spots/`. To swap one, save the new
-picture over it with the same name (`.webp`). No code changes. Keep roughly the same shape; wide is safest.
+To swap a picture, save the new one over the file with the same name (`.webp`) and keep roughly the same shape.
+No code changes.
 
-| File | Where it shows | What to show | Today |
+**From our own events, and may be described that way:** `images/partytable1.webp` (long table by day),
+`images/partytable2.webp` (the same by candlelight) and the LOVE letters (`spots/lights.webp`, `spots/band-letters.webp`).
+Everything else below is a stand-in.
+
+Files in `public/images/spots/`:
+
+| File | Where it shows | Today | What would be better |
 |---|---|---|---|
-| `hero.webp` (1600 x 900) | Top of the homepage, computers | A backyard party at dusk, tables set, lights on | Stand-in |
-| `hero-phone.webp` (A: 900 x 600, B: 900 x 1400 tall) | Top of the homepage, phones | The same party, cropped | Stand-in |
-| `set-party-24.webp` | Set: Party for 24 | 6ft tables with white folding chairs | Stand-in |
-| `set-party-40.webp` | Set: Party for 40 | A longer row of the same | Stand-in, not one of our events |
-| `set-garden-dinner.webp` | Set: Garden dinner for 32 | Round tables, white cloths, garden chairs | Stand-in |
-| `set-cocktail-party.webp` | Set: Cocktail party | Cocktail tables with white draped covers at a party | Stand-in |
-| `set-game-night.webp` | Set: Game night | People playing Connect 4 and corn hole on grass | Stand-in |
-| `band-tables.webp`, `band-chairs.webp`, `band-linens.webp`, `band-games.webp`, `band-extras.webp` | Homepage "What do you need?"; in version A also above each group of items | One clear picture of each group in use | Stand-ins |
-| `band-letters.webp`, `lights.webp` | Marquee letters | LOVE letters lit up | Our own event |
-| `list-top.webp` (1400 x 700) | Version B: top of the item list and rentals page | Heaters glowing at night with people nearby | Stand-in |
+| `set-party-24.webp` | Set: Party for 24 | Our own, candlelight | Good as it is |
+| `set-party-40.webp` | Set: Party for 40 | Our own, by day | Good as it is |
+| `set-garden-dinner.webp` | Set: Garden dinner for 32 | Stand-in | Round tables, white cloths, garden chairs |
+| `set-cocktail-party.webp` | Set: Cocktail party | Stand-in | Cocktail tables with white draped covers at a party |
+| `set-game-night.webp` | Set: Game night | Stand-in | People playing Connect 4 and corn hole |
+| `list-top.webp` (1280 x 640) | Top of the item list and rentals page | Our own, candlelight | Good as it is |
+| `band-chairs.webp`, `band-letters.webp` | Above the chairs and the letters | Our own | Good as they are |
+| `band-tables.webp`, `band-linens.webp`, `band-games.webp`, `band-extras.webp` | Above the other groups | Stand-ins | One clear picture of each in use |
+| `lights.webp` | Homepage, "From our own events" | Our own | Good as it is |
 
-Only the LOVE letters may be described as "from one of our own events".
-Not in this folder: the About and Contact pages still use `partytable1.webp` and `partytable2.webp` (the long table).
+Homepage pictures kept from the original page, in `public/images/`:
+
+| File | Where it shows | Note |
+|---|---|---|
+| `fancy-backyard-dinner.webp` | Top of the homepage | Most valuable to replace: it shows cross-back chairs and sofas we don't rent. A wide photo of one of our own backyard parties at dusk |
+| `headers/rtgc-plain-1080x1080.webp`, `tablecloth-regular.webp`, `heater-4.webp`, `Marquee-LOVE.webp`, `headers/backyard-games-1.webp` | The six tiles | Stand-ins; own photos would be better |
+
 Giant Jenga's product picture is loaded from another store's website; our own picture is needed.

@@ -4,11 +4,15 @@
  * The homepage: the date box, "from" prices and the ready-made sets, all worked out from the catalog.
  */
 (function () {
+  // The same date box is at the top and at the bottom of the page; picking in one fills the other.
   // minEventDate comes from book-now-component.js (set MIN_EVENT_DATE there)
-  const picker = flatpickr('#heroDate', { disableMobile: true, dateFormat: 'm/d/Y', minDate: minEventDate });
+  const pickers = flatpickr('#heroDate, #ctaDate', {
+    disableMobile: true, dateFormat: 'm/d/Y', minDate: minEventDate,
+    onChange: ([day]) => pickers.forEach(p => p.setDate(day, false))
+  });
   // A date chosen earlier is still theirs
   const saved = JSON.parse(localStorage.getItem('rrpr_event_date') || 'null');
-  if (saved) picker.setDate(new Date(`${saved}T00:00`), false);
+  if (saved) pickers.forEach(p => p.setDate(new Date(`${saved}T00:00`), false));
 
   // "07/04/2027" in the box -> "2027-07-04"
   function chosenDate() {
@@ -22,25 +26,26 @@
     window.location.href = '/book' + (params.toString() ? `?${params}` : '');
   }
 
-  document.getElementById('heroBookBtn').addEventListener('click', () => goToBook());
+  ['heroBookBtn', 'ctaBookBtn'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => goToBook());
+  });
 
   const IN_GROUP = {
+    seating: i => i.category === 'Tables And Chairs',
     tables:  i => i.category === 'Tables And Chairs' && !RR.isChair(i),
     chairs:  i => i.category === 'Tables And Chairs' && RR.isChair(i),
-    linens:  i => ['Table Covers', 'Table Runners', 'Chair Covers'].includes(i.category),
+    covers:  i => i.category === 'Table Covers',
     games:   i => i.category === 'Games',
     letters: i => i.category === 'Marquee Letters',
     heater:  i => i.id === RR.ID.heater
   };
 
+  // The lowest price of a group, as in "From $1.50 each"
   function drawPrices() {
     const items = RR.catalog().filter(i => !i.hidden);
-    document.querySelectorAll('[data-from]').forEach(el => {
-      const prices = items.filter(IN_GROUP[el.dataset.from]).map(i => i.price);
-      if (!prices.length) return;
-      const low = Math.min(...prices);
-      const text = Math.max(...prices) === low ? `${RR.money(low)} each` : `from ${RR.money(low)}`;
-      el.textContent = (el.dataset.before || '') + text;
+    document.querySelectorAll('[data-low]').forEach(el => {
+      const prices = items.filter(IN_GROUP[el.dataset.low]).map(i => i.price);
+      if (prices.length) el.textContent = RR.money(Math.min(...prices));
     });
   }
 
@@ -72,6 +77,16 @@
     }));
   }
 
+  // One more tile after the sets, for everyone who wants something else
+  function drawOwnTile() {
+    const li = RR.el('li', 'own');
+    const go = RR.el('a', '', 'Choose every item yourself →');
+    go.href = '/book';
+    li.append(RR.el('h3', '', 'Build Your Own'), RR.el('p', '', 'Pick your date, then add exactly what you need.'), go);
+    document.getElementById('homeSets').append(li);
+  }
+
   drawPrices();
   drawSets();
+  drawOwnTile();
 })();

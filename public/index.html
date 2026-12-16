@@ -52,90 +52,195 @@
   </header>
 
   <main>
-    <section class="hero">
-      <picture>
-        <source media="(max-width: 759px)" srcset="/images/spots/hero-phone.webp">
-        <img src="/images/spots/hero.webp" alt="" width="1600" height="900" fetchpriority="high">
-      </picture>
-      <div class="hero-text">
-        <h1>Party rentals, delivered to your backyard.</h1>
-        <p>Tables<span data-from="tables" data-before=" "></span>, chairs<span data-from="chairs" data-before=" "></span>. Delivery and pickup across Las Vegas is a flat <span data-order-delivery></span>.</p>
-        <div class="date-box" id="book-now">
-          <label class="field-label" for="heroDate">When is your event?</label>
-          <input type="text" id="heroDate" class="field" placeholder="Choose a date" readonly>
-          <button class="btn" id="heroBookBtn" type="button">See what’s available</button>
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Las Vegas Party Rentals</p>
+
+      <h1 class="hero-h1">
+        Party Rentals,<br>
+        <em>Delivered</em><br>
+        to Your Door
+      </h1>
+
+      <p class="hero-sub">
+        Stress-free delivery and pickup. From backyard birthdays
+        to baby showers, graduations, and family celebrations — we make it effortless.
+      </p>
+
+      <div class="booking-card" id="book-now">
+        <label class="booking-card-label" for="heroDate">Check Availability</label>
+        <div class="input-group">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h2v3h6V1h2v3h4v18H3V4h4zM5 9v11h14V9z"/></svg>
+          <input type="text" id="heroDate" placeholder="Select your event date" readonly>
         </div>
-      </div>
-    </section>
-
-    <section class="needs">
-      <div class="wrap">
-        <h2>What do you need?</h2>
-        <ul>
-          <li><a href="/tables-and-chairs-for-any-occasion"><img src="/images/spots/band-tables.webp" alt="" width="900" height="600" loading="lazy"><span>Tables</span><b data-from="tables"></b></a></li>
-          <li><a href="/rentals/tables-chairs"><img src="/images/spots/band-chairs.webp" alt="" width="900" height="600" loading="lazy"><span>Chairs</span><b data-from="chairs"></b></a></li>
-          <li><a href="/rentals/table-covers"><img src="/images/spots/band-linens.webp" alt="" width="900" height="600" loading="lazy"><span>Linens</span><b data-from="linens"></b></a></li>
-          <li><a href="/party-games"><img src="/images/spots/band-games.webp" alt="" width="900" height="600" loading="lazy"><span>Games</span><b data-from="games"></b></a></li>
-          <li><a href="/rentals/marquee-letters"><img src="/images/spots/band-letters.webp" alt="" width="900" height="600" loading="lazy"><span>Marquee letters</span><b data-from="letters"></b></a></li>
-          <li><a href="/outdoor-heaters"><img src="/images/spots/band-extras.webp" alt="" width="900" height="600" loading="lazy"><span>Patio heaters</span><b data-from="heater"></b></a></li>
+        <button class="btn" id="heroBookBtn" type="button">See Available Rentals&nbsp;→</button>
+        <ul class="form-trust">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20 1.5 12.5 4 10l5 5L20 4l2.5 2.5z"/></svg>Book online in minutes</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20 1.5 12.5 4 10l5 5L20 4l2.5 2.5z"/></svg>Tables from <span data-low="tables"></span>, chairs from <span data-low="chairs"></span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20 1.5 12.5 4 10l5 5L20 4l2.5 2.5z"/></svg>Flat <span data-order-delivery></span> delivery and pickup</li>
         </ul>
-        <a class="more" href="/rentals">See all rentals</a>
       </div>
-    </section>
+    </div>
 
-    <section class="home-sets">
-      <div class="wrap">
-        <h2>Start with a ready-made set</h2>
-        <p>Normal prices, added together. Change any amount before you book.</p>
+    <div class="hero-right">
+      <img class="hero-img-main" src="/images/fancy-backyard-dinner.webp" alt="Elegant outdoor event setup with tables and chairs" width="800" height="533" fetchpriority="high" />
+      <div class="hero-stat-bubble">
+        <div class="hero-stat-number">200+</div>
+        <div class="hero-stat-label">Events Served</div>
       </div>
-      <ul id="homeSets"></ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="lights">
-      <img src="/images/spots/lights.webp" alt="Four foot light-up letters spelling LOVE at an event" width="1200" height="900" loading="lazy">
+  <!-- ── TRUST BAR ── -->
+  <ul class="trust-bar">
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h13v11H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/></svg>Delivery &amp; Pickup</li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg>5-Star Rated on Google</li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 5.5 8 14 8 14s8-8.5 8-14a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>Serving Greater Las Vegas</li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="4"/><circle cx="17" cy="8" r="3"/><path d="M1 21c0-5 3-8 7-8s7 3 7 8zM16.5 21c0-3-.8-5.5-2-7.2a6 6 0 0 1 8.5 7.2z"/></svg>Family-Owned &amp; Operated</li>
+  </ul>
+
+  <!-- ── PRODUCTS ── -->
+  <section class="section">
+    <div class="section-header">
       <div>
-        <h2>Your word in lights</h2>
-        <p>4ft letters that light up: LOVE, BABY, GIRL, BOY, GRAD and XV<span data-from="letters" data-before=", "></span>.</p>
-        <p class="caption">The photo is from one of our own events.</p>
-        <a class="btn" href="/rentals/marquee-letters">See the letters</a>
+        <p class="section-eyebrow">Our Inventory</p>
+        <h2 class="section-title">Everything You Need<br>for <em>Your</em> Event</h2>
       </div>
-    </section>
+      <a class="section-link" href="/rentals">View All Rentals</a>
+    </div>
 
-    <section class="how">
-      <div class="wrap">
-        <h2>How it works</h2>
-        <ol>
-          <li><b>Pick your date</b><p>See what’s available that day.</p></li>
-          <li><b>Tap what you need</b><p>The total, with delivery, is always in view.</p></li>
-          <li><b>Pay online</b><p>By card on Stripe's secure page. We bring everything and take it away.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="reviews">
-      <div class="wrap">
-        <h2>What customers say</h2>
-        <ul>
-          <li><blockquote>The folks at Red Rock Party Rentals were great communicators, punctual, and professional.</blockquote><p>Christian Siguenza</p></li>
-          <li><blockquote>I rented tables and chairs and was more than pleased with their quick responses, great communication regarding drop off/pick up, and good products.</blockquote><p>Kyle Nakama</p></li>
-          <li><blockquote>We are so happy to support a local business and they were prompt, communicative, and so so nice!</blockquote><p>Jessica Clausen</p></li>
-        </ul>
-        <p class="proof">Family-owned in Las Vegas. 200+ events served. 5.0 on Google.</p>
-      </div>
-    </section>
-
-    <section class="good-to-know">
-      <div class="wrap">
-        <h2>Good to know</h2>
-        <div>
-          <details><summary>How much is delivery?</summary><p>A flat <span data-order-delivery></span>, which covers both drop-off and pickup.</p></details>
-          <details><summary>Do you charge by the day?</summary><p>No. The listed price covers your event and the drop-off and pickup windows you choose.</p></details>
-          <details><summary>Do you set everything up?</summary><p>Standard delivery is drop-off and pickup only. Ask us to add setup and teardown.</p></details>
-          <details><summary>What areas do you serve?</summary><p>Las Vegas, North Las Vegas, Henderson, Summerlin, Spring Valley, and Enterprise.</p></details>
-          <a class="more" href="/faq">More questions and answers</a>
+    <div class="products-grid">
+      <a class="product-card" href="/tables-and-chairs-for-any-occasion">
+        <div class="product-img-wrap"><img class="product-img" src="/images/headers/rtgc-plain-1080x1080.webp" alt="Tables &amp; Chairs" width="700" height="525" loading="lazy"/></div>
+        <div class="product-body">
+          <h3 class="product-name">Tables &amp; Chairs</h3>
+          <p class="product-price">From <strong data-low="seating"></strong> each · Tables, chairs &amp; more</p>
         </div>
+      </a>
+      <a class="product-card" href="/rentals/table-covers">
+        <div class="product-img-wrap"><img class="product-img" src="/images/tablecloth-regular.webp" alt="Linens" width="700" height="525" loading="lazy"/></div>
+        <div class="product-body">
+          <h3 class="product-name">Linens</h3>
+          <p class="product-price">From <strong data-low="covers"></strong> each · Multiple colors</p>
+        </div>
+      </a>
+      <a class="product-card" href="/outdoor-heaters">
+        <div class="product-img-wrap"><img class="product-img" src="/images/heater-4.webp" alt="Patio Heaters - Pyramid Patio Heaters" width="700" height="525" loading="lazy"/></div>
+        <div class="product-body">
+          <h3 class="product-name">Patio Heaters</h3>
+          <p class="product-price">Pyramid Patio Heaters from <strong data-low="heater"></strong></p>
+        </div>
+      </a>
+      <a class="product-card" href="/rentals/marquee-letters">
+        <div class="product-img-wrap"><img class="product-img" src="/images/Marquee-LOVE.webp" alt="Marquee Letters" width="700" height="525" loading="lazy"/></div>
+        <div class="product-body">
+          <h3 class="product-name">Marquee Letters</h3>
+          <p class="product-price">From <strong data-low="letters"></strong> · Light-up 4ft letters</p>
+        </div>
+      </a>
+      <a class="product-card" href="/party-games">
+        <div class="product-img-wrap"><img class="product-img" src="/images/headers/backyard-games-1.webp" alt="Lawn Games" width="700" height="525" loading="lazy"/></div>
+        <div class="product-body">
+          <h3 class="product-name">Backyard Games</h3>
+          <p class="product-price">From <strong data-low="games"></strong> · Giant Connect 4, Cornhole + more</p>
+        </div>
+      </a>
+      <a class="product-card" href="/rentals">
+        <div class="product-img-wrap"><img class="product-img" src="/images/headers/view%20all%20rentals%201080x1080.webp" alt="View All Rentals" width="700" height="525" loading="lazy"/></div>
+        <div class="product-body">
+          <h3 class="product-name">View All Rentals</h3>
+          <p class="product-price">Browse our full inventory</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── READY-MADE SETS: drawn by home.js from offers.js ── -->
+  <section class="section sets-section" id="sets">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Ready-Made Sets</p>
+        <h2 class="section-title">Start With a Set,<br>Make It <em>Yours</em></h2>
       </div>
-    </section>
+      <p class="section-note">The same prices as one by one. Change any amount before you book.</p>
+    </div>
+    <ul id="homeSets"></ul>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="section how-section">
+    <div class="how-head">
+      <p class="section-eyebrow">Simple Process</p>
+      <h2 class="section-title">Rentals Made <em>Effortless</em></h2>
+    </div>
+
+    <ol class="steps-grid">
+      <li class="step-card">
+        <div class="step-number" aria-hidden="true">01</div>
+        <h3 class="step-title">Pick Your Date</h3>
+        <p class="step-desc">Enter your event date to see exactly what's available. No guessing, no back-and-forth — real-time inventory.</p>
+      </li>
+      <li class="step-card">
+        <div class="step-number" aria-hidden="true">02</div>
+        <h3 class="step-title">Choose Your Items</h3>
+        <p class="step-desc">Add tables, chairs, linens, and extras to your cart. Build your full setup in minutes with transparent per-item pricing.</p>
+      </li>
+      <li class="step-card">
+        <div class="step-number" aria-hidden="true">03</div>
+        <h3 class="step-title">We Handle the Rest</h3>
+        <p class="step-desc">We handle delivery and pickup — you handle the party. It's that simple.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section class="section reviews-section">
+    <div class="section-header">
+      <div>
+        <p class="section-eyebrow">Customer Reviews</p>
+        <h2 class="section-title">Trusted by Las Vegas<br><em>Families &amp; Planners</em></h2>
+      </div>
+      <p class="rating"><span class="stars" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg></span> 5.0 on Google</p>
+    </div>
+
+    <ul class="reviews-grid">
+      <li class="review-card"><span class="stars" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg></span><p class="review-text">Such a great experience with renting tables, chairs, and games. The games were a great hit at my boys party, Jengas and Cornhole. The folks at Red Rock Party Rentals were great communicators, punctual, and professional. Also, the prices were great!!! Will continue using their services for future parties!!! Highly recommend!!!</p><p class="review-author">— Christian Siguenza</p></li>
+      <li class="review-card"><span class="stars" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg></span><p class="review-text">I rented tables and chairs and was more than pleased with their quick responses, great communication regarding drop off/pick up, and good products. Can't wait to use them again!</p><p class="review-author">— Kyle Nakama</p></li>
+      <li class="review-card"><span class="stars" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 18l-6.4 3.6L7 14.4l-5.4-5 7.3-.9z"/></svg></span><p class="review-text">Everything was perfect!! We are so happy to support a local business and they were prompt, communicative, and so so nice! We are already planning to rent again for an event next month. Thank you for making my child's party smooth and successful!</p><p class="review-author">— Jessica Clausen</p></li>
+    </ul>
+
+    <figure class="own-photos">
+      <div>
+        <img src="/images/partytable1.webp" alt="A long table set for dinner on a backyard lawn" width="1280" height="1092" loading="lazy">
+        <img src="/images/partytable2.webp" alt="The same kind of long table by candlelight" width="1280" height="1092" loading="lazy">
+        <img src="/images/spots/lights.webp" alt="Four foot light-up letters spelling LOVE" width="1184" height="888" loading="lazy">
+      </div>
+      <figcaption>From our own events</figcaption>
+    </figure>
+  </section>
+
+  <!-- ── BOTTOM CTA ── -->
+  <section class="cta-section">
+    <div class="cta-left">
+      <p class="cta-eyebrow">Ready to Book?</p>
+      <h2 class="cta-title">Your Perfect Event<br><em>Starts Here</em></h2>
+      <p class="cta-desc">Find what you need, book online in minutes, and we'll take care of the rest. Delivery and pickup handled by us.</p>
+      <div class="contact-alts">
+        <a href="tel:+17027062455"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h4l2 6-2.6 1.9a12 12 0 0 0 5.7 5.7L16 13l6 2v4a3 3 0 0 1-3 3A17 17 0 0 1 2 5a3 3 0 0 1 3-3z"/></svg>702-706-2455</a>
+        <a href="mailto:booking@redrockpartyrentals.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5l11 8 11-8v14H1zM2 4h20l-10 7z"/></svg>booking@redrockpartyrentals.com</a>
+      </div>
+    </div>
+
+    <div class="cta-form">
+      <div class="input-group">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h2v3h6V1h2v3h4v18H3V4h4zM5 9v11h14V9z"/></svg>
+        <input type="text" id="ctaDate" placeholder="Select your event date" aria-label="Event date" readonly>
+      </div>
+      <button class="btn" id="ctaBookBtn" type="button">Check Availability&nbsp;→</button>
+      <p>No payment required to check availability</p>
+    </div>
+  </section>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>

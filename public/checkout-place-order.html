@@ -39,93 +39,60 @@
     </div>
   </header>
 
-
-<h1 class="checkout-title">Review</h1>
-<div class="checkout-container">
-
-  <!-- CART ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header">
-        Your Items
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="checkoutCartItems">
-	  </div>
+<main class="co wrap">
+  <ol class="co-steps" aria-label="Checkout steps"><li class="done"><a href="/checkout">Contact</a></li><li class="done"><a href="/checkout-delivery">Address</a></li><li aria-current=step><span>Review and pay</span></li></ol>
+  <div class="co-main">
+    <h1>Review <em>and</em> Pay</h1>
+    <p class="co-notice" id="checkoutNotice" role="alert" hidden></p>
+    <div class="co-recap">
+      <div><h2>Dropoff and pickup</h2><div id="scheduleInfo"></div></div>
+      <a class="co-change" href="/review" aria-label="Change dates and times">Change</a>
     </div>
+    <div class="co-recap">
+      <div><h2>Delivery address</h2><div id="addressInfo"></div></div>
+      <a class="co-change" href="/checkout-delivery" aria-label="Change delivery address">Change</a>
+    </div>
+    <div class="co-recap">
+      <div><h2>Contact</h2><div id="contactInfo"></div></div>
+      <a class="co-change" href="/checkout" aria-label="Change contact details">Change</a>
+    </div>
+
+    <div class="form-group co-notes">
+      <label for="notes">Anything we should know? <i>(optional)</i></label>
+      <p class="hint" id="notesHint">Delivery instructions, or a different dropoff or pickup time.</p>
+      <textarea id="notes" rows="3" aria-describedby="notesHint"></textarea>
+    </div>
+
+    <div class="co-pay">
+      <p class="co-pay-total"><span>Total, delivery included</span><b data-copy-total></b></p>
+      <button class="continue-btn" id="payBtn" type="button" onclick="payNow()">Confirm &amp; Pay</button>
+      <p class="co-safe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>You pay by card on Stripe's secure page. We never see your card number.</span></p>
+      <ul>
+        <li>Full refund if you cancel at least 24 hours before your dropoff window starts.</li>
+        <li>You get a confirmation by email after you pay.</li>
+        <li>Questions? Call or text <a href="tel:+17027062455">702-706-2455</a>.</li>
+      </ul>
+      <p class="pay-terms">By paying, you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/rental-policy.html" target="_blank" rel="noopener">Rental Policy</a>.</p>
+    </div>
+    <button class="link co-back" type="button" onclick="goBackToCheckoutDeliveryPage()">Back to address</button>
   </div>
+  <details class="co-summary" id="orderSummary">
+      <summary><span>Your order</span><b id="summaryTotal"></b></summary>
+      <div class="co-summary-body">
+        <h2>Your Order</h2>
+        <div id="checkoutCartItems"></div>
+        <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="summary-line"><span>Delivery and pickup</span><span id="delivery">$40.00</span></div>
+        <div class="summary-line" style="display:none;"><span>Sales tax (8.375%)</span><span id="tax">$0.00</span></div>
+        <div class="summary-line total"><span>Total</span><span id="total">$0.00</span></div>
+        <a class="co-change" href="/review">Change items</a>
+      </div>
+    </details>
+</main>
 
-  <!-- CONTACT INFO ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header">
-        Contact Info
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="contactInfo">
-	  </div>
-    </div>
-  </div>
-
-  <!-- ADDRESS INFO ACCORDION -->
-  <div class="accordion">
-    <div class="accordion-item open">
-      <button class="accordion-header">
-        Delivery Address
-        <span class="accordion-icon">+</span>
-      </button>
-      <div class="accordion-content" id="addressInfo">
-	  </div>
-    </div>
-  </div>
-
-	  <!-- SCHEDULE INFO -->
-    <h2 class="checkout-header">Dropoff & Pickup Schedule</h2>
-
-	<div id="scheduleInfo"></div>
-
-	<div class="checking-availability-message">If you need a different dropoff/pickup schedule or you have special delivery instructions please let us know below. </div>
-
-    <div class="form-group">
-		<h2 class="checkout-header">Notes:</h2>
-      <textarea id="notes" aria-label="Notes" rows="3" cols="30"></textarea>
-    </div>
-
-	<!-- <div class="checking-availability-message">Payment via cash or Zelle due at time of drop off.</div> -->
-
-	<p class="pay-terms">By paying, you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/rental-policy.html" target="_blank" rel="noopener">Rental Policy</a>.</p>
-
-	<div class="button-row">
-		<button class="back-btn2" onclick="goBackToCheckoutDeliveryPage()">Back</button>
-		<button class="continue-btn" id="payBtn" type="button" onclick="payNow()" >Confirm & Pay</button>
-	</div>
-</div>
-
-  <!-- SUMMARY -->
-  <div class="section summary">
-    <div class="summary-line">
-      <span>Subtotal</span>
-      <span id="subtotal">$0.00</span>
-    </div>
-    <div class="summary-line">
-      <span>Delivery</span>
-      <span id="delivery">$40.00</span>
-    </div>
-    <div class="summary-line" style="display:none;">
-      <span>Sales tax (8.375%)</span>
-      <span id="tax">$0.00</span>
-    </div>
-    <div class="summary-line total">
-      <span>Total</span>
-      <span id="total">$0.00</span>
-    </div>
-  </div>
-
-</div>
-
-<script src="/accordion.js"></script>
 <script src="/pricing.js"></script>
 <script src="/checkout.js"></script>
+<script src="/checkout-form.js"></script>
 
 <script src="/site-footer.js" data-variant="slim"></script>
 </body>
