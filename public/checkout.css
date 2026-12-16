@@ -8,7 +8,7 @@
   --font: "Hanken Grotesk", system-ui, sans-serif;
   --display: "Young Serif", Georgia, serif;
   --display-weight: 400;
-  --max: 712px;          /* header and footer line up with the form */
+  --max: 680px;          /* header and footer line up with the form */
   --bg: #fff;
   --ink: #2b1016;
   --mute: #665a5c;
