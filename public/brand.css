@@ -9,7 +9,7 @@
   --ink: #1a1210;
   --muted: #6b6460;
   --border: #e8e0da;
-  --warm-white: #fdfaf8;
+  --warm-white: #fff; /* not the homepage's cream: product pictures have white backgrounds and should blend in */
   --gold: #c9a96e;
   --off-white: #fff;
   --red: #8b0000;
@@ -86,9 +86,9 @@
 
 /* ---------- Event pages ---------- */
 .brand-page [class$="-section-sub"] { color: var(--muted); font-size: 15px; font-weight: 300; }
-.brand-page [class$="-extras-section"] { background: var(--crimson-pale); }
-.brand-page [class$="-divider"] { display: none; }
-.brand-page [class$="-extras-section"] > [class$="-section-head"] { margin-top: 0; padding-top: 48px; }
+.brand-page [class$="-extras-section"] { background: #fff; }
+.brand-page [class$="-divider"] { border-color: var(--border); margin-top: 24px; }
+.brand-page [class$="-extras-section"] > [class$="-section-head"] { margin-top: 0; padding-top: 40px; }
 .brand-page .tac-extras-section .accordion-item { background: #fff; border: 1px solid var(--border); border-radius: 0; box-shadow: none; }
 .brand-page .tac-extras-section .accordion-header { font-family: var(--font-display); font-size: 25px; border-left: 0; border-bottom: 0; }
 .brand-page .tac-extras-section :is(.accordion-header:hover, .accordion-item.open .accordion-header) { background: #fff; }
