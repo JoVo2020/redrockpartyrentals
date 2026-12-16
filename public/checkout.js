@@ -1,18 +1,44 @@
 
+// Once an order is paid the booking is taken out of the browser, so nobody orders the same things twice. The thank-you
+// page keeps showing it from a copy that lasts as long as the tab.
+const PLACED_ORDER_KEY = 'rrpr_placed_order';
+const BOOKING_KEYS = ['rrpr_cart', 'rrpr_event_date', 'rrpr_dropoff', 'rrpr_pickup', 'rrpr_notes', 'rrpr_availability_state'];
+let placedOrder = null;
+
+function booking(key) {
+  return placedOrder ? placedOrder.values[key] ?? null : localStorage.getItem(key);
+}
+
+function takePlacedOrder(sessionId) {
+  const values = {};
+  [...BOOKING_KEYS, 'rrpr_contact', 'rrpr_address'].forEach((key) => { values[key] = localStorage.getItem(key); });
+  placedOrder = { sessionId, values };
+  try { sessionStorage.setItem(PLACED_ORDER_KEY, JSON.stringify(placedOrder)); } catch { /* only the refresh loses it */ }
+  BOOKING_KEYS.forEach((key) => localStorage.removeItem(key));
+}
+
+function loadPlacedOrder(sessionId) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(PLACED_ORDER_KEY));
+    if (saved && (!sessionId || saved.sessionId === sessionId)) placedOrder = saved;
+  } catch { /* nothing to show */ }
+  return !!placedOrder;
+}
+
 function getCart() {
-  return JSON.parse(localStorage.getItem('rrpr_cart')) || [];
+  return JSON.parse(booking('rrpr_cart')) || [];
 }
 
 function getContactInfo() {
-  return JSON.parse(localStorage.getItem('rrpr_contact')) || null;
+  return JSON.parse(booking('rrpr_contact')) || null;
 }
 
 function getAddressInfo() {
-  return JSON.parse(localStorage.getItem('rrpr_address')) || null;
+  return JSON.parse(booking('rrpr_address')) || null;
 }
 
 function getNoteText() {
-  return localStorage.getItem('rrpr_notes') || null;
+  return booking('rrpr_notes') || null;
 }
 
 function splitName(fullName) {
@@ -264,8 +290,8 @@ function autopopulateNotes() {
 function render_schedule() {
   const scheduleContainer = document.getElementById('scheduleInfo');
 
-  const dropoffRaw = localStorage.getItem('rrpr_dropoff');
-  const pickupRaw  = localStorage.getItem('rrpr_pickup');
+  const dropoffRaw = booking('rrpr_dropoff');
+  const pickupRaw  = booking('rrpr_pickup');
 
   if (!dropoffRaw || !pickupRaw) {
     scheduleContainer.innerHTML = '<em>No schedule available.</em>';
@@ -498,6 +524,7 @@ async function payNow() {
 }
 
 
+// Sends the paid order on. True when it arrived; the page says what happened, never "try again": it is already paid.
 async function placeOrderToN8N() {
   const webhookUrl = "https://joelvoss.app.n8n.cloud/webhook/rrpr-place-order";
 
@@ -511,8 +538,8 @@ async function placeOrderToN8N() {
   const source = localStorage.getItem('Source'); // null if not set
 
   if (!cart.length || !contact || !address || !dropoff || !pickup) {
-    alert('Missing order information. Please refresh and try again.');
-    return;
+    console.error('Paid, but the order details are no longer in this browser');
+    return false;
   }
 
   const formatISO = (d) => new Date(d).toISOString().split('T')[0];
@@ -577,13 +604,11 @@ async function placeOrderToN8N() {
     const data = await res.json();
     console.log('Order sent to n8n:', data);
 
-    //alert('Order placed successfully!');
-    // optional redirect
-	window.location.href = '/thank-you';
+    return true;
 
   } catch (err) {
     console.error(err);
-    alert('There was a problem placing your order. Please try again.');
+    return false;
   }
 }
 
@@ -655,54 +680,95 @@ function firePurchaseEvent() {
 }
 
 
+/* Thank-you page: what it says depends on what Stripe says about the payment. */
+const CONTACT_LINKS = '<a href="tel:+17027062455">702-706-2455</a> or <a href="mailto:booking@redrockpartyrentals.com">booking@redrockpartyrentals.com</a>';
+const ORDER_STATES = {
+  checking: { heading: 'Checking your payment…', message: 'This only takes a moment. Please keep this page open.' },
+  placed: { heading: 'Your order has been placed!', message: 'You will receive a confirmation email shortly.', details: true },
+  placedNoEmail: { heading: 'Your order has been placed!', details: true,
+    message: `We received your payment. If you don’t get a confirmation email within an hour, please contact us at ${CONTACT_LINKS}. There’s no need to order again.` },
+  unpaid: { heading: 'Your payment didn’t go through', action: ['Back to checkout', () => { window.location.href = '/checkout-place-order'; }],
+    message: `Your order hasn’t been placed, and everything is still in your cart. If you think you were charged, please contact us at ${CONTACT_LINKS} before trying again.` },
+  unknown: { heading: 'We couldn’t check your payment', action: ['Check again', () => window.location.reload()],
+    message: `Please check again in a moment. If you finished paying, don’t order again: contact us at ${CONTACT_LINKS} and we’ll confirm your order.` },
+  none: { heading: 'No recent order to show', action: ['Book now', () => { window.location.href = '/book'; }],
+    message: `If you just placed an order, the details are in your confirmation email. Questions? Contact us at ${CONTACT_LINKS}.` }
+};
+
+function showOrderState(name) {
+  const state = ORDER_STATES[name];
+  const details = !!state.details && !!placedOrder && getCart().length > 0;
+  document.body.dataset.orderState = name;
+  document.getElementById('orderHeading').textContent = state.heading;
+  document.getElementById('orderMessage').innerHTML = state.message;
+  const action = document.getElementById('orderAction');
+  action.style.display = state.action ? '' : 'none';
+  if (state.action) [action.textContent, action.onclick] = state.action;
+  document.querySelectorAll('[data-order-details]').forEach((el) => { el.style.display = details ? '' : 'none'; });
+  if (!details) return;
+  renderCheckoutCart();
+  renderContactInfo();
+  renderAddressInfo();
+  render_schedule();
+  renderNotes();
+  const summaryTotal = document.getElementById('summaryTotal');
+  if (summaryTotal) summaryTotal.textContent = document.getElementById('total').textContent;
+}
+
+// 'paid', 'unpaid', or 'unknown' when Stripe or the connection doesn't answer (asked three times)
+async function checkPayment(sessionId) {
+  for (let i = 0; i < 3; i++) {
+    if (i) await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      const res = await fetch('/.netlify/functions/verify-stripe-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId })
+      });
+      const data = await res.json();
+      if (res.ok) return data.paid ? 'paid' : 'unpaid';
+      console.error('Payment check failed', res.status);
+    } catch (err) {
+      console.error('Payment check failed', err);
+    }
+  }
+  return 'unknown';
+}
+
 async function verifyAndPlaceOrder() {
-
-  console.log("Starting payment verification");
-
-  const params = new URLSearchParams(window.location.search);
-  const sessionId = params.get("session_id");
-
+  const sessionId = new URLSearchParams(window.location.search).get('session_id');
   if (!sessionId) {
-    console.error("Missing Stripe session_id");
+    showOrderState(loadPlacedOrder() ? 'placed' : 'none');
     return;
   }
 
-  try {
-    const res = await fetch(
-      "/.netlify/functions/verify-stripe-payment",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId })
-      }
-    );
+  showOrderState('checking');
+  const payment = await checkPayment(sessionId);
+  if (payment !== 'paid') {
+    showOrderState(payment);
+    return;
+  }
 
-    const data = await res.json();
-
-	console.log("Stripe verification response:", data);
-
-	if (data.paid) {
-	  const processedKey = `rrpr_order_sent_${sessionId}`;
-
-	  if (!localStorage.getItem(processedKey)) {
-		localStorage.setItem(processedKey, "true");
-		firePurchaseEvent();
-		console.log("Sending order to n8n...");
-		await placeOrderToN8N();
-		console.log("Order successfully sent");
-	  }
-	} else {
-      console.error("Payment not verified", data);
-    }
-
-  } catch (err) {
-    console.error("Verification failed", err);
+  // Once per payment: a refresh shows the order again but doesn't send it again
+  const processedKey = `rrpr_order_sent_${sessionId}`;
+  if (localStorage.getItem(processedKey)) {
+    loadPlacedOrder(sessionId);
+    showOrderState(placedOrder && !placedOrder.sent ? 'placedNoEmail' : 'placed');
+    return;
+  }
+  localStorage.setItem(processedKey, 'true');
+  if (getCart().length) firePurchaseEvent();
+  const sending = placeOrderToN8N(); // has read the booking by the time it returns
+  takePlacedOrder(sessionId);
+  showOrderState('placed');
+  if (await sending) {
+    placedOrder.sent = true;
+    try { sessionStorage.setItem(PLACED_ORDER_KEY, JSON.stringify(placedOrder)); } catch { /* as above */ }
+    window.location.href = '/thank-you'; // same last address as always: tracking may look at it
+  } else {
+    showOrderState('placedNoEmail');
   }
 }
-
-
-
-
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -731,11 +797,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   if (page === 'thank-you') {
-	renderCheckoutCart();
-	renderContactInfo();
-	renderAddressInfo();
-	render_schedule();
-	renderNotes();
 	verifyAndPlaceOrder();
   }
   

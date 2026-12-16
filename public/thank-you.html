@@ -41,9 +41,11 @@
 
 <main class="co wrap co-thanks">
   <div class="co-main">
-    <h1>Your Order Has Been <em>Placed!</em></h1>
-    <p class="co-lead">You will receive a confirmation email shortly.</p>
+    <h1 id="orderHeading" role="status">Checking your payment…</h1>
+    <p class="co-lead" id="orderMessage">This only takes a moment. Please keep this page open.</p>
+    <div class="button-row"><button class="continue-btn" id="orderAction" type="button" style="display:none;"></button></div>
 
+    <div data-order-details style="display:none;">
     <div class="co-recap"><div><h2>Dropoff and pickup</h2><div id="scheduleInfo"></div></div></div>
     <div class="co-recap"><div><h2>Delivery address</h2><div id="addressInfo"></div></div></div>
     <div class="co-recap"><div><h2>Contact</h2><div id="contactInfo"></div></div></div>
@@ -53,8 +55,9 @@
     <div class="button-row">
       <button class="continue-btn" type="button" onclick="goToContactPage()">Contact Us</button>
     </div>
+    </div>
   </div>
-  <details class="co-summary" id="orderSummary">
+  <details class="co-summary" id="orderSummary" data-order-details style="display:none;">
       <summary><span>Your order</span><b id="summaryTotal"></b></summary>
       <div class="co-summary-body">
         <h2>Your Order</h2>
