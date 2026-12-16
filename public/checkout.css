@@ -11,16 +11,16 @@
   --max: 680px;          /* header and footer line up with the form */
   --bg: #fff;
   --ink: #2b1016;
-  --mute: #665a5c;
+  --mute: #75605f;
   --soft: #f8f1f1;
-  --line: #e6dfe0;
+  --line: #efe8e7;
   --act: #8b0000;
   --act-2: #a01010;
   --on: #fff;
   --pop: #8b0000;
   --warn: #a01010;
-  --field: #fff;
-  --field-line: #a3989a;
+  --field: #faf6f5;
+  --field-line: #c9b9b6;
   --head: #fff;
   --head-ink: #2b1016;
   --logo-r: 0;
@@ -119,11 +119,15 @@ body > .summary { max-width: 648px; width: calc(100% - 32px); margin: 0 auto 24p
 .accordion-content { display: none; padding-bottom: 14px; }
 .accordion-item.open .accordion-content { display: block; }
 
-/* ---------- This site ---------- */
-#scheduleInfo .cart-row { padding: 0 0 10px !important; }
-.form-group textarea { display: block; border-radius: 20px; }
-.checking-availability-message a { color: var(--pop); }
-.checking-availability-message strong { color: var(--ink); }
+/* ---------- On white: one quiet color for everything that isn't the order itself ---------- */
+#scheduleInfo .cart-row { padding: 0 0 8px 15px !important; }
+.form-group input, .form-group textarea, .back-btn2 { border-width: 1px; }
+.form-group textarea { display: block; border-radius: 22px; }
+.form-group textarea::placeholder { color: var(--mute); opacity: 1; }
+.checking-availability-message a { text-decoration: none; }
+.pay-terms { color: var(--mute); }
+.pay-terms a { font-weight: 600; text-decoration-thickness: 1px; }
+.accordion-icon { font-weight: 400; }
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
 
