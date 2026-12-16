@@ -98,7 +98,7 @@ async function loadInventory() {
 
   if (dates && !AvailabilityService.isCacheValid(dates.start, dates.end)) {
     loading.hidden = false;
-    loading.textContent = 'Checking what is free for your dates…';
+    loading.textContent = 'Checking what’s available for your dates…';
     section.hidden = true;
     try {
       await AvailabilityService.ensureAvailability();

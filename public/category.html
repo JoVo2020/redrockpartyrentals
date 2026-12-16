@@ -129,8 +129,8 @@
 
 	const hasDates = !!AvailabilityService.getRentalDates();
 	document.getElementById('dateHint').innerHTML = hasDates
-	  ? 'Showing what is free for your dates. <a href="/book">See or change your dates</a>'
-	  : 'Add what you like, or <a href="/book">choose your date first</a> to see what is free that day.';
+	  ? 'Showing what’s available for your dates. <a href="/book">See or change your dates</a>'
+	  : 'Add what you like, or <a href="/book">choose your date first</a> to see what’s available that day.';
 	if (hasDates) AvailabilityService.ensureAvailability().then(renderCategory).catch(err => console.warn(err));
 
 	function renderCategoryBreadcrumb(categoryName) {
