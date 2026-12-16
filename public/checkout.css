@@ -1,34 +1,32 @@
 /* ------------------------------------------------------------------
    checkout.css: the checkout pages and the thank-you page. They don't use style.css.
-   Redesign B's simple checkout, on a white background.
+   The original checkout's plain look (simple type, square boxes, flat buttons), evenly spaced.
 ------------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;600;700;800&display=swap');
-
 :root {
-  --font: "Hanken Grotesk", system-ui, sans-serif;
-  --display: "Young Serif", Georgia, serif;
+  --font: Arial, Helvetica, sans-serif;
+  --display: Arial, Helvetica, sans-serif;
   --display-weight: 400;
   --max: 680px;          /* header and footer line up with the form */
   --bg: #fff;
-  --ink: #2b1016;
-  --mute: #75605f;
-  --soft: #f8f1f1;
-  --line: #efe8e7;
+  --ink: #1c1c1c;
+  --mute: #444;
+  --soft: #f5f5f5;
+  --line: #e4e4e4;
   --act: #8b0000;
   --act-2: #a01010;
   --on: #fff;
   --pop: #8b0000;
   --warn: #a01010;
-  --field: #faf6f5;
-  --field-line: #c9b9b6;
+  --field: #fff;
+  --field-line: #949494;
   --head: #fff;
-  --head-ink: #2b1016;
+  --head-ink: #1c1c1c;
   --logo-r: 0;
-  --foot: #1d090e;
-  --foot-ink: #efe4e1;
-  --foot-line: #51363c;
-  --r: 27px;
-  --rf: 27px;
+  --foot: #1a1210;
+  --foot-ink: #d8d2cf;
+  --foot-line: #4b4340;
+  --r: 0;
+  --rf: 0;
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -119,15 +117,23 @@ body > .summary { max-width: 648px; width: calc(100% - 32px); margin: 0 auto 24p
 .accordion-content { display: none; padding-bottom: 14px; }
 .accordion-item.open .accordion-content { display: block; }
 
-/* ---------- On white: one quiet color for everything that isn't the order itself ---------- */
-#scheduleInfo .cart-row { padding: 0 0 8px 15px !important; }
-.form-group input, .form-group textarea, .back-btn2 { border-width: 1px; }
-.form-group textarea { display: block; border-radius: 22px; }
-.form-group textarea::placeholder { color: var(--mute); opacity: 1; }
-.checking-availability-message a { text-decoration: none; }
-.pay-terms { color: var(--mute); }
-.pay-terms a { font-weight: 600; text-decoration-thickness: 1px; }
+/* ---------- The plain look ---------- */
+body { font-size: 16px; }
+.checkout-title { font-size: 34px; }
+.checkout-header { font-size: 26px; margin: 28px 0 12px; }
+.accordion-header { font-size: 22px; min-height: 58px; }
 .accordion-icon { font-weight: 400; }
+.brand { font-weight: 400; font-size: 18px; }
+.head-tools > * { font-weight: 400; }
+.form-group input, .form-group textarea { border-width: 1px; font-size: 17px; }
+.form-group textarea { display: block; }
+.form-group textarea::placeholder { color: #6b6b6b; opacity: 1; }
+.continue-btn, .back-btn2 { font-size: 17px; font-weight: 400; min-height: 50px; border-width: 1px; }
+.back-btn2 { background: #fff; border-color: #949494; color: #1c1c1c; }
+.back-btn2:hover { background: #f0f0f0; }
+#scheduleInfo .cart-row { padding: 0 0 8px 15px !important; }
+.checking-availability-message a, .pay-terms a { color: var(--pop); font-weight: 400; text-underline-offset: 2px; }
+.summary-line.total { font-size: 18px; font-weight: 700; }
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
 
