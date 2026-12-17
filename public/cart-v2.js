@@ -77,6 +77,20 @@
   $("c2When").onclick = () => view(true);
   $("c2Back").onclick = () => view(false);
   $("c2Picked").onclick = () => { calendar = true; draw(CartSheet.booking()); };
+  // After a tap on plus or minus, a soft gray fill shows that the number can be typed, then fades
+  const HINT_MS = 2000;
+  let hinted = null, hintTimer = null;
+  $("c2Rows").addEventListener("click", e => {
+    const button = e.target.closest(".c2-qty button");
+    if (!button) return;
+    const input = button.parentNode.querySelector("input");
+    if (hinted && hinted !== input) hinted.classList.remove("is-hinting");
+    clearTimeout(hintTimer);
+    hinted = input;
+    input.classList.add("is-hinting");
+    hintTimer = setTimeout(() => input.classList.remove("is-hinting"), HINT_MS);
+  });
+
   $("c2Undo").querySelector("button").onclick = () => rows.putBack();
   $("c2Go").onclick = () => {
     const b = CartSheet.booking();
@@ -128,7 +142,7 @@
       go.textContent = "Done";
       go.disabled = !set || !!b.busy;
     } else {
-      sum.innerHTML = !b.count ? "" : b.gone.length ? `<small>Remove what’s not available to continue</small>` : `${money(b.total)}<small>Includes ${money(b.delivery)} delivery and pickup</small>`;
+      sum.innerHTML = !b.count ? "" : b.gone.length ? `<small>Remove what’s not available to continue</small>` : `<span class="c2-line"><span>Subtotal</span><span>${money(b.subtotal)}</span></span><span class="c2-line"><span>Delivery and pickup</span><span>${money(b.delivery)}</span></span><span class="c2-line c2-total"><span>Total</span><span>${money(b.total)}</span></span>`;
       go.textContent = !b.count ? "Keep browsing" : b.busy ? "Checking…" : !set ? "Choose your date" : "Checkout";
       go.disabled = !!b.count && (!!b.busy || (!!set && !CartSheet.ready(b)));
     }
