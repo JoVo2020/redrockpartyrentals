@@ -149,20 +149,53 @@ function commitQty(id, value) {
 
 
 
-// Tapping a quantity box selects the number in it, so typing replaces it
-// (40, not 140). The click repeats it because some browsers drop the
-// selection when the finger lifts. A second tap places the cursor as usual.
+/* --------------------
+   Quantity box: show that the number can be typed
+-------------------- */
+const QTY_HINT_MS = 3000; // how long the outline stays after the last tap
+let qtyHintId = null;
+let qtyHintTimer = null;
 let qtyJustFocused = null;
 
+function qtyInputFor(id) {
+  return document.querySelector(`.cart-qty[data-qty-id="${id}"] .cart-qty-input`);
+}
+
+function hideQtyHint() {
+  clearTimeout(qtyHintTimer);
+  const input = qtyHintId && qtyInputFor(qtyHintId);
+  qtyHintId = null;
+  if (input) input.classList.remove("is-hinting");
+}
+
+// The cart is redrawn on every tap, so renderCart() also reads qtyHintId.
+function showQtyHint(id) {
+  if (qtyHintId !== id) hideQtyHint();
+  clearTimeout(qtyHintTimer);
+  qtyHintId = id;
+  qtyHintTimer = setTimeout(hideQtyHint, QTY_HINT_MS);
+
+  const input = qtyInputFor(id);
+  if (!input) return;
+  input.offsetWidth; // lets the outline fade in on a freshly drawn box
+  input.classList.add("is-hinting");
+}
+
+document.addEventListener("click", (e) => {
+  const button = e.target.closest(".cart-qty button");
+  if (button) showQtyHint(button.closest(".cart-qty").dataset.qtyId);
+
+  // Some browsers drop the selection when the finger lifts, so select again.
+  // A second tap in the box places the cursor as usual.
+  if (qtyJustFocused && e.target === qtyJustFocused) e.target.select();
+  qtyJustFocused = null;
+});
+
+// Tapping the number selects it, so typing replaces it (40, not 140)
 document.addEventListener("focusin", (e) => {
   if (!e.target.matches(".cart-qty-input")) return;
   qtyJustFocused = e.target;
   e.target.select();
-});
-
-document.addEventListener("click", (e) => {
-  if (qtyJustFocused && e.target === qtyJustFocused) e.target.select();
-  qtyJustFocused = null;
 });
 
 
@@ -211,7 +244,7 @@ function renderCart() {
 		<div class="cart-item-footer-container"${dimStyle}>
 			<label style="color:#505050;">Quantity</label>
 			<div class="cart-item-info-footer">
-			  <div class="cart-qty">
+			  <div class="cart-qty" data-qty-id="${item.id}">
 				<button aria-label="One less" onclick="updateQty('${item.id}', -1)"${disabledAttr}>−</button>
 					<input
 					  type="number"
@@ -220,7 +253,7 @@ function renderCart() {
 					  min="1"
 					  step="1"
 					  value="${item.qty}"
-					  class="cart-qty-input"
+					  class="cart-qty-input${qtyHintId === item.id ? " is-hinting" : ""}"
 					  onblur="commitQty('${item.id}', this.value)"
 					  onkeydown="if (event.key === 'Enter') this.blur()"${disabledAttr}
 					/>
