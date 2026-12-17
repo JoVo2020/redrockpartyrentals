@@ -17,51 +17,6 @@
     btn.classList.add('disabled');
   }
 
-  function calcDate(eventIso, daysCalc) {
-    var parts = eventIso.split('-').map(Number);
-    var d = new Date(parts[0], parts[1] - 1, parts[2]);
-    d.setDate(d.getDate() + daysCalc);
-    return d;
-  }
-
-  // ── Closed-days override helpers ────────────────────────────────────────────
-  function findOverride(eventIso) {
-    return (window.CLOSED_DAYS_OVERRIDES || []).find(function (o) {
-      return eventIso >= o.event_date_start && eventIso <= o.event_date_end;
-    });
-  }
-
-  function renderOverrideCartOptions(containerId, options, radioName) {
-    var container = document.getElementById(containerId);
-    if (!container) return;
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-    var validOptions = options.filter(function (opt) {
-      var p = opt.date.split('-').map(Number);
-      return new Date(p[0], p[1] - 1, p[2]).getTime() > today.getTime();
-    });
-    var hasDefault = validOptions.some(function (o) { return o.default; });
-    container.innerHTML = validOptions.map(function (opt, i) {
-      var p = opt.date.split('-').map(Number);
-      var actualDate = new Date(p[0], p[1] - 1, p[2]);
-      var isDefault  = hasDefault ? opt.default : (i === 0);
-      return buildCartOptionCard(radioName, actualDate, opt.time, isDefault);
-    }).join('');
-    container.style.gridTemplateColumns = '1fr';
-  }
-
-  function buildCartOptionCard(radioName, actualDate, timeWindow, isDefault) {
-    var dayStr  = actualDate.toLocaleDateString('en-US', { weekday: 'long' });
-    var dateStr = actualDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-    var value   = JSON.stringify({ date: actualDate.toISOString(), window: timeWindow });
-    return '<label class="time-option-card">' +
-      '<input type="radio" name="' + radioName + '" value=\'' + value + '\'' + (isDefault ? ' checked' : '') + '>' +
-      '<div class="time-option-card__day">' + dayStr + '</div>' +
-      '<div class="time-option-card__date">' + dateStr + '</div>' +
-      '<div class="time-option-card__window">' + timeWindow + '</div>' +
-      '</label>';
-  }
-
   function preselectOption(radioName, isoDate, windowStr) {
     var target = new Date(isoDate).toDateString();
     document.querySelectorAll('input[name="' + radioName + '"]').forEach(function (radio) {
@@ -72,42 +27,15 @@
     });
   }
 
+  // Resolves to true once the choices are shown (delivery-times.js)
   function renderCartTimeOptions(eventIso) {
-    var override = findOverride(eventIso);
-    if (override) {
-      renderOverrideCartOptions('cartDropoffOptions', override.dropoff, 'cartDropoff');
-      renderOverrideCartOptions('cartPickupOptions',  override.pickup,  'cartPickup');
-      return;
-    }
-
-    var parts = eventIso.split('-').map(Number);
-    var eventDate = new Date(parts[0], parts[1] - 1, parts[2]);
-    var dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    var rule = (window.DROPOFF_PICKUP_RULES || []).find(function (r) {
-      return r.event_day === dayNames[eventDate.getDay()];
+    ['cartDropoffOptions', 'cartPickupOptions'].forEach(function (id) {
+      document.getElementById(id).style.gridTemplateColumns = '1fr';
     });
-    if (!rule) return;
-
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    function renderOptions(containerId, options, radioName) {
-      var container = document.getElementById(containerId);
-      if (!container) return;
-      var validOptions = options.filter(function (opt) {
-        return calcDate(eventIso, opt.days_calc).getTime() > today.getTime();
-      });
-      var hasDefault = validOptions.some(function (o) { return o.default; });
-      container.innerHTML = validOptions.map(function (opt, i) {
-        var actualDate = calcDate(eventIso, opt.days_calc);
-        var isDefault  = hasDefault ? opt.default : (i === 0);
-        return buildCartOptionCard(radioName, actualDate, opt.time, isDefault);
-      }).join('');
-      container.style.gridTemplateColumns = '1fr';
-    }
-
-    renderOptions('cartDropoffOptions', rule.dropoff, 'cartDropoff');
-    renderOptions('cartPickupOptions',  rule.pickup,  'cartPickup');
+    return DeliveryTimes.show(eventIso, {
+      dropoff: ['cartDropoffOptions', 'cartDropoff'],
+      pickup:  ['cartPickupOptions',  'cartPickup']
+    });
   }
 
   function refreshCartBookingInfo() {
@@ -146,26 +74,28 @@
 
   function cartOpenTimesEdit() {
     var storedDate = JSON.parse(localStorage.getItem('rrpr_event_date') || 'null');
-    if (!storedDate) return;
+    if (!storedDate) return Promise.resolve(false);
 
-    renderCartTimeOptions(storedDate);
-
-    var prevDropoff = localStorage.getItem('rrpr_dropoff');
-    var prevPickup  = localStorage.getItem('rrpr_pickup');
-    if (prevDropoff) {
-      var dd = JSON.parse(prevDropoff);
-      preselectOption('cartDropoff', dd.dropoffDate, dd.dropoffWindow);
-    }
-    if (prevPickup) {
-      var pd = JSON.parse(prevPickup);
-      preselectOption('cartPickup', pd.pickupDate, pd.pickupWindow);
-    }
+    var shown = renderCartTimeOptions(storedDate).then(function (ok) {
+      var prevDropoff = localStorage.getItem('rrpr_dropoff');
+      var prevPickup  = localStorage.getItem('rrpr_pickup');
+      if (ok && prevDropoff) {
+        var dd = JSON.parse(prevDropoff);
+        preselectOption('cartDropoff', dd.dropoffDate, dd.dropoffWindow);
+      }
+      if (ok && prevPickup) {
+        var pd = JSON.parse(prevPickup);
+        preselectOption('cartPickup', pd.pickupDate, pd.pickupWindow);
+      }
+      return ok;
+    });
 
     var notesEl = document.getElementById('cartDeliveryNotes');
     if (notesEl) notesEl.value = localStorage.getItem('rrpr_notes') || '';
 
     document.getElementById('cartTimesRow').style.display  = 'none';
     document.getElementById('cartTimesEdit').style.display = 'block';
+    return shown;
   }
 
   function cartCloseTimesEdit() {
@@ -208,23 +138,26 @@
     document.getElementById('cartDateRow').style.display  = 'flex';
 
     refreshCartBookingInfo();
-    cartOpenTimesEdit();
+    var shown = cartOpenTimesEdit();
 
     // Stepper hook — only present on book2.html
     if (typeof window.stepperOnDateSelected === 'function') {
       window.stepperOnDateSelected(iso);
     } else {
       // Non-book pages: auto-confirm cart defaults (no stepper to do it)
-      var cartDropoffInput = document.querySelector('#cartDropoffOptions input[name="cartDropoff"]:checked');
-      var cartPickupInput  = document.querySelector('#cartPickupOptions input[name="cartPickup"]:checked');
-      if (cartDropoffInput && cartPickupInput) {
-        var dd = JSON.parse(cartDropoffInput.value);
-        var pd = JSON.parse(cartPickupInput.value);
-        window.onTimesConfirmed(
-          { dropoffDate: dd.date, dropoffWindow: dd.window },
-          { pickupDate:  pd.date, pickupWindow:  pd.window }
-        );
-      }
+      shown.then(function (ok) {
+        if (!ok) return;
+        var cartDropoffInput = document.querySelector('#cartDropoffOptions input[name="cartDropoff"]:checked');
+        var cartPickupInput  = document.querySelector('#cartPickupOptions input[name="cartPickup"]:checked');
+        if (cartDropoffInput && cartPickupInput) {
+          var dd = JSON.parse(cartDropoffInput.value);
+          var pd = JSON.parse(cartPickupInput.value);
+          window.onTimesConfirmed(
+            { dropoffDate: dd.date, dropoffWindow: dd.window },
+            { pickupDate:  pd.date, pickupWindow:  pd.window }
+          );
+        }
+      });
     }
   };
 
