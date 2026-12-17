@@ -96,13 +96,15 @@
 		<div id="availabilityBadge" class="availability-badge badge-neutral" style="display:none;"></div>
 
 		
-		<div style="display:flex;gap:5px;">	
+		<div style="display:flex;flex-wrap:wrap;gap:8px 5px;">	
 			<div class="cart-qty">
-			  <button id="qtyMinus">−</button>
+			  <button id="qtyMinus" type="button" aria-label="One less">−</button>
 
 			  <input
 				id="qtyInput"
 				type="number"
+				inputmode="numeric"
+				aria-label="Quantity"
 				min="1"
 				step="1"
 				value="1"
@@ -110,12 +112,12 @@
 				onkeydown="if (event.key === 'Enter') this.blur()"
 			  />
 
-			  <button id="qtyPlus">+</button>
+			  <button id="qtyPlus" type="button" aria-label="One more">+</button>
 			</div>
 				
 			
 
-			<button class="btn-primary" id="addBtn">
+			<button class="btn-primary" id="addBtn" style="white-space:nowrap;">
 			  Add to Cart
 			</button>
 		</div>
