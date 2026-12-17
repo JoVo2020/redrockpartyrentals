@@ -17,7 +17,7 @@
 	<link rel="stylesheet" href="/book-now-component.css" />
 	<link rel="stylesheet" href="/product.css" />
 	<link rel="stylesheet" href="/accordion.css" />
-	<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
 	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
@@ -33,26 +33,26 @@
 	  pointer-events: none;
 	}
 	.tac-temp-bar {
-	  background: #a67c00; color: #fff; font-family: 'Lora', serif;
+	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
 	  font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
 	  letter-spacing: 0.08em; text-transform: uppercase;
 	}
 	.tac-section-head {
 	  text-align: center; margin: 2rem 1rem 0.25rem;
-	  font-family: 'Lora', serif; font-size: 1.6rem; color: #a67c00; font-weight: 400;
+	  font-family: 'DM Sans', sans-serif; font-size: 1.6rem; color: #8b0000; font-weight: 400;
 	}
 	.tac-section-sub {
 	  text-align: center; color: #666; font-size: 0.95rem;
-	  margin-bottom: 0.25rem; font-family: 'Lora', serif;
+	  margin-bottom: 0.25rem; font-family: 'DM Sans', sans-serif;
 	}
 	.tac-divider { border: none; border-top: 1px solid #eee; margin: 1.5rem 2rem 0; }
 	.tac-extras-section { background: #f9f6f0; padding-bottom: 1.5rem; margin-top: 1rem; }
 	.tac-extras-section .accordion { padding: 0.5rem 1.5rem 0; gap: 14px; }
 	.tac-extras-section .accordion-item { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #ece3d0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-	.tac-extras-section .accordion-header { font-family: 'Lora', serif; font-size: 1.05rem; color: #333; padding: 18px 20px; border-left: 4px solid #a67c00; transition: background 0.15s; }
+	.tac-extras-section .accordion-header { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; color: #333; padding: 18px 20px; border-left: 4px solid #8b0000; transition: background 0.15s; }
 	.tac-extras-section .accordion-header:hover { background: #faf3e2; }
 	.tac-extras-section .accordion-item.open .accordion-header { background: #faf3e2; }
-	.tac-extras-section .accordion-icon { color: #a67c00; font-weight: 600; font-size: 16px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #a67c00; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+	.tac-extras-section .accordion-icon { color: #8b0000; font-weight: 600; font-size: 16px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #8b0000; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 	.rr-category-grid {
 	  display: flex; flex-wrap: wrap; justify-content: space-evenly;
 	  gap: 18px; padding: 1rem 1.5rem;
@@ -60,7 +60,7 @@
 	.tac-proof {
 	  background: #f9f9f9; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
 	  padding: 1.5rem 2rem; display: flex; gap: 1.5rem;
-	  justify-content: center; flex-wrap: wrap; font-family: 'Lora', serif;
+	  justify-content: center; flex-wrap: wrap; font-family: 'DM Sans', sans-serif;
 	}
 	.tac-proof-item { display: flex; align-items: flex-start; gap: 0.75rem; max-width: 280px; }
 	.tac-proof-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
@@ -68,24 +68,25 @@
 	.tac-proof-text span { color: #777; font-size: 0.85rem; }
 	.tac-final-cta {
 	  background: #111; color: #fff; text-align: center;
-	  padding: 2.5rem 2rem; font-family: 'Lora', serif;
+	  padding: 2.5rem 2rem; font-family: 'DM Sans', sans-serif;
 	}
 	.tac-final-cta h2 { font-size: 1.6rem; color: #fff; font-weight: 400; margin-bottom: 0.5rem; }
 	.tac-final-cta p { color: #aaa; font-size: 0.95rem; margin-bottom: 1.5rem; }
 	.tac-final-cta-btn {
-	  background: #a67c00; color: #fff; font-family: 'Lora', serif;
+	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
 	  font-size: 1rem; padding: 0.8rem 2.25rem; border-radius: 4px;
 	  border: none; cursor: pointer; transition: background 0.2s;
 	}
-	.tac-final-cta-btn:hover { background: #8a6600; }
+	.tac-final-cta-btn:hover { background: #a01010; }
 	</style>
+  <link rel="stylesheet" href="/brand.css">
 </head>
-<body>
+<body class="brand-page original-top" style="--accent:#a67c00;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<header>
 	  <nav class="navbar" id="navbar" style="position:static;">
 		<div class="logo">
-		  <a href="index.html"><img src="/images/logo.webp" alt="Red Rock Logo" /><span style="color:rgba(0,0,0,.8);">Red Rock Party Rentals</span></a>
+		  <a href="index.html"><img src="/images/logo/rrpr-primary.svg" alt="Red Rock Logo" /><span style="color:rgba(0,0,0,.8);">Red Rock Party Rentals</span></a>
 		</div>
 		<div style="display:flex;">
 		  <button class="cart-toggle-mobile" aria-label="Open cart" onclick="openCart()"><i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i></button>
@@ -182,7 +183,7 @@
 		      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;"><div class="cart-info-label" style="margin-bottom:0;">Select Dropoff &amp; Pickup Times</div><button id="cartCancelTimesBtn" type="button" class="cart-info-edit">Cancel</button></div>
 		      <div class="schedule-group"><div class="schedule-group-title">Dropoff</div><div id="cartDropoffOptions" class="time-option-grid"></div></div>
 		      <div class="schedule-group"><div class="schedule-group-title">Pickup</div><div id="cartPickupOptions" class="time-option-grid"></div></div>
-		      <div style="display:none;"><textarea id="cartDeliveryNotes" style="width:100%;box-sizing:border-box;font-family:'Lora',serif;font-size:0.85rem;padding:8px 10px;border:1px solid #ddd;resize:none;height:60px;color:#333;"></textarea></div>
+		      <div style="display:none;"><textarea id="cartDeliveryNotes" style="width:100%;box-sizing:border-box;font-family:'DM Sans', sans-serif;font-size:0.85rem;padding:8px 10px;border:1px solid #ddd;resize:none;height:60px;color:#333;"></textarea></div>
 		      <button id="cartConfirmTimesBtn" type="button" class="find-rentals-btn" style="font-size:0.82rem;padding:0.65rem 1rem;width:100%;margin-top:0.25rem;">Confirm Times</button>
 		    </div>
 		    <div id="CheckingAvailabilityNote" class="checking-availability-message" style="display:none;padding:14px 0;font-size:1rem;"><i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i>Checking availability&hellip;</div>

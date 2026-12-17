@@ -19,8 +19,7 @@
 	<link rel="stylesheet" href="book-now-component.css" />
 
 
-	<!-- Lora font for all text -->
-	<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
 	<!-- datepicker -->
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -36,25 +35,7 @@
 	
 	
 	<style>
-		.hero {
-			background: url(images/fancy-table.webp) center center / cover no-repeat;
-		}
-		
-	@media (max-width: 600px) {
-		.hero {
-			height: 50vh;
-			min-height: 320px;
-			padding-top: 54px;
-		}
-	}
-
-	@media (min-width: 900px) {
-		.hero {
-			background: url(images/fancy-backyard-dinner.webp) center center / cover no-repeat;
-		}
-	}
-	
-	.checking-availability-message {
+		.checking-availability-message {
 	  padding: 24px;
 	  text-align: center;
 	  font-size: 18px;
@@ -65,8 +46,9 @@
 	
 	
 	
+  <link rel="stylesheet" href="/brand.css">
 </head>
-<body>
+<body class="brand-page">
 	<!-- Google Tag Manager (noscript) -->
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK"
 	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,7 +59,7 @@
   <nav class="navbar" id="navbar" style="position:static;">
     <div class="logo">
 		<a href="index.html" >
-			<img src="images/logo.webp" alt="Red Rock Logo" />
+			<img src="/images/logo/rrpr-primary.svg" alt="Red Rock Logo" />
 			<span style="Color:rgba(0,0,0,.8);">Red Rock Party Rentals</span>
 		</a>
     </div>
@@ -99,13 +81,9 @@
   </nav>
 </header>
 
-  <section class="hero">
-    <div class="overlay">
-      <div class="hero-text">
-        <h1>Rentals</h1>
-      </div>
-    </div>
-  </section>
+  <div class="title-band">
+    <h1>Rentals</h1>
+  </div>
   
 	<section class="booking-form" style="margin:0 auto 20px auto;max-width:850px;display:none;">
 	  <div class="form-section" style="background-color:#eee;padding:15px;">
@@ -291,7 +269,7 @@
 		      <div style="display:none;">
 		        <label style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); display:block; margin-bottom:0.4rem;">Notes (optional)</label>
 		        <textarea id="cartDeliveryNotes" placeholder="Gate code or delivery instructions? If you need a specific time, please contact us before ordering."
-		                  style="width:100%; box-sizing:border-box; font-family:'Lora',serif; font-size:0.85rem; padding:8px 10px; border:1px solid #ddd; resize:none; height:60px; color:#333;"></textarea>
+		                  style="width:100%; box-sizing:border-box; font-family:'DM Sans', sans-serif; font-size:0.85rem; padding:8px 10px; border:1px solid #ddd; resize:none; height:60px; color:#333;"></textarea>
 		      </div>
 		      <button id="cartConfirmTimesBtn" type="button" class="find-rentals-btn"
 		              style="font-size:0.82rem; padding:0.65rem 1rem; width:100%; margin-top:0.25rem;">
