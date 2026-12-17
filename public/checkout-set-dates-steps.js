@@ -136,62 +136,6 @@
     });
   }
 
-  function calcDate(eventIso, daysCalc) {
-    var p = eventIso.split('-').map(Number);
-    var d = new Date(p[0], p[1] - 1, p[2]);
-    d.setDate(d.getDate() + daysCalc);
-    return d;
-  }
-
-  // ── Closed-days override helpers ──────────────────────────────────────────
-  function findOverride(eventIso) {
-    return (window.CLOSED_DAYS_OVERRIDES || []).find(function (o) {
-      return eventIso >= o.event_date_start && eventIso <= o.event_date_end;
-    });
-  }
-
-  function buildOptionCard(radioName, actualDate, timeWindow, isDefault) {
-    var dayStr  = actualDate.toLocaleDateString('en-US', { weekday: 'long' });
-    var dateStr = actualDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-    var value   = JSON.stringify({ date: actualDate.toISOString(), window: timeWindow });
-    return '<label class="time-option-card">' +
-      '<input type="radio" name="' + radioName + '" value=\'' + value + '\'' + (isDefault ? ' checked' : '') + '>' +
-      '<div class="time-option-card__day">' + dayStr + '</div>' +
-      '<div class="time-option-card__date">' + dateStr + '</div>' +
-      '<div class="time-option-card__window">' + timeWindow + '</div>' +
-      '</label>';
-  }
-
-  function renderOptions(containerId, options, eventIso, radioName) {
-    var container = document.getElementById(containerId);
-    if (!container) return;
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    var valid = options.filter(function (o) {
-      return calcDate(eventIso, o.days_calc).getTime() > today.getTime();
-    });
-    var hasDefault = valid.some(function (o) { return o.default; });
-    container.innerHTML = valid.map(function (o, i) {
-      return buildOptionCard(radioName, calcDate(eventIso, o.days_calc), o.time,
-        hasDefault ? o.default : (i === 0));
-    }).join('');
-  }
-
-  function renderOverrideOptions(containerId, options, radioName) {
-    var container = document.getElementById(containerId);
-    if (!container) return;
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    var valid = options.filter(function (o) {
-      var p = o.date.split('-').map(Number);
-      return new Date(p[0], p[1] - 1, p[2]).getTime() > today.getTime();
-    });
-    var hasDefault = valid.some(function (o) { return o.default; });
-    container.innerHTML = valid.map(function (o, i) {
-      var p = o.date.split('-').map(Number);
-      return buildOptionCard(radioName, new Date(p[0], p[1] - 1, p[2]), o.time,
-        hasDefault ? o.default : (i === 0));
-    }).join('');
-  }
-
   function preselectOption(radioName, isoDate, windowStr) {
     var target = new Date(isoDate).toDateString();
     document.querySelectorAll('input[name="' + radioName + '"]').forEach(function (r) {
@@ -200,22 +144,26 @@
     });
   }
 
+  // Shows the choices for the event date (delivery-times.js) with earlier selections restored
   function populateTimeOptions(iso) {
-    var override = findOverride(iso);
-    if (override) {
-      renderOverrideOptions('dropoffOptions', override.dropoff, 'dropoffOption');
-      renderOverrideOptions('pickupOptions',  override.pickup,  'pickupOption');
-      return;
-    }
-    var p = iso.split('-').map(Number);
-    var dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    var rule = (window.DROPOFF_PICKUP_RULES || []).find(function (r) {
-      return r.event_day === dayNames[new Date(p[0], p[1]-1, p[2]).getDay()];
+    return DeliveryTimes.show(iso, {
+      dropoff: ['dropoffOptions', 'dropoffOption'],
+      pickup:  ['pickupOptions',  'pickupOption']
+    }).then(function (ok) {
+      var storedDropoff = localStorage.getItem('rrpr_dropoff');
+      var storedPickup  = localStorage.getItem('rrpr_pickup');
+      if (ok && storedDropoff) {
+        var dd = JSON.parse(storedDropoff);
+        preselectOption('dropoffOption', dd.dropoffDate, dd.dropoffWindow);
+      }
+      if (ok && storedPickup) {
+        var pd = JSON.parse(storedPickup);
+        preselectOption('pickupOption', pd.pickupDate, pd.pickupWindow);
+      }
+      // The slide is as tall as what it shows
+      var slide = document.querySelectorAll('.sl-slide')[currentSlide - 1];
+      if (slide) document.getElementById('slidesViewport').style.height = slide.scrollHeight + 'px';
     });
-    if (rule) {
-      renderOptions('dropoffOptions', rule.dropoff, iso, 'dropoffOption');
-      renderOptions('pickupOptions',  rule.pickup,  iso, 'pickupOption');
-    }
   }
 
   // ── Stepper hooks (called by cart-booking.js) ─────────────────────────────
@@ -227,18 +175,6 @@
   window.stepperOnDateSelected = function (iso) {
     currentEventIso = iso;
     populateTimeOptions(iso);
-
-    // Restore previous selections if same date
-    var storedDropoff = localStorage.getItem('rrpr_dropoff');
-    var storedPickup  = localStorage.getItem('rrpr_pickup');
-    if (storedDropoff) {
-      var dd = JSON.parse(storedDropoff);
-      preselectOption('dropoffOption', dd.dropoffDate, dd.dropoffWindow);
-    }
-    if (storedPickup) {
-      var pd = JSON.parse(storedPickup);
-      preselectOption('pickupOption', pd.pickupDate, pd.pickupWindow);
-    }
 
     goToSlide(2);
   };
@@ -379,15 +315,6 @@
       currentEventIso = eventDate;
       enableDateNextBtn();
       populateTimeOptions(eventDate);
-
-      if (storedDropoff) {
-        var dd2 = JSON.parse(storedDropoff);
-        preselectOption('dropoffOption', dd2.dropoffDate, dd2.dropoffWindow);
-      }
-      if (storedPickup) {
-        var pd2 = JSON.parse(storedPickup);
-        preselectOption('pickupOption', pd2.pickupDate, pd2.pickupWindow);
-      }
 
       if (storedDropoff && storedPickup) {
         // Dates already fully set — confirm availability before moving on to checkout
