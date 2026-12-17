@@ -70,6 +70,7 @@
 	</style>
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/easy-add.css">
+<link rel="stylesheet" href="/cart-v2.css">
 </head>
 <body class="brand-page original-top" style="--accent:#8b0000;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -125,47 +126,11 @@
 	</div>
 
 	<!-- CART OVERLAY -->
-	<div id="cartOverlay" class="cart-overlay">
-	  <div class="cart-panel cart-panel--fullscreen">
-		<header class="cart-header">
-		  <button class="cart-back" style="font-size:30px;" onclick="closeCart()">←</button>
-		  <h2 style="margin-bottom:0;font-size:30px;">Cart</h2>
-		  <button class="cart-close" onclick="closeCart()">✕</button>
-		</header>
-		<div class="cart-scroll-area">
-		  <div id="cart-booking-info" style="background:#eee;padding:14px 16px;border-bottom:1px solid #ddd;">
-		    <div class="cart-info-row" id="cartDateRow"><div><div class="cart-info-label">Event Date</div><div class="cart-info-value" id="cartDateValue">Not selected</div></div><button class="cart-info-edit" id="cartEditDateBtn">Edit</button></div>
-		    <div id="cartDateEdit" style="display:none;padding-top:8px;">
-		      <div class="cart-info-label" style="margin-bottom:8px;">Select Event Date</div>
-		      <div id="cart-panel-booking-form"><div class="dropdown-wrapper" style="width:100%;"><div class="dropdown-icon-calendar"></div><div class="dropdown-divider"></div><input type="text" id="dateStart2" placeholder="Select a date" required></div></div>
-		    </div>
-		    <div class="cart-info-sep"></div>
-		    <div class="cart-info-row" id="cartTimesRow"><div style="flex:1;min-width:0;"><div class="cart-info-label">Dropoff &amp; Pickup</div><div class="cart-info-value" id="cartTimesValue">Not selected</div></div><button class="cart-info-edit" id="cartEditTimesBtn">Edit</button></div>
-		    <div id="cartTimesEdit" style="display:none;padding-top:10px;">
-		      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;"><div class="cart-info-label" style="margin-bottom:0;">Select Dropoff &amp; Pickup Times</div><button id="cartCancelTimesBtn" type="button" class="cart-info-edit">Cancel</button></div>
-		      <div class="schedule-group"><div class="schedule-group-title">Dropoff</div><div id="cartDropoffOptions" class="time-option-grid"></div></div>
-		      <div class="schedule-group"><div class="schedule-group-title">Pickup</div><div id="cartPickupOptions" class="time-option-grid"></div></div>
-		      <div style="display:none;"><textarea id="cartDeliveryNotes" style="width:100%;box-sizing:border-box;font-family:'DM Sans', sans-serif;font-size:0.85rem;padding:8px 10px;border:1px solid #ddd;resize:none;height:60px;color:#333;"></textarea></div>
-		      <button id="cartConfirmTimesBtn" type="button" class="find-rentals-btn" style="font-size:0.82rem;padding:0.65rem 1rem;width:100%;margin-top:0.25rem;">Confirm Times</button>
-		    </div>
-		    <div id="CheckingAvailabilityNote" class="checking-availability-message" style="display:none;padding:14px 0;font-size:1rem;"><i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i>Checking availability&hellip;</div>
-		  </div>
-		  <div id="cartItems" class="cart-items"></div>
-		</div>
-		<footer class="cart-footer">
-		  <div class="cart-summary">
-		  	<div class="cart-line"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
-		  	<div class="cart-line"><span>Delivery</span><strong id="cartDelivery">$40.00</strong></div>
-		  	<div class="cart-line" style="display:none;"><span>Sales tax (8.375%)</span><strong id="cartTax">$0.00</strong></div>
-		  	<div class="cart-line total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
-		  </div>
-		  <div class="button-row" style="display:flex;gap:10px;">
-			<button class="back-btn" onclick="closeCart()">Continue Shopping</button>
-			<button id="checkoutBtn" class="checkout-btn" onclick="goToCheckout()">Checkout →</button>
-		  </div>
-		</footer>
-	  </div>
-	</div>
+	<!-- cart.js works on these; the cart itself comes from cart-sheet.js and cart-v2.js -->
+<div id="cartOverlay" style="display:none;">
+  <div id="cartItems"></div>
+  <span id="cartSubtotal"></span><span id="cartDelivery"></span><span id="cartTax"></span><span id="cartTotal"></span>
+</div>
 
 	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 	<script src="/navbar-scroll.js"></script>
@@ -175,7 +140,6 @@
 	<script src="/cart.js"></script>
 	<script src="/book-now-component.js"></script>
 	<script src="/delivery-times.js"></script>
-	<script src="/cart-booking.js"></script>
 	<script src="/easy-add.js"></script>
 	<script>
 	EasyAdd.eventPage("party-games", {
@@ -185,5 +149,7 @@
 	});
 	</script>
 <script src="/site-footer.js"></script>
+<script src="/cart-sheet.js"></script>
+<script src="/cart-v2.js"></script>
 </body>
 </html>
