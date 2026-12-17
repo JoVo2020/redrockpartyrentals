@@ -24,6 +24,13 @@
 	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
 	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
 	<style>
+	.bth-hero { position: relative; width: 100%; line-height: 0; }
+	.bth-hero img { width: 100%; height: auto; display: block; }
+	.bth-hero::after {
+	  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+	  height: 15%; background: linear-gradient(to bottom, transparent, #111);
+	  pointer-events: none;
+	}
 	.bth-temp-bar {
 	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
 	  font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
@@ -67,7 +74,7 @@
 	</style>
   <link rel="stylesheet" href="/brand.css">
 </head>
-<body class="brand-page">
+<body class="brand-page original-top" style="--accent:#8b0000; --strip:#ff5e1a;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<header>
 	  <nav class="navbar" id="navbar" style="position:static;">
@@ -90,12 +97,11 @@
 
 	<div class="bth-temp-bar">☀️ Las Vegas summer rentals — book before your dates fill up</div>
 
-	<div class="banner">
-	  <div class="banner-text">
-	    <h1>Beat the Heat<br><em>Stay Cool. Party On.</em></h1>
-	    <p>Fans and Mist Fans to keep the party going, no matter how hot it gets.</p>
-	  </div>
-	  <img src="/images/headers/banner-beat-the-heat.webp" alt="Beat The Heat - Stay Cool, Party On" style="object-position:50% 50%;">
+	<div class="bth-hero">
+	  <picture>
+	    <source media="(max-width: 600px)" srcset="/images/headers/beat-the-heat-mobile.webp" />
+	    <img src="/images/headers/beat-the-heat.webp" alt="Beat The Heat - Stay Cool, Party On" />
+	  </picture>
 	</div>
 
 	<div class="bth-section-head" id="coolingSection">Rentals to Keep Your Guests Cool</div>

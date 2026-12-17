@@ -24,6 +24,13 @@
 	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
 	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
 	<style>
+	.cp-hero { position: relative; width: 100%; line-height: 0; }
+	.cp-hero img { width: 100%; height: auto; display: block; }
+	.cp-hero::after {
+	  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+	  height: 15%; background: linear-gradient(to bottom, transparent, #111);
+	  pointer-events: none;
+	}
 	.cp-temp-bar {
 	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
 	  font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
@@ -67,7 +74,7 @@
 	</style>
   <link rel="stylesheet" href="/brand.css">
 </head>
-<body class="brand-page">
+<body class="brand-page original-top" style="--accent:#1f3a68;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<header>
 	  <nav class="navbar" id="navbar" style="position:static;">
@@ -90,11 +97,11 @@
 
 	<div class="cp-temp-bar">🍸 Cocktail tables &amp; bar stools for mingling-style events — book before your dates fill up</div>
 
-	<div class="banner">
-	  <div class="banner-text">
-	    <h1>Cocktail Tables<br><em>&amp; Bar Stools</em></h1>
-	  </div>
-	  <img src="/images/headers/cocktail-table-header.webp" alt="Cocktail Tables and Bar Stools" style="object-position:42% 50%;">
+	<div class="cp-hero">
+	  <picture>
+	    <source media="(max-width: 600px)" srcset="/images/headers/cocktail-table-header-mobile.webp" />
+	    <img src="/images/headers/cocktail-table-header.webp" alt="Cocktail Tables and Bar Stools" />
+	  </picture>
 	</div>
 
 	<div class="cp-section-head" id="cocktailSection">Set the Scene for Mingling</div>
