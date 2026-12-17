@@ -378,7 +378,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 		price: item["Rental Price"],
 		image: item["Image"],
 		availableQty: maxAvailable,
-		qty: finalQty
+		qty: finalQty,
+		// The cart shows "Adjusted to available quantity" for a few seconds
+		...(requestedQty > maxAvailable && { adjustedForAvailability: true, adjustedAt: Date.now() })
 	  });
 
 	});

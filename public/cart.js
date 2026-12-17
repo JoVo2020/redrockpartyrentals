@@ -36,6 +36,15 @@ function isItemUnavailable(item) {
    Cart actions
 -------------------- */
 
+// Lowers an item to what's available and starts the temporary
+// "Adjusted to available quantity" note (see getAvailabilityText)
+function adjustToAvailable(item) {
+  if (item.availableQty < 1) return; // none left: the cart already says so
+  item.qty = item.availableQty;
+  item.adjustedForAvailability = true;
+  item.adjustedAt = Date.now();
+}
+
 function addToCart(item) {
   const overlay = document.getElementById("cartOverlay");
   const cart = getCart();
@@ -50,8 +59,7 @@ function addToCart(item) {
     const newQty = existing.qty + qtyToAdd;
 
     if (newQty > existing.availableQty) {
-		item.adjustedForAvailability = true;
-		item.adjustedAt = Date.now();
+		adjustToAvailable(existing);
 		saveCart(cart);
 		if (overlay) {
 			openCart();
@@ -60,6 +68,7 @@ function addToCart(item) {
 		return;
     }
 
+    existing.adjustedForAvailability = false;
     existing.qty = newQty;
 
   } else {
@@ -102,12 +111,11 @@ function updateQty(id, delta) {
   }
 
   if (nextQty > item.availableQty) {
-		item.adjustedForAvailability = true;
-		item.adjustedAt = Date.now();
-		saveCart(cart);
+		// After the pop-up, so the note gets its full time once it's closed
 		alert(`Only ${item.availableQty} available for this item.`);
+		adjustToAvailable(item);
+		saveCart(cart);
 		renderCart();
-		setTimeout(renderCart, 3000);
 		return;
   }
 
@@ -135,16 +143,20 @@ function commitQty(id, value) {
 
   if (qty > item.availableQty) {
     alert(`Only ${item.availableQty} available for this item.`);
-    qty = item.availableQty;
+    adjustToAvailable(item);
+    saveCart(cart);
+    renderCart();
+    return;
   }
 
-  // Nothing to save, but the box may still show what was typed (55 when
-  // the cart is already at the 25 available), so put the real number back
+  // Nothing to save, but the box may still show what was typed (0 when
+  // the cart has 1), so put the real number back
   if (item.qty === qty) {
     if (String(value) !== String(qty)) renderCart();
     return;
   }
 
+  item.adjustedForAvailability = false;
   item.qty = qty;
   saveCart(cart);
   renderCart();
