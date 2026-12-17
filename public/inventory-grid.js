@@ -10,16 +10,6 @@ window.categoryParam = params.get('category');
 
 console.log('Category:', window.categoryParam);
 
-const tpl = document.getElementById("rrItemTemplate");
-
-const money = (value) => {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return "";
-  return "$" + (Number.isInteger(n) ? n : n.toFixed(2));
-};
-
-const safeText = (v) => (v == null ? "" : String(v));
-
 function smoothScrollToSelectHeader() {
   const header = document.getElementById('selectYourRentalsHeader');
   const navLinks = document.getElementById('nav-links');
@@ -123,11 +113,10 @@ async function loadInventory() {
 
 function renderInventory(items) {
 
-	console.log("Items received:", items);
-
   // Clear all grids first
-  document.querySelectorAll('.accordion-item .rr-inventory-grid')
+  document.querySelectorAll('.accordion-item .ea-grid')
     .forEach(grid => grid.innerHTML = '');
+  EasyAdd.clear();
 
   // Products flagged HideFromListings in product_data.js (e.g. alternate sizes)
   const hiddenIds = new Set(
@@ -137,8 +126,6 @@ function renderInventory(items) {
   );
 
   items.forEach(item => {
-
-	console.log("Looking for category:", item.category);
 
     if (hiddenIds.has(String(item.product_id))) return;
 
@@ -155,39 +142,14 @@ function renderInventory(items) {
 
     if (!accordionItem) return;
 
-    const grid = accordionItem.querySelector('.rr-inventory-grid');
-    const node = tpl.content.firstElementChild.cloneNode(true);
-
-    const name = safeText(item.name);
-    const price = money(item.price);
-    const imgUrl = safeText(item.image);
-
-	node.querySelector('.rr-card__imglink').href = `product?id=${item.product_id}`;
-    node.querySelector('.rr-card__img').src = imgUrl;
-    node.querySelector('.rr-card__img').alt = name;
-    node.querySelector('.rr-card__name').textContent =
-      `${name} - ${price}`;
-
-    const addToCartEl = node.querySelector('.rr-card__addToCart');
-
-    if (!item.available) {
-      addToCartEl.innerHTML = `<button disabled>Unavailable</button>`;
-    } else {
-      addToCartEl.innerHTML =
-        `<button class="rr-btn-addToCart">Add To Cart</button>`;
-
-      addToCartEl.querySelector('button').onclick = () =>
-        addToCart({
-          id: item.product_id,
-          product_id: item.product_id,
-          name: name,
-          price: Number(item.price),
-          image: imgUrl,
-          availableQty: item.available_qty
-        });
-    }
-
-    grid.appendChild(node);
+    // Card, quantity box and subtotal bar: easy-add.js
+    accordionItem.querySelector('.ea-grid').appendChild(EasyAdd.card({
+      id: item.product_id,
+      name: String(item.name ?? ''),
+      price: Number(item.price),
+      image: String(item.image ?? ''),
+      stock: item.available_qty
+    }));
   });
 }
 
