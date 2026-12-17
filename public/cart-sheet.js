@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   cart-sheet.js: the engine behind the new carts (rentals-v2, rentals-v3).
+   cart-sheet.js: the engine behind the cart (cart-v2.js draws it; cart-v3.js is another look).
 
    It has no look of its own. It knows the booking (date, dropoff, pickup,
    items, totals), changes it, and moves a sheet up and down. Each version
@@ -7,9 +7,10 @@
 
    It saves exactly what today's cart saves (rrpr_cart, rrpr_event_date,
    rrpr_dropoff, rrpr_pickup), so checkout works the same. cart.js still runs
-   underneath on a hidden #cartOverlay; cart-booking.js is not used.
+   underneath on a hidden #cartOverlay. It also answers the pages' own date boxes
+   (onDateSelected, onTimesConfirmed), as cart-booking.js did for the old cart.
 
-   Load after delivery-times.js, cart.js and easy-add.js.
+   Load after delivery-times.js and cart.js. easy-add.js is used where the page has it.
 ------------------------------------------------------------------- */
 window.CartSheet = (function () {
   const $ = id => document.getElementById(id);
@@ -50,6 +51,22 @@ window.CartSheet = (function () {
       total: sums.total,
       busy, problem, news
     };
+  }
+
+  // Quantities go through easy-add.js where the page has item cards, so the cards follow
+  function limit(item) {
+    if (window.EasyAdd) return EasyAdd.limit(item);
+    const live = AvailabilityService.getRentalDates() && AvailabilityService.getProductAvailability(item.id);
+    return live ? live.availableQty : item.stock;
+  }
+  function setQty(item, wanted) {
+    if (window.EasyAdd) return EasyAdd.setQty(item, wanted);
+    const max = limit(item), qty = Math.min(wanted, max);
+    const cart = getCart().filter(i => i.id !== item.id || qty > 0);
+    const line = cart.find(i => i.id === item.id);
+    if (line) { line.qty = qty; line.availableQty = max; line.adjustedForAvailability = false; }
+    saveCart(cart);
+    renderCart();
   }
 
   let queued = false;
@@ -98,15 +115,44 @@ window.CartSheet = (function () {
     await chooseTimes(usual(choices.dropoff), usual(choices.pickup));
   }
 
-  async function chooseTimes(dropoff, pickup) {
+  async function chooseTimes(dropoff, pickup, fromPage) {
     const mine = ++turn;
     news = problem = "";
+    const was = booking();
+    const same = was.dropoff && was.pickup && toIso(was.dropoff.date) === toIso(dropoff.date) && was.dropoff.window === dropoff.window &&
+      toIso(was.pickup.date) === toIso(pickup.date) && was.pickup.window === pickup.window;
     localStorage.setItem("rrpr_dropoff", JSON.stringify({ dropoffDate: dropoff.date, dropoffWindow: dropoff.window }));
     localStorage.setItem("rrpr_pickup", JSON.stringify({ pickupDate: pickup.date, pickupWindow: pickup.window }));
     const start = toIso(dropoff.date), end = toIso(pickup.date), range = AvailabilityService.getRentalDates();
-    if (!range || range.start !== start || range.end !== end) AvailabilityService.setRentalDateRange(start, end, stored("rrpr_event_date"));
+    if (!same || !range || range.start !== start || range.end !== end) AvailabilityService.setRentalDateRange(start, end, stored("rrpr_event_date"));
     await checkStock(mine);
+    // the booking page shows the date and times too
+    if (mine === turn && !fromPage && typeof window.stepperOnBookingChanged === "function") window.stepperOnBookingChanged(stored("rrpr_event_date"));
   }
+
+  /* ---------- The pages' own date boxes ---------- */
+  const pageBox = iso => { const box = $("dateStart"); if (box && box._flatpickr) box._flatpickr.setDate(fromIso(iso), false); };
+
+  window.onDateSelected = function (iso) {
+    const b = booking();
+    pageBox(iso);
+    if (iso === b.date && b.dropoff && b.pickup) return;
+    if (typeof window.stepperOnDateSelected !== "function") return chooseDate(iso);
+    // the booking page asks for the times itself, then calls onTimesConfirmed
+    ++turn;
+    news = problem = "";
+    localStorage.setItem("rrpr_event_date", JSON.stringify(iso));
+    localStorage.removeItem("rrpr_dropoff");
+    localStorage.removeItem("rrpr_pickup");
+    AvailabilityService.setRentalDates(iso);
+    changed();
+    window.stepperOnDateSelected(iso);
+  };
+
+  window.onTimesConfirmed = function (d, p) {
+    const check = chooseTimes({ date: d.dropoffDate, window: d.dropoffWindow }, { date: p.pickupDate, window: p.pickupWindow }, true);
+    if (typeof window.stepperOnTimesConfirmed === "function") window.stepperOnTimesConfirmed(check);
+  };
 
   async function checkStock(mine = ++turn) {
     busy = "stock";
@@ -123,9 +169,10 @@ window.CartSheet = (function () {
     }
     busy = "";
     renderCart(); // updates the item cards on the page and, through it, this sheet
-    EasyAdd.sync();
     const line = $("dateLine");
-    if (line) EasyAdd.useDate(line);
+    if (window.EasyAdd) { EasyAdd.sync(); if (line) EasyAdd.useDate(line); }
+    const date = stored("rrpr_event_date");
+    if (date) pageBox(date);
     changed();
   }
 
@@ -141,12 +188,12 @@ window.CartSheet = (function () {
       const line = getCart().find(i => i.id === id);
       if (!line) return;
       const item = { id, name: line.name, price: line.price, image: line.image, stock: line.availableQty };
-      const max = EasyAdd.limit(item);
+      const max = limit(item);
       if (wanted < 1) undo = { line, at: getCart().findIndex(i => i.id === id) };
       clearTimeout(notes.get(id));
       notes.delete(id);
       if (wanted > max) notes.set(id, setTimeout(() => { notes.delete(id); changed(); }, NOTE_MS));
-      EasyAdd.setQty(item, wanted);
+      setQty(item, wanted);
       changed();
     }
 
@@ -221,6 +268,8 @@ window.CartSheet = (function () {
       root.offsetHeight; // so it slides instead of jumping
       root.classList.add("is-open");
       [...document.body.children].forEach(el => { if (el !== root && el.tagName !== "SCRIPT") el.inert = true; });
+      const b = booking();
+      if (b.date && choices.date !== b.date) loadTimes(b.date).then(changed); // the date was picked on the page
       changed();
       if (onOpen) onOpen();
       panel.focus({ preventScroll: true });
@@ -233,14 +282,15 @@ window.CartSheet = (function () {
       [...document.body.children].forEach(el => { el.inert = false; });
       unlock();
       setTimeout(() => { if (!open) root.hidden = true; }, 420);
-      if (back && back.isConnected) back.focus({ preventScroll: true });
+      // back to the button that opened it; a date box would open its calendar again
+      if (back && back.isConnected && back.matches("button, a")) back.focus({ preventScroll: true });
       if (onClose) onClose();
     }
     window.openCart = show;   // the cart icon, View Cart and the page's own buttons all use these
     window.closeCart = hide;
 
     root.addEventListener("click", e => { if (e.target.closest("[data-close]")) hide(); });
-    root.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+    document.addEventListener("keydown", e => { if (open && e.key === "Escape") hide(); }); // also when nothing in it has focus
 
     // Pull it down to close
     drag.forEach(handle => {

@@ -102,7 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-flatpickr("#dateStart2", {
+// Only for the old cart's date box; the new cart (cart-sheet.js) has its own calendar
+if (document.getElementById('cart-booking-info')) flatpickr("#dateStart2", {
   //appendTo: document.querySelector(".cart-panel"),
 	appendTo: document.getElementById("cart-panel-booking-form"),
 	disableMobile: true,
