@@ -36,6 +36,15 @@ function isItemUnavailable(item) {
    Cart actions
 -------------------- */
 
+// Lowers an item to what's available and starts the temporary
+// "Adjusted to available quantity" note (see getAvailabilityText)
+function adjustToAvailable(item) {
+  if (item.availableQty < 1) return; // none left: the cart already says so
+  item.qty = item.availableQty;
+  item.adjustedForAvailability = true;
+  item.adjustedAt = Date.now();
+}
+
 function addToCart(item) {
   const overlay = document.getElementById("cartOverlay");
   const cart = getCart();
@@ -50,8 +59,7 @@ function addToCart(item) {
     const newQty = existing.qty + qtyToAdd;
 
     if (newQty > existing.availableQty) {
-		item.adjustedForAvailability = true;
-		item.adjustedAt = Date.now();
+		adjustToAvailable(existing);
 		saveCart(cart);
 		if (overlay) {
 			openCart();
@@ -60,6 +68,7 @@ function addToCart(item) {
 		return;
     }
 
+    existing.adjustedForAvailability = false;
     existing.qty = newQty;
 
   } else {
@@ -102,12 +111,11 @@ function updateQty(id, delta) {
   }
 
   if (nextQty > item.availableQty) {
-		item.adjustedForAvailability = true;
-		item.adjustedAt = Date.now();
-		saveCart(cart);
+		// After the pop-up, so the note gets its full time once it's closed
 		alert(`Only ${item.availableQty} available for this item.`);
+		adjustToAvailable(item);
+		saveCart(cart);
 		renderCart();
-		setTimeout(renderCart, 3000);
 		return;
   }
 
@@ -135,12 +143,20 @@ function commitQty(id, value) {
 
   if (qty > item.availableQty) {
     alert(`Only ${item.availableQty} available for this item.`);
-    qty = item.availableQty;
+    adjustToAvailable(item);
+    saveCart(cart);
+    renderCart();
+    return;
   }
 
-  // No-op if unchanged
-  if (item.qty === qty) return;
+  // Nothing to save, but the box may still show what was typed (0 when
+  // the cart has 1), so put the real number back
+  if (item.qty === qty) {
+    if (String(value) !== String(qty)) renderCart();
+    return;
+  }
 
+  item.adjustedForAvailability = false;
   item.qty = qty;
   saveCart(cart);
   renderCart();
@@ -150,11 +166,67 @@ function commitQty(id, value) {
 
 
 /* --------------------
+   Quantity box: show that the number can be typed
+-------------------- */
+const QTY_HINT_MS = 2000; // how long the gray fill stays after the last tap
+let qtyHintId = null;
+let qtyHintTimer = null;
+let qtyJustFocused = null;
+
+function qtyInputFor(id) {
+  return document.querySelector(`.cart-qty[data-qty-id="${id}"] .cart-qty-input`);
+}
+
+function hideQtyHint() {
+  clearTimeout(qtyHintTimer);
+  const input = qtyHintId && qtyInputFor(qtyHintId);
+  qtyHintId = null;
+  if (input) input.classList.remove("is-hinting");
+}
+
+// The cart is redrawn on every tap, so renderCart() also reads qtyHintId.
+function showQtyHint(id) {
+  if (qtyHintId !== id) hideQtyHint();
+  clearTimeout(qtyHintTimer);
+  qtyHintId = id;
+  qtyHintTimer = setTimeout(hideQtyHint, QTY_HINT_MS);
+
+  const input = qtyInputFor(id);
+  if (!input) return;
+  input.offsetWidth; // lets the fill fade in on a freshly drawn box
+  input.classList.add("is-hinting");
+}
+
+document.addEventListener("click", (e) => {
+  const button = e.target.closest(".cart-qty button");
+  if (button) showQtyHint(button.closest(".cart-qty").dataset.qtyId);
+
+  // Some browsers drop the selection when the finger lifts, so select again.
+  // A second tap in the box places the cursor as usual.
+  if (qtyJustFocused && e.target === qtyJustFocused) e.target.select();
+  qtyJustFocused = null;
+});
+
+// Tapping the number selects it, so typing replaces it (40, not 140)
+document.addEventListener("focusin", (e) => {
+  if (!e.target.matches(".cart-qty-input")) return;
+  qtyJustFocused = e.target;
+  e.target.select();
+});
+
+
+/* --------------------
    Render
 -------------------- */
 function renderCart() {
   const cart = getCart();
   const container = document.getElementById("cartItems");
+
+  // Keep the pictures already on screen: drawing new ones makes them flash
+  const shownImages = new Map();
+  container.querySelectorAll(".cart-item").forEach(row => {
+    shownImages.set(row.dataset.itemId, row.querySelector("img"));
+  });
 
   container.innerHTML = "";
 
@@ -177,6 +249,7 @@ function renderCart() {
 
     const row = document.createElement("div");
     row.className = "cart-item" + (unavailable ? " cart-item--unavailable" : "");
+    row.dataset.itemId = item.id;
 
     row.innerHTML = `
 		<div class="cart-item-info-header">
@@ -194,18 +267,20 @@ function renderCart() {
 		<div class="cart-item-footer-container"${dimStyle}>
 			<label style="color:#505050;">Quantity</label>
 			<div class="cart-item-info-footer">
-			  <div class="cart-qty">
-				<button onclick="updateQty('${item.id}', -1)"${disabledAttr}>−</button>
+			  <div class="cart-qty" data-qty-id="${item.id}">
+				<button aria-label="One less" onclick="updateQty('${item.id}', -1)"${disabledAttr}>−</button>
 					<input
 					  type="number"
+					  inputmode="numeric"
+					  aria-label="Quantity"
 					  min="1"
 					  step="1"
 					  value="${item.qty}"
-					  class="cart-qty-input"
+					  class="cart-qty-input${qtyHintId === item.id ? " is-hinting" : ""}"
 					  onblur="commitQty('${item.id}', this.value)"
 					  onkeydown="if (event.key === 'Enter') this.blur()"${disabledAttr}
 					/>
-				<button onclick="updateQty('${item.id}', 1)"${disabledAttr}>+</button>
+				<button aria-label="One more" onclick="updateQty('${item.id}', 1)"${disabledAttr}>+</button>
 			  </div>
 
 			  <div class="cart-item-total">
@@ -216,6 +291,13 @@ function renderCart() {
 			</div>
 		</div>
     `;
+
+    const newImage = row.querySelector("img");
+    const shownImage = shownImages.get(String(item.id));
+    if (shownImage && shownImage.src === newImage.src) {
+      shownImage.style.cssText = newImage.style.cssText;
+      newImage.replaceWith(shownImage);
+    }
 
     container.appendChild(row);
   });

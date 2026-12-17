@@ -281,6 +281,18 @@
 		border:none;
 	}
 	
+	/* After a tap on plus or minus, a soft gray fill shows that the number can be
+	   typed, then fades (see showQtyHint in cart.js). It stays while typing. */
+	.cart-qty { padding-block: 0; min-height: 40px; box-sizing: border-box; }
+	.cart-qty .cart-qty-input { align-self: stretch; transition: background-color 0.5s ease, box-shadow 0.5s ease; }
+	.cart-qty .cart-qty-input.is-hinting,
+	.cart-qty .cart-qty-input:focus { background-color: #efedeb; box-shadow: 4px 0 #efedeb, -4px 0 #efedeb; }
+
+	/* Quick taps must not zoom a phone, and the tap area is larger than the sign */
+	.cart-item, .cart-qty, .cart-qty * { touch-action: manipulation; }
+	.cart-qty button { position: relative; user-select: none; -webkit-user-select: none; }
+	.cart-qty button::after { content: ""; position: absolute; inset: -8px; }
+
 	/* Remove number input arrows (Chrome, Edge, Safari) */
 	.cart-qty-input::-webkit-outer-spin-button,
 	.cart-qty-input::-webkit-inner-spin-button {

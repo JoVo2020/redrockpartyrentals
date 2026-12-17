@@ -97,12 +97,14 @@
 
 		
 		<div style="display:flex;gap:5px;">	
-			<div class="cart-qty">
-			  <button id="qtyMinus">−</button>
+			<div class="cart-qty" data-qty-id="item-page">
+			  <button id="qtyMinus" type="button" aria-label="One less">−</button>
 
 			  <input
 				id="qtyInput"
 				type="number"
+				inputmode="numeric"
+				aria-label="Quantity"
 				min="1"
 				step="1"
 				value="1"
@@ -110,7 +112,7 @@
 				onkeydown="if (event.key === 'Enter') this.blur()"
 			  />
 
-			  <button id="qtyPlus">+</button>
+			  <button id="qtyPlus" type="button" aria-label="One more">+</button>
 			</div>
 				
 			
@@ -376,7 +378,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 		price: item["Rental Price"],
 		image: item["Image"],
 		availableQty: maxAvailable,
-		qty: finalQty
+		qty: finalQty,
+		// The cart shows "Adjusted to available quantity" for a few seconds
+		...(requestedQty > maxAvailable && { adjustedForAvailability: true, adjustedAt: Date.now() })
 	  });
 
 	});
