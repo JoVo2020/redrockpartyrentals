@@ -207,6 +207,38 @@ document.addEventListener("click", (e) => {
   qtyJustFocused = null;
 });
 
+/* iPhones can close the keyboard, or run a tapped button, and still leave the box
+   selected. The typed quantity was then never checked or saved. finishTyping()
+   does what tapping somewhere else does. */
+function finishTyping() {
+  const box = document.activeElement;
+  if (box && box.matches(".cart-qty-input")) box.blur();
+}
+
+// The keyboard closed: the visible part of the screen grew back
+if (window.visualViewport) {
+  let lastHeight = visualViewport.height;
+  visualViewport.addEventListener("resize", () => {
+    const grew = visualViewport.height - lastHeight;
+    lastHeight = visualViewport.height;
+    if (grew > 100) finishTyping();
+  });
+}
+
+// A button was tapped: save what was typed before the button does its work
+document.addEventListener("click", (e) => {
+  if (e.target.closest("button, a")) finishTyping();
+}, true);
+
+// In the cart, going over the maximum is corrected right away
+document.addEventListener("input", (e) => {
+  const box = e.target;
+  if (!box.matches(".cart-item .cart-qty-input")) return;
+  const id = box.closest(".cart-qty").dataset.qtyId;
+  const item = getCart().find(i => i.id === id);
+  if (item && parseInt(box.value, 10) > item.availableQty) box.blur();
+});
+
 // Tapping the number selects it, so typing replaces it (40, not 140)
 document.addEventListener("focusin", (e) => {
   if (!e.target.matches(".cart-qty-input")) return;
