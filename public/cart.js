@@ -210,6 +210,12 @@ function renderCart() {
   const cart = getCart();
   const container = document.getElementById("cartItems");
 
+  // Keep the pictures already on screen: drawing new ones makes them flash
+  const shownImages = new Map();
+  container.querySelectorAll(".cart-item").forEach(row => {
+    shownImages.set(row.dataset.itemId, row.querySelector("img"));
+  });
+
   container.innerHTML = "";
 
   if (cart.length === 0) {
@@ -231,6 +237,7 @@ function renderCart() {
 
     const row = document.createElement("div");
     row.className = "cart-item" + (unavailable ? " cart-item--unavailable" : "");
+    row.dataset.itemId = item.id;
 
     row.innerHTML = `
 		<div class="cart-item-info-header">
@@ -272,6 +279,13 @@ function renderCart() {
 			</div>
 		</div>
     `;
+
+    const newImage = row.querySelector("img");
+    const shownImage = shownImages.get(String(item.id));
+    if (shownImage && shownImage.src === newImage.src) {
+      shownImage.style.cssText = newImage.style.cssText;
+      newImage.replaceWith(shownImage);
+    }
 
     container.appendChild(row);
   });
