@@ -85,6 +85,7 @@
 .brand-page .tac-extras-section :is(.accordion-header:hover, .accordion-item.open .accordion-header) { background: #fff; }
 .brand-page .tac-extras-section .accordion-icon { border-color: var(--crimson); color: var(--crimson); }
 .brand-page [class$="-proof"] { background: var(--warm-white); border-color: var(--border); padding-block: 40px; }
+@media (max-width: 600px) { .brand-page [class$="-proof-item"] { width: 100%; } } /* icons line up when a line is short */
 .brand-page [class$="-proof-text"] strong { color: var(--ink); font-weight: 500; }
 .brand-page [class$="-proof-text"] span { color: var(--muted); }
 .brand-page [class$="-final-cta"] { background: var(--ink); padding-block: 64px; }
