@@ -382,6 +382,16 @@ function appCheckoutUrl() {
   return live ? APP_CHECKOUT_URLS.production : APP_CHECKOUT_URLS.development;
 }
 
+// The day the customer picked, wherever they are: the stored moment is midnight on their own clock
+function localDay(isoStr) {
+  const d = new Date(isoStr);
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+}
+
+function getEventDate() {
+  return JSON.parse(localStorage.getItem('rrpr_event_date') || 'null') || JSON.parse(localStorage.getItem('rrpr_availability_state') || 'null')?.event_date;
+}
+
 // Everything the app needs to save the order before payment, in cents. Same data the thank-you page sends to n8n.
 function buildAppCheckoutPayload() {
   const cart = getCart();
@@ -392,7 +402,6 @@ function buildAppCheckoutPayload() {
   if (!cart.length || !contact || !address || !dropoff || !pickup) return null;
 
   const cents = (n) => Math.round((Number(n) || 0) * 100);
-  const formatISO = (d) => new Date(d).toISOString().split('T')[0];
   const { subtotal, tax, total } = calculateOrderTotals(cart);
   const notes = getNoteText();
   const source = localStorage.getItem('Source');
@@ -400,8 +409,8 @@ function buildAppCheckoutPayload() {
   return {
     customer: { name: contact.name, email: contact.email, phone: contact.phone || undefined },
     address: { street: address.street, unit: address.unit || undefined, city: address.city, state: address.state, postal_code: address.zip },
-    dropoff: { date: formatISO(dropoff.dropoffDate), window: dropoff.dropoffWindow || undefined },
-    pickup: { date: formatISO(pickup.pickupDate), window: pickup.pickupWindow || undefined },
+    dropoff: { date: localDay(dropoff.dropoffDate), window: dropoff.dropoffWindow || undefined },
+    pickup: { date: localDay(pickup.pickupDate), window: pickup.pickupWindow || undefined },
     items: cart.map((item) => ({
       website_product_id: String(item.product_id || item.id || item.item_id || '') || undefined,
       name: item.name,
@@ -415,6 +424,7 @@ function buildAppCheckoutPayload() {
     notes: notes || undefined,
     source: source || undefined,
     check_stock: true, // look at the stock once more before payment
+    check_times_for: getEventDate() || undefined, // and at the delivery times for this event date
   };
 }
 
@@ -429,6 +439,14 @@ function handleNotEnoughStock(items) {
   if (state) localStorage.setItem('rrpr_availability_state', JSON.stringify({ ...state, checkedAt: null }));
   const eventDate = JSON.parse(localStorage.getItem('rrpr_event_date') || 'null') || state?.event_date;
   window.location.href = eventDate ? `/book?date=${eventDate}` : '/book';
+}
+
+// The dropoff or pickup is no longer offered (too close now, or the company changed its times): choose again.
+function handleTimesUnavailable() {
+  alert('Sorry, the dropoff or pickup time you chose is no longer available.\n\nYou haven’t been charged. Please choose another time.');
+  localStorage.removeItem('rrpr_dropoff');
+  localStorage.removeItem('rrpr_pickup');
+  window.location.href = '/checkout-set-dates';
 }
 
 // While payment is being started the Pay button shows a spinner and further taps are ignored, so one booking is sent
@@ -497,6 +515,11 @@ async function payNow() {
       if (refusal?.error === 'not_enough_stock') {
         setPayBusy(false);
         handleNotEnoughStock(refusal.items);
+        return;
+      }
+      if (refusal?.error === 'times_unavailable') {
+        setPayBusy(false);
+        handleTimesUnavailable();
         return;
       }
     }
@@ -570,8 +593,8 @@ async function placeOrderToN8N() {
     drop_off_label: `${new Date(dropoff.dropoffDate).toLocaleDateString()} ${dropoff.dropoffWindow}`,
     pickup_label: `${new Date(pickup.pickupDate).toLocaleDateString()} ${pickup.pickupWindow}`,
 
-    dropoff_date: formatISO(dropoff.dropoffDate),
-    pickup_date: formatISO(pickup.pickupDate),
+    dropoff_date: localDay(dropoff.dropoffDate),
+    pickup_date: localDay(pickup.pickupDate),
 
     items,
     subtotal,
