@@ -43,11 +43,7 @@
 	.v2-section { max-width: 1180px; margin: 0 auto; padding: 34px 20px 10px; scroll-margin-top: 50px; }
 	.original-top.brand-page .v2-section > .tac-section-head { margin-bottom: 16px; font-size: 1.45rem; }
 
-	/* "Your 3 tables seat up to 24" */
-	.v2-match { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--border); text-align: center; font-size: 15px; }
-	.v2-match[hidden], .v2-grid [hidden], .v2-bar[hidden], .v2-more[hidden] { display: none; }
-	.v2-match button { min-height: 44px; padding: 8px 18px; border: 0; background: var(--crimson); color: #fff; font-size: 14px; font-weight: 500; cursor: pointer; }
-	.v2-match button:hover { background: #a01010; }
+	.v2-grid [hidden], .v2-bar[hidden], .v2-more[hidden] { display: none; }
 
 	.v2-tabs { display: flex; gap: 4px 22px; flex-wrap: wrap; justify-content: center; margin: 0 0 18px; }
 	.v2-tabs button { min-height: 40px; padding: 4px 2px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); font-size: 15px; cursor: pointer; }
@@ -67,6 +63,8 @@
 	.brand-page .v2-buy .rr-btn-addToCart:disabled { border-color: var(--border); background: #fff; color: var(--muted); cursor: default; }
 	.v2-buy .cart-qty { width: 100%; height: 44px; margin: 0; border-color: #cfcac6; background: #fff; }
 	.v2-buy .cart-qty button { width: 36px; height: 100%; }
+	.cart-qty button:hover, .v2-tabs button:hover { background: none; }
+	.cart-qty button, .v2-tabs button, .rr-btn-addToCart { -webkit-tap-highlight-color: transparent; }
 	.v2-buy .cart-qty button::after { inset: 0 -8px 0 -6px; }
 	.v2-more { display: block; min-height: 44px; margin: 26px auto 0; border: 0; border-bottom: 1px solid var(--crimson); background: none; color: var(--crimson); font-size: 15px; font-weight: 500; cursor: pointer; }
 	.v2-more:hover { background: none; }
@@ -80,12 +78,11 @@
 	/* Running total */
 	.v2-bar { position: fixed; inset: auto 0 0; z-index: 900; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(26,18,16,.08); }
 	.v2-bar > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 1180px; margin: 0 auto; padding: 16px max(24px, env(safe-area-inset-right)) max(20px, calc(10px + env(safe-area-inset-bottom))) max(24px, env(safe-area-inset-left)); }
-	.v2-bar p { font-size: 14px; line-height: 1.35; color: var(--muted); }
-	.v2-bar strong { display: block; color: var(--ink); font-size: 19px; font-weight: 500; }
-	.v2-bar button { flex: none; height: 48px; padding: 0 24px; border: 0; background: var(--crimson); color: #fff; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+	.v2-bar p { font-size: 15px; line-height: 1.4; color: var(--muted); }
+	.v2-bar button { flex: none; height: 44px; padding: 0 22px; border: 0; background: var(--crimson); color: #fff; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 	.v2-bar button:hover { background: #a01010; }
 	body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); } /* a phone held sideways */
-	body.has-bar { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+	body.has-bar { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
 
 	.v2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -129,7 +126,6 @@
 	<main>
 	<div class="v2-intro">
 	  <h1 class="tac-section-head">Tables &amp; Chairs for Every Occasion</h1>
-	  <div class="tac-section-sub">Delivery and pickup is a flat $40.</div>
 	  <div class="tac-section-sub" id="v2Date">Add what you need, then pick your date.</div>
 	</div>
 
@@ -144,7 +140,6 @@
 
 	<section class="v2-section" id="chairs">
 	  <h2 class="tac-section-head">Chairs</h2>
-	  <div class="v2-match" id="chairsMatch" hidden><span></span><button type="button"></button></div>
 	  <div class="v2-grid" id="chairsGrid"></div>
 	</section>
 
@@ -157,7 +152,6 @@
 	    <button type="button" data-linen="runners">Runners</button>
 	    <button type="button" data-linen="chairs">Chair covers</button>
 	  </div>
-	  <div class="v2-match" id="linensMatch" hidden><span></span><button type="button"></button></div>
 	  <div class="v2-grid" id="linensGrid"></div>
 	</section>
 
@@ -169,14 +163,14 @@
 	</main>
 
 	<div class="tac-proof">
-	  <div class="tac-proof-item"><div class="tac-proof-icon">🚚</div><div class="tac-proof-text"><strong>We deliver &amp; pick up</strong><span>A flat $40 covers both, whatever you order.</span></div></div>
+	  <div class="tac-proof-item"><div class="tac-proof-icon">🚚</div><div class="tac-proof-text"><strong>We deliver &amp; pick up</strong><span>We bring everything to you and pick it up after.</span></div></div>
 	  <div class="tac-proof-item"><div class="tac-proof-icon">📅</div><div class="tac-proof-text"><strong>Easy online booking</strong><span>Pick your date, add items to cart, done.</span></div></div>
 	  <div class="tac-proof-item"><div class="tac-proof-icon">⭐</div><div class="tac-proof-text"><strong>5-star rated service</strong><span>Trusted by Las Vegas families and event hosts.</span></div></div>
 	</div>
 
 	<div class="v2-bar" id="v2Bar" hidden>
 	  <div>
-	    <p><strong id="v2Total"></strong><span id="v2Count"></span></p>
+	    <p id="v2Summary"></p>
 	    <button type="button" onclick="renderCart(); openCart();">View Cart</button>
 	  </div>
 	</div>
@@ -255,15 +249,10 @@
 	  };
 	  const EXTRAS_FIRST = window.innerWidth > 999 ? 5 : 4; // one full row, or two on a phone
 
-	  // What the one-tap suggestions add
-	  const SUGGEST = { chairs: "7069036000000633191", rectangular: "7069036000001145033", round: "7069036000002795004", cocktail: "7069036000002417003" };
-
 	  const $ = id => document.getElementById(id);
-	  const byId = id => all.find(p => p.Product_ID === id);
 	  const money = v => "$" + (Number.isInteger(v) ? v : v.toFixed(2));
 	  const inCart = p => getCart().find(i => i.id === p.Product_ID);
 	  const qtyOf = p => (inCart(p) || { qty: 0 }).qty;
-	  const count = list => list.reduce((n, p) => n + qtyOf(p), 0);
 	  const seats = p => Number((p["Item Description"].match(/seats up to (\d+)/i) || [])[1]) || 0;
 
 	  // Real stock once there's a date, the usual stock before that
@@ -363,59 +352,20 @@
 	  });
 
 	  /* ---------- Linens by table type ---------- */
-	  let linen = "", linenChosen = false;
 	  function showLinen(kind) {
-	    linen = kind;
 	    document.querySelectorAll("#linenTabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.linen === kind));
 	    document.querySelectorAll("#linensGrid .v2-item").forEach(el => { el.hidden = el.dataset.linen !== kind; });
 	  }
-	  document.querySelectorAll("#linenTabs button").forEach(b => {
-	    b.onclick = () => { linenChosen = true; showLinen(b.dataset.linen); sync(); };
-	  });
-
-	  /* ---------- Suggestions that match what's in the cart ---------- */
-	  const TABLE_KINDS = {
-	    rectangular: tables.filter(p => has(p, "tac-rectangular") && !/farm/i.test(p["Item Name"])), // the farm table is meant to show
-	    round: tables.filter(p => has(p, "tac-round")),
-	    cocktail: tables.filter(p => has(p, "tac-cocktail"))
-	  };
-	  const KIND_NAME = { rectangular: "rectangular table", round: "round table", cocktail: "cocktail table" };
-	  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
-	  function offer(box, text, p, n) {
-	    const btn = box.querySelector("button");
-	    const add = p ? Math.min(n, limit(p) - qtyOf(p)) : 0;
-	    box.hidden = !text;
-	    box.querySelector("span").textContent = text;
-	    btn.hidden = add < 1;
-	    if (add < 1) return;
-	    const name = p["Item Name"].replace(/s$/, "") + (add === 1 ? "" : "s");
-	    btn.textContent = `Add ${add} ${name} · ${money(add * p["Rental Price"])}`;
-	    btn.onclick = () => setQty(p, qtyOf(p) + add);
-	  }
-
-	  function syncMatches() {
-	    const seated = tables.filter(p => seats(p));
-	    const n = count(seated), room = seated.reduce((sum, p) => sum + qtyOf(p) * seats(p), 0);
-	    const have = count(chairs.filter(p => !/stool/i.test(p["Item Name"])));
-	    const seat = `Your ${n === 1 ? "table seats" : n + " tables seat"} up to ${room}.`;
-	    offer($("chairsMatch"), n ? seat + (have ? ` You have ${plural(have, "chair")}.` : "") : "", have ? null : byId(SUGGEST.chairs), room);
-
-	    if (!linenChosen) showLinen(Object.keys(TABLE_KINDS).find(k => count(TABLE_KINDS[k])) || "rectangular");
-	    const t = TABLE_KINDS[linen] ? count(TABLE_KINDS[linen]) : 0;
-	    const cloths = t ? count(LINENS[linen]) : 0;
-	    offer($("linensMatch"), t ? `You have ${plural(t, KIND_NAME[linen])}` + (cloths ? ` and ${plural(cloths, "cover")}.` : ".") : "", cloths ? null : byId(SUGGEST[linen]), t);
-	  }
+	  document.querySelectorAll("#linenTabs button").forEach(b => { b.onclick = () => showLinen(b.dataset.linen); });
+	  showLinen("rectangular");
 
 	  /* ---------- Keep the page and the cart the same ---------- */
 	  function sync() {
 	    cards.forEach(c => c.sync());
-	    syncMatches();
 	    const cart = getCart(), n = cart.reduce((sum, i) => sum + i.qty, 0);
 	    $("v2Bar").hidden = !n;
 	    document.body.classList.toggle("has-bar", n > 0);
-	    $("v2Total").textContent = money(calculateOrderTotals(cart).total) + " with delivery";
-	    $("v2Count").textContent = plural(n, "item") + " in your cart";
+	    $("v2Summary").textContent = `${n} item${n === 1 ? "" : "s"} · Subtotal ${money(calculateOrderTotals(cart).subtotal)}`;
 	  }
 	  // renderCart() redraws this list after every change, also those made in the cart
 	  new MutationObserver(sync).observe($("cartItems"), { childList: true });
