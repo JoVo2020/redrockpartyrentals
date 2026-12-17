@@ -308,9 +308,18 @@
 	    less.onclick = () => { setQty(p, qtyOf(p) - 1); if (!qtyOf(p)) add.focus({ preventScroll: true }); };
 	    more.onclick = () => setQty(p, qtyOf(p) + 1);
 	    input.onkeydown = e => { if (e.key === "Enter") input.blur(); };
-	    input.onblur = () => {
+	    // Saved with every digit, so nothing depends on how the keyboard is closed.
+	    // An empty box or 0 waits until the customer is done.
+	    input.oninput = () => {
 	      const typed = parseInt(input.value, 10);
-	      if (Number.isFinite(typed) && typed >= 0 && typed !== qtyOf(p)) setQty(p, typed); else sync();
+	      if (!(typed > 0)) return;
+	      setQty(p, typed);
+	      if (typed !== qtyOf(p)) input.value = qtyOf(p);
+	    };
+	    input.onblur = () => {
+	      if (parseInt(input.value, 10) === 0) setQty(p, 0);
+	      sync();
+	      input.value = qtyOf(p);
 	    };
 
 	    cards.push({ p, el, sync() {
