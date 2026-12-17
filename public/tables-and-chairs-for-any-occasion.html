@@ -10,13 +10,12 @@
 	<script src="/source-tracking.js"></script>
 	<!-- End Google Tag Manager -->
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 	<title>Tables & Chairs For Any Occasion | Red Rock Party Rentals</title>
 	<link rel="stylesheet" href="/style.css" />
 	<link rel="stylesheet" href="/cart.css" />
 	<link rel="stylesheet" href="/book-now-component.css" />
 	<link rel="stylesheet" href="/product.css" />
-	<link rel="stylesheet" href="/accordion.css" />
 	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
@@ -24,62 +23,79 @@
 	<link rel="icon" type="image/png" href="/images/other-assets/favicon.png">
 	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
 	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
+	<link rel="stylesheet" href="/brand.css">
 	<style>
-	.tac-hero { position: relative; width: 100%; line-height: 0; }
-	.tac-hero img { width: 100%; height: auto; display: block; }
-	.tac-hero::after {
-	  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-	  height: 15%; background: linear-gradient(to bottom, transparent, #111);
-	  pointer-events: none;
+	/* This page only. Colors and lettering come from brand.css. */
+	.tac-temp-bar { text-align: center; }
+	.v2-item a, .v2-nav a { text-decoration: none; }
+	.v2-hero { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 500; max-height: 520px; object-fit: cover; object-position: 50% 30%; }
+	.v2-intro { text-align: center; padding: 26px 20px 20px; }
+	.original-top.brand-page .tac-section-head { margin: 0; text-align: center; line-height: 1.3; }
+	.original-top .v2-intro .tac-section-head { margin-bottom: 6px; }
+	.original-top .tac-section-sub { margin: 0; text-align: center; }
+
+	/* Jump links that stay at the top */
+	.v2-nav { position: sticky; top: 0; z-index: 800; display: flex; justify-content: center; background: #fff; border-block: 1px solid var(--border); }
+	.v2-nav a { flex: 0 1 150px; padding: 14px 6px 12px; border-bottom: 2px solid transparent; color: var(--ink); font-size: 15px; text-align: center; }
+	.v2-nav a.is-here { border-bottom-color: var(--accent); font-weight: 500; }
+
+	.v2-section { max-width: 1180px; margin: 0 auto; padding: 34px 20px 10px; scroll-margin-top: 50px; }
+	.original-top.brand-page .v2-section > .tac-section-head { margin-bottom: 16px; font-size: 1.45rem; }
+
+	.v2-grid [hidden], .v2-bar[hidden], .v2-more[hidden] { display: none; }
+
+	.v2-tabs { display: flex; gap: 4px 22px; flex-wrap: wrap; justify-content: center; margin: 0 0 18px; }
+	.v2-tabs button { min-height: 40px; padding: 4px 2px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); font-size: 15px; cursor: pointer; }
+	.v2-tabs button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 500; }
+
+	.v2-grid { --cols: 5; --gap: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 34px var(--gap); }
+	.v2-item { display: flex; flex-direction: column; width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); text-align: center; }
+	.v2-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+	.v2-item img.is-scene { object-fit: cover; }
+	.v2-name { display: block; margin-top: 10px; color: var(--ink); font-size: 17px; line-height: 1.3; }
+	.v2-price { margin: 3px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+	.v2-price.is-note { color: var(--crimson); }
+	.v2-buy { margin-top: auto; }
+	/* The site's earlier button: white, thin light gray outline, dark text */
+	.brand-page .v2-buy .rr-btn-addToCart { width: 100%; height: 44px; margin: 0; padding: 0 6px; border-color: #cfcac6; color: var(--ink); font-size: 16px; font-weight: 400; letter-spacing: 0; text-transform: none; cursor: pointer; touch-action: manipulation; }
+	.brand-page .v2-buy .rr-btn-addToCart:hover { background: #f5f3f1; color: var(--ink); }
+	.brand-page .v2-buy .rr-btn-addToCart:disabled { border-color: var(--border); background: #fff; color: var(--muted); cursor: default; }
+	.v2-buy .cart-qty { width: 100%; height: 44px; margin: 0; border-color: #cfcac6; background: #fff; }
+	.v2-buy .cart-qty button { width: 36px; height: 100%; }
+	.cart-qty button:hover, .v2-tabs button:hover { background: none; }
+	.cart-qty button, .v2-tabs button, .rr-btn-addToCart { -webkit-tap-highlight-color: transparent; }
+	.v2-buy .cart-qty button::after { inset: 0 -8px 0 -6px; }
+	.v2-more { display: block; min-height: 44px; margin: 26px auto 0; border: 0; border-bottom: 1px solid var(--crimson); background: none; color: var(--crimson); font-size: 15px; font-weight: 500; cursor: pointer; }
+	.v2-more:hover { background: none; }
+
+	.tac-proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 44px; padding: 1.5rem 2rem; border-top: 1px solid #eee; }
+	.tac-proof-item { display: flex; align-items: flex-start; gap: .75rem; max-width: 280px; }
+	.tac-proof-icon { flex-shrink: 0; margin-top: 2px; font-size: 1.6rem; }
+	.tac-proof-text strong { display: block; font-size: .95rem; }
+	.tac-proof-text span { font-size: .85rem; }
+
+	/* Running total */
+	.v2-bar { position: fixed; inset: auto 0 0; z-index: 900; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(26,18,16,.08); }
+	.v2-bar > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 1180px; margin: 0 auto; padding: 12px max(24px, env(safe-area-inset-right)) max(12px, calc(env(safe-area-inset-bottom) - 8px)) max(24px, env(safe-area-inset-left)); }
+	.v2-bar p { font-size: 15px; line-height: 1.4; color: var(--muted); }
+	.v2-bar button { flex: none; height: 44px; padding: 0 22px; border: 0; background: var(--crimson); color: #fff; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+	.v2-bar button:hover { background: #a01010; }
+	body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); } /* a phone held sideways */
+	body.has-bar { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+
+	.v2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+	@media (max-width: 999px) { .v2-grid { --cols: 3; } }
+	@media (max-width: 600px) {
+	  .v2-hero { aspect-ratio: auto; height: 216px; object-position: 0 50%; }
+	  .v2-grid { --cols: 2; --gap: 14px; row-gap: 28px; }
+	  .v2-section { padding: 30px 14px 6px; }
+	  .v2-name { font-size: 16px; }
+	  .v2-nav a { flex: 1; }
+	  .tac-proof { flex-direction: column; align-items: center; }
+	  .tac-proof-item { width: 100%; max-width: 320px; }
 	}
-	.tac-temp-bar {
-	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
-	  font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
-	  letter-spacing: 0.08em; text-transform: uppercase;
-	}
-	.tac-section-head {
-	  text-align: center; margin: 2rem 1rem 0.25rem;
-	  font-family: 'DM Sans', sans-serif; font-size: 1.6rem; color: #8b0000; font-weight: 400;
-	}
-	.tac-section-sub {
-	  text-align: center; color: #666; font-size: 0.95rem;
-	  margin-bottom: 0.25rem; font-family: 'DM Sans', sans-serif;
-	}
-	.tac-divider { border: none; border-top: 1px solid #eee; margin: 1.5rem 2rem 0; }
-	.tac-extras-section { background: #f9f6f0; padding-bottom: 1.5rem; margin-top: 1rem; }
-	.tac-extras-section .accordion { padding: 0.5rem 1.5rem 0; gap: 14px; }
-	.tac-extras-section .accordion-item { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #ece3d0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-	.tac-extras-section .accordion-header { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; color: #333; padding: 18px 20px; border-left: 4px solid #8b0000; transition: background 0.15s; }
-	.tac-extras-section .accordion-header:hover { background: #faf3e2; }
-	.tac-extras-section .accordion-item.open .accordion-header { background: #faf3e2; }
-	.tac-extras-section .accordion-icon { color: #8b0000; font-weight: 600; font-size: 16px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #8b0000; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-	.rr-category-grid {
-	  display: flex; flex-wrap: wrap; justify-content: space-evenly;
-	  gap: 18px; padding: 1rem 1.5rem;
-	}
-	.tac-proof {
-	  background: #f9f9f9; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
-	  padding: 1.5rem 2rem; display: flex; gap: 1.5rem;
-	  justify-content: center; flex-wrap: wrap; font-family: 'DM Sans', sans-serif;
-	}
-	.tac-proof-item { display: flex; align-items: flex-start; gap: 0.75rem; max-width: 280px; }
-	.tac-proof-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
-	.tac-proof-text strong { display: block; color: #222; font-size: 0.95rem; font-weight: 400; }
-	.tac-proof-text span { color: #777; font-size: 0.85rem; }
-	.tac-final-cta {
-	  background: #111; color: #fff; text-align: center;
-	  padding: 2.5rem 2rem; font-family: 'DM Sans', sans-serif;
-	}
-	.tac-final-cta h2 { font-size: 1.6rem; color: #fff; font-weight: 400; margin-bottom: 0.5rem; }
-	.tac-final-cta p { color: #aaa; font-size: 0.95rem; margin-bottom: 1.5rem; }
-	.tac-final-cta-btn {
-	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
-	  font-size: 1rem; padding: 0.8rem 2.25rem; border-radius: 4px;
-	  border: none; cursor: pointer; transition: background 0.2s;
-	}
-	.tac-final-cta-btn:hover { background: #a01010; }
 	</style>
-  <link rel="stylesheet" href="/brand.css">
 </head>
 <body class="brand-page original-top" style="--accent:#a67c00;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -104,63 +120,60 @@
 
 	<div class="tac-temp-bar">🪑 Tables & chairs for weddings, parties & every occasion — book before your dates fill up</div>
 
-	<div class="tac-hero">
-	  <picture>
-	    <source media="(max-width: 600px)" srcset="/images/headers/tables-and-chairs-1-mobile.webp" />
-	    <img src="/images/headers/tables-and-chairs-1.webp" alt="Tables and Chairs for Any Occasion" />
-	  </picture>
+	<img class="v2-hero" src="/images/headers/tables-and-chairs-1.webp" alt="Tables and chairs for any occasion" width="1600" height="848" />
+
+	<main>
+	<div class="v2-intro">
+	  <h1 class="tac-section-head">Tables &amp; Chairs for Every Occasion</h1>
+	  <div class="tac-section-sub" id="v2Date">Add what you need, then pick your date.</div>
 	</div>
 
-	<div class="tac-section-head" id="tablesSection">Tables & Chairs for Every Occasion</div>
-	<div class="tac-section-sub">Add to cart, then pick your event date at checkout.</div>
-	<div class="rr-category-grid" id="tablesGrid"></div>
+	<nav class="v2-nav" aria-label="On this page">
+	  <a href="#tables">Tables</a><a href="#chairs">Chairs</a><a href="#linens">Linens</a><a href="#extras">Extras</a>
+	</nav>
 
-	<div class="tac-extras-section">
-	  <hr class="tac-divider" />
-	  <div class="tac-section-head">Dress Up Your Tables</div>
-	  <div class="tac-section-sub">Covers, runners, and sashes to complete your look.</div>
-	  <div class="accordion" id="linensAccordion">
-	    <div class="accordion-item open">
-	      <button class="accordion-header">Linens for Round Tables<span class="accordion-icon">+</span></button>
-	      <div class="accordion-content"><div class="rr-category-grid" id="linensRoundGrid"></div></div>
-	    </div>
-	    <div class="accordion-item open">
-	      <button class="accordion-header">Linens for Rectangular Tables<span class="accordion-icon">+</span></button>
-	      <div class="accordion-content"><div class="rr-category-grid" id="linensRectangularGrid"></div></div>
-	    </div>
-	    <div class="accordion-item open">
-	      <button class="accordion-header">Linens for Cocktail Tables<span class="accordion-icon">+</span></button>
-	      <div class="accordion-content"><div class="rr-category-grid" id="linensCocktailGrid"></div></div>
-	    </div>
-	    <div class="accordion-item open">
-	      <button class="accordion-header">Table Runners<span class="accordion-icon">+</span></button>
-	      <div class="accordion-content"><div class="rr-category-grid" id="linensRunnersGrid"></div></div>
-	    </div>
-	    <div class="accordion-item open">
-	      <button class="accordion-header">Linens for Chairs<span class="accordion-icon">+</span></button>
-	      <div class="accordion-content"><div class="rr-category-grid" id="linensChairsGrid"></div></div>
-	    </div>
+	<section class="v2-section" id="tables">
+	  <h2 class="tac-section-head">Tables</h2>
+	  <div class="v2-grid" id="tablesGrid"></div>
+	</section>
+
+	<section class="v2-section" id="chairs">
+	  <h2 class="tac-section-head">Chairs</h2>
+	  <div class="v2-grid" id="chairsGrid"></div>
+	</section>
+
+	<section class="v2-section" id="linens">
+	  <h2 class="tac-section-head">Linens</h2>
+	  <div class="v2-tabs" id="linenTabs" role="group" aria-label="Linens for">
+	    <button type="button" data-linen="rectangular">Rectangular tables</button>
+	    <button type="button" data-linen="round">Round tables</button>
+	    <button type="button" data-linen="cocktail">Cocktail tables</button>
+	    <button type="button" data-linen="runners">Runners</button>
+	    <button type="button" data-linen="chairs">Chair covers</button>
 	  </div>
-	</div>
+	  <div class="v2-grid" id="linensGrid"></div>
+	</section>
 
-	<div class="tac-extras-section">
-	  <hr class="tac-divider" />
-	  <div class="tac-section-head">Complete the Party</div>
-	  <div class="tac-section-sub">Coolers, games, and speakers to round out your event.</div>
-	  <div class="rr-category-grid" id="partyExtrasGrid"></div>
-	</div>
+	<section class="v2-section" id="extras">
+	  <h2 class="tac-section-head">Extras</h2>
+	  <div class="v2-grid" id="extrasGrid"></div>
+	  <button type="button" class="v2-more" id="extrasMore"></button>
+	</section>
+	</main>
 
 	<div class="tac-proof">
-	  <div class="tac-proof-item"><div class="tac-proof-icon">🚚</div><div class="tac-proof-text"><strong>We deliver &amp; pick up</strong><span>Drop-off and pick-up included with every rental.</span></div></div>
+	  <div class="tac-proof-item"><div class="tac-proof-icon">🚚</div><div class="tac-proof-text"><strong>Delivery and pickup</strong><span>One flat rate of $40 on all orders.</span></div></div>
 	  <div class="tac-proof-item"><div class="tac-proof-icon">📅</div><div class="tac-proof-text"><strong>Easy online booking</strong><span>Pick your date, add items to cart, done.</span></div></div>
 	  <div class="tac-proof-item"><div class="tac-proof-icon">⭐</div><div class="tac-proof-text"><strong>5-star rated service</strong><span>Trusted by Las Vegas families and event hosts.</span></div></div>
 	</div>
 
-	<div class="tac-final-cta">
-	  <h2>Ready to set the scene?</h2>
-	  <p id="ctaSubtext"></p>
-	  <button onclick="handleBottomCta()" class="tac-final-cta-btn" id="ctaBtn"></button>
+	<div class="v2-bar" id="v2Bar" hidden>
+	  <div>
+	    <p id="v2Summary"></p>
+	    <button type="button" onclick="renderCart(); openCart();">View Cart</button>
+	  </div>
 	</div>
+	<div class="v2-sr" id="v2Say" aria-live="polite"></div>
 
 	<!-- CART OVERLAY -->
 	<div id="cartOverlay" class="cart-overlay">
@@ -207,7 +220,6 @@
 
 	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 	<script src="/navbar-scroll.js"></script>
-	<script src="/accordion.js"></script>
 	<script src="/availabilityService.js"></script>
 	<script src="/product_data.js"></script>
 	<script src="/pricing.js"></script>
@@ -217,52 +229,179 @@
 	<script src="/closed_days.js"></script>
 	<script src="/cart-booking.js"></script>
 	<script>
-	const money = (v) => "$" + Number(v).toFixed(2);
-	function makeCard(item) {
-	  const card = document.createElement("div");
-	  card.className = "rr-card";
-	  card.innerHTML = `<a href="/product?id=${item.Product_ID}"><img class="rr-card__img" src="${item.Image}" /></a><div class="rr-card__body"><div class="rr-card__name">${item["Item Name"]} - ${money(item["Rental Price"])}</div><button class="rr-btn-addToCart">Add To Cart</button></div>`;
-	  card.querySelector("button").onclick = () => { addToCart({ id: item.Product_ID, product_id: item.Product_ID, name: item["Item Name"], price: item["Rental Price"], image: item.Image, availableQty: item["Quantity Available"] }); updateCtaText(); };
-	  return card;
-	}
-	window.PRODUCT_DATA.filter(p => Array.isArray(p.category_tags) && p.category_tags.includes("tables-and-chairs-for-any-occasion")).forEach(item => document.getElementById("tablesGrid").appendChild(makeCard(item)));
+	(function () {
+	  // Which items show here: category_tags in product_data.js
+	  const PAGE = "tables-and-chairs-for-any-occasion";
+	  const has = (p, tag) => Array.isArray(p.category_tags) && p.category_tags.includes(tag);
+	  const all = window.PRODUCT_DATA;
+	  const main = all.filter(p => has(p, PAGE));
+	  const linens = all.filter(p => has(p, PAGE + "-linens"));
+	  const extras = all.filter(p => has(p, PAGE + "-extras"));
+	  const tables = main.filter(p => has(p, "tac-cat-tables"));
+	  const chairs = main.filter(p => has(p, "tac-cat-chairs"));
+	  const LINENS = {
+	    rectangular: linens.filter(p => has(p, "tac-rectangular") && !has(p, "tac-table-runner")),
+	    round: linens.filter(p => has(p, "tac-round") && !has(p, "tac-table-runner")),
+	    cocktail: linens.filter(p => has(p, "tac-cocktail")),
+	    runners: linens.filter(p => has(p, "tac-table-runner")),
+	    chairs: linens.filter(p => has(p, "tac-chair-linens"))
+	  };
+	  const EXTRAS_FIRST = window.innerWidth > 999 ? 5 : 4; // one full row, or two on a phone
 
-	function renderLinensAccordionGrid(gridId, shapeTag, excludeTag) {
-	  const grid = document.getElementById(gridId);
-	  window.PRODUCT_DATA.filter(p => Array.isArray(p.category_tags) && p.category_tags.includes("tables-and-chairs-for-any-occasion-linens") && p.category_tags.includes(shapeTag) && (!excludeTag || !p.category_tags.includes(excludeTag))).forEach(item => grid.appendChild(makeCard(item)));
-	}
-	renderLinensAccordionGrid("linensRoundGrid", "tac-round", "tac-table-runner");
-	renderLinensAccordionGrid("linensRectangularGrid", "tac-rectangular", "tac-table-runner");
-	renderLinensAccordionGrid("linensCocktailGrid", "tac-cocktail");
-	renderLinensAccordionGrid("linensRunnersGrid", "tac-table-runner");
-	renderLinensAccordionGrid("linensChairsGrid", "tac-chair-linens");
+	  const $ = id => document.getElementById(id);
+	  const money = v => "$" + (Number.isInteger(v) ? v : v.toFixed(2));
+	  const inCart = p => getCart().find(i => i.id === p.Product_ID);
+	  const qtyOf = p => (inCart(p) || { qty: 0 }).qty;
+	  const seats = p => Number((p["Item Description"].match(/seats up to (\d+)/i) || [])[1]) || 0;
 
-	window.PRODUCT_DATA.filter(p => Array.isArray(p.category_tags) && p.category_tags.includes("tables-and-chairs-for-any-occasion-extras")).forEach(item => document.getElementById("partyExtrasGrid").appendChild(makeCard(item)));
-
-	const viewAllCard = document.createElement("div");
-	viewAllCard.className = "rr-card";
-	viewAllCard.innerHTML = `<a href="/rentals"><img class="rr-card__img" src="/images/headers/view%20all%20rentals%201080x1080.webp" /></a><div class="rr-card__body"><div class="rr-card__name">View All Rentals</div><a class="rr-btn-addToCart" href="/rentals" style="display:inline-block;text-decoration:none;">Browse All →</a></div>`;
-	document.getElementById("partyExtrasGrid").appendChild(viewAllCard);
-
-	function hasCartItems() { return JSON.parse(localStorage.getItem("cart") || "[]").length > 0; }
-	function handleBottomCta() {
-	  if (hasCartItems()) { goToCheckout(); } else { window.location.href = "/rentals"; }
-	}
-	function updateCtaText() {
-	  const btn = document.getElementById("ctaBtn");
-	  const sub = document.getElementById("ctaSubtext");
-	  if (hasCartItems()) {
-	    btn.textContent = "Checkout →";
-	    sub.textContent = "You've got items in your cart — ready to pick your event date?";
-	  } else {
-	    btn.textContent = "Browse All Rentals";
-	    sub.textContent = "Not sure what you need? See everything we offer.";
+	  // Real stock once there's a date, the usual stock before that
+	  function limit(p) {
+	    const live = AvailabilityService.getRentalDates() && AvailabilityService.getProductAvailability(p.Product_ID);
+	    return live ? live.availableQty : p["Quantity Available"];
 	  }
-	}
-	document.addEventListener("DOMContentLoaded", () => {
-	  updateCtaText();
-	  window.addEventListener("storage", updateCtaText);
-	});
+
+	  const notes = {};
+	  function setQty(p, wanted) {
+	    const max = limit(p);
+	    const qty = Math.min(wanted, max);
+	    const cart = getCart().filter(i => i.id !== p.Product_ID || qty > 0);
+	    const item = cart.find(i => i.id === p.Product_ID);
+
+	    if (item) {
+	      item.qty = qty;
+	      item.availableQty = max;
+	      item.adjustedForAvailability = false;
+	    } else if (qty > 0) {
+	      cart.push({ id: p.Product_ID, product_id: p.Product_ID, name: p["Item Name"], price: p["Rental Price"], image: p.Image, availableQty: max, qty });
+	    }
+
+	    clearTimeout(notes[p.Product_ID]);
+	    notes[p.Product_ID] = wanted > max ? setTimeout(() => { notes[p.Product_ID] = 0; sync(); }, 4000) : 0;
+
+	    saveCart(cart);
+	    renderCart(); // sync() follows, see the observer below
+	    $("v2Say").textContent = wanted > max ? `Only ${max} ${p["Item Name"]} available` : `${p["Item Name"]}: ${qty} in your cart`;
+	  }
+
+	  /* ---------- Item cards ---------- */
+	  const cards = [];
+	  function card(p) {
+	    const el = document.createElement("div");
+	    el.className = "v2-item";
+	    const link = "/product?id=" + p.Product_ID;
+	    el.innerHTML =
+	      `<a href="${link}"><img src="${p.Image}" alt="" width="400" height="300" loading="lazy"><span class="v2-name"></span></a>
+	       <div class="v2-price"></div>
+	       <div class="v2-buy">
+	         <button type="button" class="rr-btn-addToCart">Add To Cart</button>
+	         <div class="cart-qty" data-qty-id="page-${p.Product_ID}" hidden>
+	           <button type="button" aria-label="One less">−</button>
+	           <input type="number" inputmode="numeric" min="0" step="1" class="cart-qty-input" aria-label="Quantity">
+	           <button type="button" aria-label="One more">+</button>
+	         </div>
+	       </div>`;
+	    el.querySelector(".v2-name").textContent = p["Item Name"];
+	    const add = el.querySelector(".rr-btn-addToCart"), box = el.querySelector(".cart-qty");
+	    const [less, more] = box.querySelectorAll("button"), input = box.querySelector("input");
+
+	    add.onclick = () => { setQty(p, 1); more.focus({ preventScroll: true }); };
+	    less.onclick = () => { setQty(p, qtyOf(p) - 1); if (!qtyOf(p)) add.focus({ preventScroll: true }); };
+	    more.onclick = () => setQty(p, qtyOf(p) + 1);
+	    input.onkeydown = e => { if (e.key === "Enter") input.blur(); };
+	    // Saved with every digit, so nothing depends on how the keyboard is closed.
+	    // An empty box or 0 waits until the customer is done.
+	    input.oninput = () => {
+	      const typed = parseInt(input.value, 10);
+	      if (!(typed > 0)) return;
+	      setQty(p, typed);
+	      if (typed !== qtyOf(p)) input.value = qtyOf(p);
+	    };
+	    input.onblur = () => {
+	      if (parseInt(input.value, 10) === 0) setQty(p, 0);
+	      sync();
+	      input.value = qtyOf(p);
+	    };
+
+	    cards.push({ p, el, sync() {
+	      const qty = qtyOf(p), max = limit(p), gone = max < 1 && !qty;
+	      add.hidden = qty > 0;
+	      add.disabled = gone;
+	      add.textContent = gone ? "Not available" : "Add To Cart";
+	      box.hidden = qty < 1;
+	      if (document.activeElement !== input) input.value = qty;
+	      const price = el.querySelector(".v2-price");
+	      const over = notes[p.Product_ID] || qty > max;
+	      price.classList.toggle("is-note", !!over);
+	      price.textContent = over ? `Only ${max} available` : `${money(p["Rental Price"])} each` + (seats(p) ? ` · seats ${seats(p)}` : "");
+	    } });
+	    return el;
+	  }
+	  tables.forEach(p => $("tablesGrid").append(card(p)));
+	  chairs.forEach(p => $("chairsGrid").append(card(p)));
+	  Object.entries(LINENS).forEach(([kind, list]) => list.forEach(p => {
+	    const el = card(p);
+	    el.dataset.linen = kind;
+	    $("linensGrid").append(el);
+	  }));
+	  extras.forEach((p, i) => {
+	    const el = card(p);
+	    el.hidden = i >= EXTRAS_FIRST;
+	    $("extrasGrid").append(el);
+	  });
+	  $("extrasMore").textContent = `Show ${extras.length - EXTRAS_FIRST} more extras`;
+	  $("extrasMore").hidden = extras.length <= EXTRAS_FIRST;
+	  $("extrasMore").onclick = () => {
+	    $("extrasGrid").querySelectorAll("[hidden].v2-item").forEach(el => { el.hidden = false; });
+	    $("extrasMore").hidden = true;
+	  };
+	  // Photos with a real scene fill their box; pictures on white are shown whole
+	  document.querySelectorAll(".v2-item img").forEach(img => {
+	    if (/cloth(?!.*-round-)|tablecover|cocktail-table-cover|tablerunner|chair-cover|chair-sash|beer-pong|tetris|StandingCooler/i.test(img.src) && !/round-table-cloth/.test(img.src)) img.classList.add("is-scene");
+	  });
+
+	  /* ---------- Linens by table type ---------- */
+	  function showLinen(kind) {
+	    document.querySelectorAll("#linenTabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.linen === kind));
+	    document.querySelectorAll("#linensGrid .v2-item").forEach(el => { el.hidden = el.dataset.linen !== kind; });
+	  }
+	  document.querySelectorAll("#linenTabs button").forEach(b => { b.onclick = () => showLinen(b.dataset.linen); });
+	  showLinen("rectangular");
+
+	  /* ---------- Keep the page and the cart the same ---------- */
+	  function sync() {
+	    cards.forEach(c => c.sync());
+	    const cart = getCart(), n = cart.reduce((sum, i) => sum + i.qty, 0);
+	    $("v2Bar").hidden = !n;
+	    document.body.classList.toggle("has-bar", n > 0);
+	    $("v2Summary").textContent = `${n} item${n === 1 ? "" : "s"} · Subtotal ${money(calculateOrderTotals(cart).subtotal)}`;
+	  }
+	  // renderCart() redraws this list after every change, also those made in the cart
+	  new MutationObserver(sync).observe($("cartItems"), { childList: true });
+	  window.addEventListener("pageshow", sync);
+
+	  // With a date already chosen, show that day's stock
+	  const dates = AvailabilityService.getRentalDates();
+	  if (dates) {
+	    let day = null;
+	    try { day = JSON.parse(localStorage.getItem("rrpr_event_date")); } catch (e) {}
+	    if (/^\d{4}-\d\d-\d\d$/.test(day || "")) {
+	      const [y, m, d] = day.split("-").map(Number);
+	      $("v2Date").textContent = "Showing what's available for " + new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ".";
+	    }
+	    AvailabilityService.ensureAvailability().then(sync, sync);
+	  }
+	  sync();
+
+	  /* ---------- Jump links ---------- */
+	  const links = [...document.querySelectorAll(".v2-nav a")];
+	  const here = () => {
+	    let now = links[0];
+	    links.forEach(a => { if (document.querySelector(a.getAttribute("href")).getBoundingClientRect().top < 140) now = a; });
+	    links.forEach(a => a.classList.toggle("is-here", a === now));
+	  };
+	  window.addEventListener("scroll", here, { passive: true });
+	  here();
+	})();
 	</script>
 <script src="/site-footer.js"></script>
 </body>
