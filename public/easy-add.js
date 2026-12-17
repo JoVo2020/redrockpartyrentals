@@ -143,16 +143,38 @@ window.EasyAdd = (function () {
   new MutationObserver(sync).observe(document.getElementById("cartItems"), { childList: true });
   window.addEventListener("pageshow", sync);
 
+  /* ---------- Pages that list product_data.js ---------- */
+  const productCard = p => card({ id: p.Product_ID, name: p["Item Name"], price: p["Rental Price"], image: p.Image, stock: p["Quantity Available"] });
+
+  // One category, as on the Rentals pages
+  function category(name, grid) {
+    window.PRODUCT_DATA.filter(p => p.Category === name && !p.HideFromListings).forEach(p => grid.append(productCard(p)));
+  }
+
+  // With a date already chosen: show that day's stock, and say so in dateLine
+  function useDate(dateLine) {
+    if (AvailabilityService.getRentalDates()) {
+      let day = null;
+      try { day = JSON.parse(localStorage.getItem("rrpr_event_date")); } catch (e) {}
+      if (/^\d{4}-\d\d-\d\d$/.test(day || "")) {
+        const [y, m, d] = day.split("-").map(Number);
+        dateLine.textContent = "Showing what's available for " + new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ".";
+        dateLine.hidden = false;
+      }
+      AvailabilityService.ensureAvailability().then(sync, sync);
+    }
+    sync();
+  }
+
   /* ---------- A whole event page: main items, then extras ---------- */
   const EXTRAS_FIRST = 6; // the rest comes with "Show more"
 
   // tag: the page's category_tags name in product_data.js
   function eventPage(tag, { items, extras, dateLine }) {
     const tagged = t => window.PRODUCT_DATA.filter(p => Array.isArray(p.category_tags) && p.category_tags.includes(t));
-    const cardOf = p => card({ id: p.Product_ID, name: p["Item Name"], price: p["Rental Price"], image: p.Image, stock: p["Quantity Available"] });
 
-    tagged(tag).forEach(p => items.append(cardOf(p)));
-    const more = tagged(tag + "-extras").map(cardOf);
+    tagged(tag).forEach(p => items.append(productCard(p)));
+    const more = tagged(tag + "-extras").map(productCard);
     more.forEach((el, i) => { el.hidden = i >= EXTRAS_FIRST; extras.append(el); });
 
     if (more.length > EXTRAS_FIRST) {
@@ -168,23 +190,15 @@ window.EasyAdd = (function () {
       extras.after(btn);
     }
 
-    // With a date already chosen, show that day's stock
-    if (AvailabilityService.getRentalDates()) {
-      let day = null;
-      try { day = JSON.parse(localStorage.getItem("rrpr_event_date")); } catch (e) {}
-      if (/^\d{4}-\d\d-\d\d$/.test(day || "")) {
-        const [y, m, d] = day.split("-").map(Number);
-        dateLine.textContent = "Showing what's available for " + new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + ".";
-      }
-      AvailabilityService.ensureAvailability().then(sync, sync);
-    }
-    sync();
+    useDate(dateLine);
   }
 
   return {
     card,
     sync,
     eventPage,
+    category,
+    useDate,
     clear() { cards = []; },                          // before drawing a new list
     showBarWhen(test) { barAllowed = test; sync(); }  // e.g. only on the last booking step
   };
