@@ -48,7 +48,7 @@
 	.v2-tabs button { min-height: 40px; padding: 4px 2px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); font-size: 15px; cursor: pointer; }
 	.v2-tabs button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 500; }
 
-	.v2-grid { --cols: 5; --gap: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 34px var(--gap); }
+	.v2-grid { --cols: 4; --gap: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 34px var(--gap); }
 	.v2-item { display: flex; flex-direction: column; width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); text-align: center; }
 	.v2-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
 	.v2-item img.is-scene { object-fit: cover; }
@@ -246,7 +246,7 @@
 	    runners: linens.filter(p => has(p, "tac-table-runner")),
 	    chairs: linens.filter(p => has(p, "tac-chair-linens"))
 	  };
-	  const EXTRAS_FIRST = window.innerWidth > 999 ? 5 : 4; // one full row, or two on a phone
+	  const EXTRAS_FIRST = 4; // one full row, or two on a phone
 
 	  const $ = id => document.getElementById(id);
 	  const money = v => "$" + (Number.isInteger(v) ? v : v.toFixed(2));
