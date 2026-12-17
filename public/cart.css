@@ -281,11 +281,11 @@
 		border:none;
 	}
 	
-	/* After a tap on plus or minus, a soft outline shows that the number can be
+	/* After a tap on plus or minus, a soft gray fill shows that the number can be
 	   typed, then fades (see showQtyHint in cart.js). It stays while typing. */
-	.cart-qty .cart-qty-input { outline: 1px solid transparent; outline-offset: 3px; transition: outline-color 0.4s ease; }
+	.cart-qty .cart-qty-input { transition: background-color 0.5s ease, box-shadow 0.5s ease; }
 	.cart-qty .cart-qty-input.is-hinting,
-	.cart-qty .cart-qty-input:focus { outline: 1px solid #b5aea8; }
+	.cart-qty .cart-qty-input:focus { background-color: #efedeb; box-shadow: 0 0 0 4px #efedeb; }
 
 	/* Quick taps must not zoom a phone, and the tap area is larger than the sign */
 	.cart-item, .cart-qty, .cart-qty * { touch-action: manipulation; }
