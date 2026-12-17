@@ -258,19 +258,23 @@
 	   touch-action stops phones zooming in when the buttons are tapped quickly. */
 	.cart-item, .cart-qty, .cart-qty * { touch-action: manipulation; }
 
+	/* One piece: gray ends, and the same gray as a frame around the white box */
 	.cart-qty {
 	  display: flex;
-	  align-items: center;
-	  gap: 6px;
+	  flex: none;
+	  box-sizing: border-box;
+	  height: 48px;
+	  border: 2px solid #ebeae8;
+	  background: #ebeae8;
 	}
 
 	.cart-qty .cart-qty-input {
-	  width: 72px;
+	  width: 64px;
 	  min-width: 0;
-	  height: 44px;
+	  height: 100%;
 	  box-sizing: border-box;
 	  padding: 0 4px;
-	  border: 1px solid #949494;
+	  border: none;
 	  border-radius: 0;
 	  background: #fff;
 	  box-shadow: none;
@@ -280,10 +284,7 @@
 	  cursor: text;
 	}
 
-	.cart-qty .cart-qty-input:focus {
-	  border-color: #8b0000;
-	  box-shadow: 0 0 0 1px #8b0000;
-	}
+	.cart-qty .cart-qty-input:focus { box-shadow: 0 0 0 2px #8b0000; }
 
 	/* Remove number input arrows (Chrome, Edge, Safari) */
 	.cart-qty-input::-webkit-outer-spin-button,
@@ -300,11 +301,11 @@
 	.cart-qty button {
 	  flex: none;
 	  width: 44px;
-	  height: 44px;
+	  height: 100%;
 	  padding: 0;
 	  border: none;
 	  border-radius: 0;
-	  background-color: #f3f1ef;
+	  background-color: transparent;
 	  font-size: 22px;
 	  line-height: 1;
 	  -webkit-text-fill-color: #1a1210;
@@ -313,7 +314,8 @@
 	  -webkit-user-select: none;
 	}
 
-	.cart-qty button:hover { background-color: #e8e4e0; }
+	.cart-qty button:hover { background-color: transparent; }
+	.cart-qty button:active { background-color: #dad8d5; }
 
 	.cart-item-total {
 	  padding:5px;
