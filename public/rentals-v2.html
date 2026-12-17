@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-N67L88MK');</script>
+	<script src="/source-tracking.js"></script>
+	<!-- End Google Tag Manager -->
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+	<meta name="robots" content="noindex">
+	<title>Red Rock Party Rentals</title>
+	
+	<link rel="stylesheet" href="style.css" />
+	<link rel="stylesheet" href="accordion.css" />
+	<link rel="stylesheet" href="cart.css" />
+	<link rel="stylesheet" href="book-now-component.css" />
+
+
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+	<!-- datepicker -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+	
+	<!-- font awesome cart icon -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+
+	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
+	<link rel="icon" type="image/png" href="/images/other-assets/favicon.png">
+	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
+	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
+	
+	
+	<style>
+		.checking-availability-message {
+	  padding: 24px;
+	  text-align: center;
+	  font-size: 18px;
+	  color: #555;
+	} 
+	  
+	  </style>	
+	
+	
+	
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/easy-add.css">
+  <link rel="stylesheet" href="/cart-v2.css">
+</head>
+<body class="brand-page">
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK"
+	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+
+
+<header>
+  <nav class="navbar" id="navbar" style="position:static;">
+    <div class="logo">
+		<a href="index.html" >
+			<img src="/images/logo/rrpr-primary.svg" alt="Red Rock Logo" />
+			<span style="Color:rgba(0,0,0,.8);">Red Rock Party Rentals</span>
+		</a>
+    </div>
+	<div style="display:flex;">
+		<button class="cart-toggle-mobile" aria-label="Open cart" onclick="openCart()">
+		  <i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i>
+		</button>
+		<button class="menu-toggle" id="menu-toggle" aria-label="Open Menu" style="color:#ccc;">&#9776;</button>
+	</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" style="color: rgba(0,0,0,.8);">Home</a></li>
+      <li><a href="rentals.html" style="color: rgba(0,0,0,.8);">Rentals</a></li>
+      <li><a href="book.html" style="color: rgba(0,0,0,.8);">Book</a></li>
+      <li><a href="contact.html" style="color: rgba(0,0,0,.8);">Contact</a></li>
+	  <button class="cart-toggle" aria-label="Open cart" onclick="openCart()">
+		  <i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i>
+	  </button>
+    </ul>
+  </nav>
+</header>
+
+  <div class="title-band">
+    <h1>Rentals</h1>
+  </div>
+  <p class="ea-date" id="dateLine" hidden></p>
+  
+	<section class="booking-form" style="margin:0 auto 20px auto;max-width:850px;display:none;">
+	  <div class="form-section" style="background-color:#eee;padding:15px;">
+		<div class="form-container" style="display:flex;flex-wrap:wrap;gap:1rem;">
+		  <div class="dropdown-wrapper" style="width:100%;max-width:100%;">
+			<div class="dropdown-icon-calendar"></div>
+			<div class="dropdown-divider"></div>
+			<input type="text" id="dateStart" placeholder="Select Event Date">
+		  </div>
+		</div>
+	  </div>
+	</section>
+
+	<div id="inventoryLoadingProductPage" class="checking-availability-message" style="display:none;">
+	  Checking availability…
+	</div>
+
+  
+  <section class="rentals" style="padding:6px;" >
+	  
+	<div class="accordion" id="inventoryAccordion">
+
+	  <div class="accordion-item" data-category="tablesandchairs">
+		<button class="accordion-header">
+		  Tables & Chairs
+		  <span class="accordion-icon">+</span>
+		</button>
+		<div class="accordion-content">
+			<div class="ea-grid" data-category="Tables And Chairs"></div>
+		</div>
+	  </div>
+
+	  <div class="accordion-item" data-category="tablecovers">
+		<button class="accordion-header">
+		  Table Covers
+		  <span class="accordion-icon">+</span>
+		</button>
+		<div class="accordion-content">
+			<div class="ea-grid" data-category="Table Covers"></div>
+		</div>
+	  </div>
+
+	  <div class="accordion-item" data-category="tablerunners">
+		<button class="accordion-header">
+		  Table Runners
+		  <span class="accordion-icon">+</span>
+		</button>
+		<div class="accordion-content">
+			<div class="ea-grid" data-category="Table Runners"></div>
+		</div>
+	  </div>
+
+	  <div class="accordion-item" data-category="chaircovers">
+		<button class="accordion-header">
+		  Chair Covers
+		  <span class="accordion-icon">+</span>
+		</button>
+		<div class="accordion-content">
+			<div class="ea-grid" data-category="Chair Covers"></div>
+		</div>
+	  </div>
+
+	  <div class="accordion-item" data-category="games">
+		<button class="accordion-header">
+		  Games
+		  <span class="accordion-icon">+</span>
+		</button>
+		<div class="accordion-content">
+			<div class="ea-grid" data-category="Games"></div>	
+		</div>
+	  </div>
+
+	  <div class="accordion-item" data-category="Marquee Letters">
+		<button class="accordion-header">
+		  Marquee Letters
+		  <span class="accordion-icon">+</span>
+		</button>
+		<div class="accordion-content">
+			<div class="ea-grid" data-category="Marquee Letters"></div>	
+		</div>
+	  </div>
+
+	  <div class="accordion-item" data-category="addons">
+		<button class="accordion-header">
+		  Party Essentials
+		  <span class="accordion-icon">+</span>
+		</button>
+		<div class="accordion-content">
+			<div class="ea-grid" data-category="Other"></div>	
+		</div>
+	  </div>
+
+	</div>
+
+ 	
+	<div class="cta-button">
+      <button id="RentalPageBookNowBtn" onclick="handleBookNowBtn()">BOOK NOW</button>
+    </div>
+	
+  </section>
+
+  <hr class="solid">
+
+  <section class="booking">
+    <h3>Other Ways to Book:</h3>
+    <p>Email us at booking@redrockpartyrentals.com</p>
+    <p>Text us at 702-706-2455</p>
+  </section>
+
+
+
+	
+	<!-- cart.js works on these; the cart itself comes from cart-sheet.js and this version's script -->
+	<div id="cartOverlay" style="display:none;">
+	  <div id="cartItems"></div>
+	  <span id="cartSubtotal"></span><span id="cartDelivery"></span><span id="cartTax"></span><span id="cartTotal"></span>
+	</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="product_data.js"></script>
+<script src="navbar-scroll.js"></script>
+<script src="accordion.js"></script>
+<script src="availabilityService.js"></script>
+<script src="pricing.js"></script>
+<script src="cart.js"></script>
+<script src="delivery-times.js"></script>
+
+<script src="/easy-add.js"></script>
+
+<script>
+document.querySelectorAll(".ea-grid").forEach(grid => EasyAdd.category(grid.dataset.category, grid));
+EasyAdd.useDate(document.getElementById("dateLine"));
+
+function handleBookNowBtn() {
+  // nothing in the cart yet: the booking page; otherwise the cart, which asks for the date if needed
+  if (getCart().length === 0) window.location.href = "/book"; else openCart();
+}
+
+</script>
+<script src="/cart-sheet.js"></script>
+<script src="/cart-v2.js"></script>
+<script src="/site-footer.js"></script>
+</body>
+</html>
