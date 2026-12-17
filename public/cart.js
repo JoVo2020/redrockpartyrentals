@@ -152,7 +152,7 @@ function commitQty(id, value) {
 /* --------------------
    Quantity box: show that the number can be typed
 -------------------- */
-const QTY_HINT_MS = 3000; // how long the gray fill stays after the last tap
+const QTY_HINT_MS = 2000; // how long the gray fill stays after the last tap
 let qtyHintId = null;
 let qtyHintTimer = null;
 let qtyJustFocused = null;
