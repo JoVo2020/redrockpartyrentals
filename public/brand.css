@@ -109,3 +109,10 @@
 .brand-page .dropdown-wrapper { border-color: var(--border); box-shadow: none; }
 .brand-page .cart-item-info { color: #8b0000; } /* the availability note under each item, as on the homepage */
 .brand-page .inventory-item p { color: var(--ink); font-size: 18px; }
+
+/* ---------- Patio heaters, tables and chairs, and games: the owner kept the original strip, full photo and headings ---------- */
+.original-top [class$="-temp-bar"] {
+  background: var(--accent); color: #fff; font-family: 'Lora', serif; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding: .5rem 1rem;
+}
+.brand-page.original-top [class$="-section-head"] { font-family: 'Lora', serif; font-size: 1.6rem; font-weight: 400; line-height: inherit; margin-bottom: .25rem; color: var(--accent); text-wrap: wrap; }
+.original-top [class$="-section-sub"] { font-family: 'Lora', serif; font-size: .95rem; font-weight: 400; color: #666; }

@@ -25,6 +25,13 @@
 	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
 	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
 	<style>
+	.tac-hero { position: relative; width: 100%; line-height: 0; }
+	.tac-hero img { width: 100%; height: auto; display: block; }
+	.tac-hero::after {
+	  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+	  height: 15%; background: linear-gradient(to bottom, transparent, #111);
+	  pointer-events: none;
+	}
 	.tac-temp-bar {
 	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
 	  font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
@@ -74,7 +81,7 @@
 	</style>
   <link rel="stylesheet" href="/brand.css">
 </head>
-<body class="brand-page">
+<body class="brand-page original-top" style="--accent:#a67c00;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<header>
 	  <nav class="navbar" id="navbar" style="position:static;">
@@ -97,11 +104,11 @@
 
 	<div class="tac-temp-bar">🪑 Tables & chairs for weddings, parties & every occasion — book before your dates fill up</div>
 
-	<div class="banner">
-	  <div class="banner-text">
-	    <h1>Tables &amp; Chairs<br><em>For Any Occasion</em></h1>
-	  </div>
-	  <img src="/images/headers/rtgc-plain-1080x1080.webp" alt="Tables and Chairs for Any Occasion" style="object-position:50% 78%;">
+	<div class="tac-hero">
+	  <picture>
+	    <source media="(max-width: 600px)" srcset="/images/headers/tables-and-chairs-1-mobile.webp" />
+	    <img src="/images/headers/tables-and-chairs-1.webp" alt="Tables and Chairs for Any Occasion" />
+	  </picture>
 	</div>
 
 	<div class="tac-section-head" id="tablesSection">Tables & Chairs for Every Occasion</div>

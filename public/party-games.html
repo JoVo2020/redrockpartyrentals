@@ -24,6 +24,13 @@
 	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
 	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
 	<style>
+	.pg-hero { position: relative; width: 100%; line-height: 0; }
+	.pg-hero img { width: 100%; height: auto; display: block; }
+	.pg-hero::after {
+	  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+	  height: 15%; background: linear-gradient(to bottom, transparent, #111);
+	  pointer-events: none;
+	}
 	.pg-temp-bar {
 	  background: #8b0000; color: #fff; font-family: 'DM Sans', sans-serif;
 	  font-size: 0.85rem; text-align: center; padding: 0.5rem 1rem;
@@ -67,7 +74,7 @@
 	</style>
   <link rel="stylesheet" href="/brand.css">
 </head>
-<body class="brand-page">
+<body class="brand-page original-top" style="--accent:#8b0000;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<header>
 	  <nav class="navbar" id="navbar" style="position:static;">
@@ -90,12 +97,11 @@
 
 	<div class="pg-temp-bar">🎉 Giant games for backyard fun — book before your dates fill up</div>
 
-	<div class="banner">
-	  <div class="banner-text">
-	    <h1>Games<br><em>That Bring the Fun!</em></h1>
-	    <p>Giant games for all ages. Easy to set up. Impossible not to enjoy.</p>
-	  </div>
-	  <img src="/images/headers/banner-party-games.webp" alt="Party Games - Games That Bring the Fun" style="object-position:50% 50%;">
+	<div class="pg-hero">
+	  <picture>
+	    <source media="(max-width: 600px)" srcset="/images/headers/party-games-header1-mobile.webp" />
+	    <img src="/images/headers/party-games-header1.webp" alt="Party Games - Games That Bring the Fun" />
+	  </picture>
 	</div>
 
 	<div class="pg-section-head" id="gamesSection">Games That Bring the Fun</div>
