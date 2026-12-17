@@ -149,6 +149,23 @@ function commitQty(id, value) {
 
 
 
+// Tapping a quantity box selects the number in it, so typing replaces it
+// (40, not 140). The click repeats it because some browsers drop the
+// selection when the finger lifts. A second tap places the cursor as usual.
+let qtyJustFocused = null;
+
+document.addEventListener("focusin", (e) => {
+  if (!e.target.matches(".cart-qty-input")) return;
+  qtyJustFocused = e.target;
+  e.target.select();
+});
+
+document.addEventListener("click", (e) => {
+  if (qtyJustFocused && e.target === qtyJustFocused) e.target.select();
+  qtyJustFocused = null;
+});
+
+
 /* --------------------
    Render
 -------------------- */
@@ -195,9 +212,11 @@ function renderCart() {
 			<label style="color:#505050;">Quantity</label>
 			<div class="cart-item-info-footer">
 			  <div class="cart-qty">
-				<button onclick="updateQty('${item.id}', -1)"${disabledAttr}>−</button>
+				<button aria-label="One less" onclick="updateQty('${item.id}', -1)"${disabledAttr}>−</button>
 					<input
 					  type="number"
+					  inputmode="numeric"
+					  aria-label="Quantity"
 					  min="1"
 					  step="1"
 					  value="${item.qty}"
@@ -205,7 +224,7 @@ function renderCart() {
 					  onblur="commitQty('${item.id}', this.value)"
 					  onkeydown="if (event.key === 'Enter') this.blur()"${disabledAttr}
 					/>
-				<button onclick="updateQty('${item.id}', 1)"${disabledAttr}>+</button>
+				<button aria-label="One more" onclick="updateQty('${item.id}', 1)"${disabledAttr}>+</button>
 			  </div>
 
 			  <div class="cart-item-total">
