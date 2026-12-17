@@ -61,6 +61,8 @@
     updateContextBar(n);
   }
 
+  if (window.EasyAdd) EasyAdd.showBarWhen(function () { return currentSlide === TOTAL_SLIDES; });
+
   window.slideGoBack    = function () { goToSlide(currentSlide - 1); };
   window.slideGoToDate  = function () { goToSlide(1); };
 
@@ -69,6 +71,7 @@
     var label = document.getElementById('slStepLabel');
     if (fill)  fill.style.width = ((n / TOTAL_SLIDES) * 100) + '%';
     if (label) label.textContent = n + ' / ' + TOTAL_SLIDES;
+    if (window.EasyAdd) EasyAdd.sync(); // the subtotal bar shows on the last step only
   }
 
   function updateBackBtn(n) {
