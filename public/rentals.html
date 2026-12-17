@@ -10,7 +10,7 @@
 	<script src="/source-tracking.js"></script>
 	<!-- End Google Tag Manager -->
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 	<title>Red Rock Party Rentals</title>
 	
 	<link rel="stylesheet" href="style.css" />
@@ -47,6 +47,7 @@
 	
 	
   <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/easy-add.css">
 </head>
 <body class="brand-page">
 	<!-- Google Tag Manager (noscript) -->
@@ -84,6 +85,7 @@
   <div class="title-band">
     <h1>Rentals</h1>
   </div>
+  <p class="ea-date" id="dateLine" hidden></p>
   
 	<section class="booking-form" style="margin:0 auto 20px auto;max-width:850px;display:none;">
 	  <div class="form-section" style="background-color:#eee;padding:15px;">
@@ -112,9 +114,7 @@
 		  <span class="accordion-icon">+</span>
 		</button>
 		<div class="accordion-content">
-			<div class="rental-items inventory-grid">
-				<div class="rental-items inventory-grid" data-category="Tables And Chairs"></div>
-			</div>
+			<div class="ea-grid" data-category="Tables And Chairs"></div>
 		</div>
 	  </div>
 
@@ -124,9 +124,7 @@
 		  <span class="accordion-icon">+</span>
 		</button>
 		<div class="accordion-content">
-			<div class="rental-items inventory-grid">
-				<div class="rental-items inventory-grid" data-category="Table Covers"></div>
-			</div>
+			<div class="ea-grid" data-category="Table Covers"></div>
 		</div>
 	  </div>
 
@@ -136,9 +134,7 @@
 		  <span class="accordion-icon">+</span>
 		</button>
 		<div class="accordion-content">
-			<div class="rental-items inventory-grid">
-				<div class="rental-items inventory-grid" data-category="Table Runners"></div> 
-			</div>
+			<div class="ea-grid" data-category="Table Runners"></div>
 		</div>
 	  </div>
 
@@ -148,9 +144,7 @@
 		  <span class="accordion-icon">+</span>
 		</button>
 		<div class="accordion-content">
-			<div class="rental-items inventory-grid">
-				<div class="rental-items inventory-grid" data-category="Chair Covers"></div> 
-			</div>
+			<div class="ea-grid" data-category="Chair Covers"></div>
 		</div>
 	  </div>
 
@@ -160,9 +154,7 @@
 		  <span class="accordion-icon">+</span>
 		</button>
 		<div class="accordion-content">
-			<div class="rental-items inventory-grid">	  
-				<div class="rental-items inventory-grid" data-category="Games"></div>
-			</div>	
+			<div class="ea-grid" data-category="Games"></div>	
 		</div>
 	  </div>
 
@@ -172,9 +164,7 @@
 		  <span class="accordion-icon">+</span>
 		</button>
 		<div class="accordion-content">
-			<div class="rental-items inventory-grid">
-				<div class="rental-items inventory-grid" data-category="Marquee Letters"></div>
-			</div>	
+			<div class="ea-grid" data-category="Marquee Letters"></div>	
 		</div>
 	  </div>
 
@@ -184,9 +174,7 @@
 		  <span class="accordion-icon">+</span>
 		</button>
 		<div class="accordion-content">
-			<div class="rental-items inventory-grid">
-				<div class="rental-items inventory-grid" data-category="Other"></div>
-			</div>	
+			<div class="ea-grid" data-category="Other"></div>	
 		</div>
 	  </div>
 
@@ -316,52 +304,11 @@
 <script src="cart-booking.js"></script>
 <script src="checkout.js"></script>
 
+<script src="/easy-add.js"></script>
+
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-
-  const money = (v) => "$" + Number(v).toFixed(2);
-
-  // Get all category containers
-  const grids = document.querySelectorAll(".inventory-grid");
-
-  grids.forEach(grid => {
-    const categoryName = grid.getAttribute("data-category");
-
-    // Filter products by category
-    const items = window.PRODUCT_DATA.filter(p => p["Category"] === categoryName && !p.HideFromListings);
-
-    items.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "item inventory-item";
-
-      card.innerHTML = `
-        <a href="product?id=${item.Product_ID}">
-          <img src="${item.Image}" alt="${item["Item Name"]}" />
-          <p>${item["Item Name"]} - ${money(item["Rental Price"])}</p>
-        </a>
-        <button class="rr-btn-addToCart">Add To Cart</button>
-      `;
-
-      // Add to cart logic
-      card.querySelector("button").onclick = () => {
-        addToCart({
-          id: item.Product_ID,
-          product_id: item.Product_ID,
-          name: item["Item Name"],
-          price: item["Rental Price"],
-          image: item.Image,
-          availableQty: item["Quantity Available"]
-        });
-      };
-
-      grid.appendChild(card);
-    });
-
-  });
-
-});
-
-
+document.querySelectorAll(".ea-grid").forEach(grid => EasyAdd.category(grid.dataset.category, grid));
+EasyAdd.useDate(document.getElementById("dateLine"));
 
 function handleBookNowBtn() {
 

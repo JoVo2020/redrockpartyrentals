@@ -10,7 +10,7 @@
 	<script src="/source-tracking.js"></script>
 	<!-- End Google Tag Manager -->
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 	<title>Party Games | Red Rock Party Rentals</title>
 	<link rel="stylesheet" href="/style.css" />
 	<link rel="stylesheet" href="/cart.css" />
@@ -46,10 +46,6 @@
 	}
 	.pg-divider { border: none; border-top: 1px solid #eee; margin: 1.5rem 2rem 0; }
 	.pg-extras-section { background: #f9f6f0; padding-bottom: 1.5rem; margin-top: 1rem; }
-	.rr-category-grid {
-	  display: flex; flex-wrap: wrap; justify-content: space-evenly;
-	  gap: 18px; padding: 1rem 1.5rem;
-	}
 	.pg-proof {
 	  background: #f9f9f9; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
 	  padding: 1.5rem 2rem; display: flex; gap: 1.5rem;
@@ -73,6 +69,7 @@
 	.pg-final-cta-btn:hover { background: #6e0000; }
 	</style>
   <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/easy-add.css">
 </head>
 <body class="brand-page original-top" style="--accent:#8b0000;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -105,14 +102,14 @@
 	</div>
 
 	<div class="pg-section-head" id="gamesSection">Games That Bring the Fun</div>
-	<div class="pg-section-sub">Add to cart, then pick your event date at checkout.</div>
-	<div class="rr-category-grid" id="gamesGrid"></div>
+	<div class="pg-section-sub" id="dateLine">Add what you need, then pick your date.</div>
+	<div class="ea-grid ea-grid--page" id="gamesGrid"></div>
 
 	<div class="pg-extras-section">
 	  <hr class="pg-divider" />
 	  <div class="pg-section-head">Complete Your Game Day Setup</div>
 	  <div class="pg-section-sub">Tables, chairs, and extras to round out your event.</div>
-	  <div class="rr-category-grid" id="extrasGrid"></div>
+	  <div class="ea-grid ea-grid--page" id="extrasGrid"></div>
 	</div>
 
 	<div class="pg-proof">
@@ -123,8 +120,8 @@
 
 	<div class="pg-final-cta">
 	  <h2>Ready to level up your next event?</h2>
-	  <p id="ctaSubtext"></p>
-	  <button onclick="handleBottomCta()" class="pg-final-cta-btn" id="ctaBtn"></button>
+	  <p>Not sure what you need? See everything we offer.</p>
+	  <button onclick="location.href='/rentals'" class="pg-final-cta-btn">Browse All Rentals</button>
 	</div>
 
 	<!-- CART OVERLAY -->
@@ -179,36 +176,12 @@
 	<script src="/book-now-component.js"></script>
 	<script src="/delivery-times.js"></script>
 	<script src="/cart-booking.js"></script>
+	<script src="/easy-add.js"></script>
 	<script>
-	const money = (v) => "$" + Number(v).toFixed(2);
-	function makeCard(item) {
-	  const card = document.createElement("div");
-	  card.className = "rr-card";
-	  card.innerHTML = `<a href="/product?id=${item.Product_ID}"><img class="rr-card__img" src="${item.Image}" /></a><div class="rr-card__body"><div class="rr-card__name">${item["Item Name"]} - ${money(item["Rental Price"])}</div><button class="rr-btn-addToCart">Add To Cart</button></div>`;
-	  card.querySelector("button").onclick = () => { addToCart({ id: item.Product_ID, product_id: item.Product_ID, name: item["Item Name"], price: item["Rental Price"], image: item.Image, availableQty: item["Quantity Available"] }); updateCtaText(); };
-	  return card;
-	}
-	window.PRODUCT_DATA.filter(p => Array.isArray(p.category_tags) && p.category_tags.includes("party-games")).forEach(item => document.getElementById("gamesGrid").appendChild(makeCard(item)));
-	window.PRODUCT_DATA.filter(p => Array.isArray(p.category_tags) && p.category_tags.includes("party-games-extras")).forEach(item => document.getElementById("extrasGrid").appendChild(makeCard(item)));
-
-	function hasCartItems() { return JSON.parse(localStorage.getItem("cart") || "[]").length > 0; }
-	function handleBottomCta() {
-	  if (hasCartItems()) { goToCheckout(); } else { window.location.href = "/rentals"; }
-	}
-	function updateCtaText() {
-	  const btn = document.getElementById("ctaBtn");
-	  const sub = document.getElementById("ctaSubtext");
-	  if (hasCartItems()) {
-	    btn.textContent = "Checkout →";
-	    sub.textContent = "You've got items in your cart — ready to pick your event date?";
-	  } else {
-	    btn.textContent = "Browse All Rentals";
-	    sub.textContent = "Not sure what you need? See everything we offer.";
-	  }
-	}
-	document.addEventListener("DOMContentLoaded", () => {
-	  updateCtaText();
-	  window.addEventListener("storage", updateCtaText);
+	EasyAdd.eventPage("party-games", {
+	  items: document.getElementById("gamesGrid"),
+	  extras: document.getElementById("extrasGrid"),
+	  dateLine: document.getElementById("dateLine")
 	});
 	</script>
 <script src="/site-footer.js"></script>
