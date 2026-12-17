@@ -138,8 +138,12 @@ function commitQty(id, value) {
     qty = item.availableQty;
   }
 
-  // No-op if unchanged
-  if (item.qty === qty) return;
+  // Nothing to save, but the box may still show what was typed (55 when
+  // the cart is already at the 25 available), so put the real number back
+  if (item.qty === qty) {
+    if (String(value) !== String(qty)) renderCart();
+    return;
+  }
 
   item.qty = qty;
   saveCart(cart);
