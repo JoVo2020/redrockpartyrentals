@@ -28,7 +28,7 @@ window.CartSheet = (function () {
     const m = /^(\d+)(:\d\d)? (AM|PM) – (\d+)(:\d\d)? (AM|PM)$/.exec(text || "");
     if (!m) return text || "";
     const at = (h, min) => h + (min && min !== ":00" ? min : "");
-    return `${at(m[1], m[2])}${m[3] === m[6] ? "" : " " + m[3]} – ${at(m[4], m[5])} ${m[6]}`;
+    return `${at(m[1], m[2])}${m[3]} – ${at(m[4], m[5])}${m[6]}`;
   }
   const money = v => "$" + (Number.isInteger(v) ? v : v.toFixed(2));
 
