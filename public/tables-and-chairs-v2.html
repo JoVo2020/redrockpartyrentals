@@ -10,7 +10,7 @@
 	<script src="/source-tracking.js"></script>
 	<!-- End Google Tag Manager -->
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 	<meta name="robots" content="noindex">
 	<title>Tables & Chairs For Any Occasion | Red Rock Party Rentals</title>
 	<link rel="stylesheet" href="/style.css" />
@@ -61,9 +61,11 @@
 	.v2-price { margin: 3px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.4; }
 	.v2-price.is-note { color: var(--crimson); }
 	.v2-buy { margin-top: auto; }
-	.brand-page .v2-buy .rr-btn-addToCart { width: 100%; height: 44px; margin: 0; padding: 0 6px; cursor: pointer; touch-action: manipulation; }
+	/* The site's earlier button: white, thin light gray outline, dark text */
+	.brand-page .v2-buy .rr-btn-addToCart { width: 100%; height: 44px; margin: 0; padding: 0 6px; border-color: #cfcac6; color: var(--ink); font-size: 16px; font-weight: 400; letter-spacing: 0; text-transform: none; cursor: pointer; touch-action: manipulation; }
+	.brand-page .v2-buy .rr-btn-addToCart:hover { background: #f5f3f1; color: var(--ink); }
 	.brand-page .v2-buy .rr-btn-addToCart:disabled { border-color: var(--border); background: #fff; color: var(--muted); cursor: default; }
-	.v2-buy .cart-qty { width: 100%; height: 44px; margin: 0; border-color: #ddd5ce; background: #fff; }
+	.v2-buy .cart-qty { width: 100%; height: 44px; margin: 0; border-color: #cfcac6; background: #fff; }
 	.v2-buy .cart-qty button { width: 36px; height: 100%; }
 	.v2-buy .cart-qty button::after { inset: 0 -8px 0 -6px; }
 	.v2-more { display: block; min-height: 44px; margin: 26px auto 0; border: 0; border-bottom: 1px solid var(--crimson); background: none; color: var(--crimson); font-size: 15px; font-weight: 500; cursor: pointer; }
@@ -76,13 +78,14 @@
 	.tac-proof-text span { font-size: .85rem; }
 
 	/* Running total */
-	.v2-bar { position: fixed; inset: auto 0 0; z-index: 900; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(26,18,16,.08); padding-bottom: env(safe-area-inset-bottom); }
-	.v2-bar > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 1180px; margin: 0 auto; padding: 10px 20px; }
+	.v2-bar { position: fixed; inset: auto 0 0; z-index: 900; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(26,18,16,.08); }
+	.v2-bar > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 1180px; margin: 0 auto; padding: 16px max(24px, env(safe-area-inset-right)) max(20px, calc(10px + env(safe-area-inset-bottom))) max(24px, env(safe-area-inset-left)); }
 	.v2-bar p { font-size: 14px; line-height: 1.35; color: var(--muted); }
 	.v2-bar strong { display: block; color: var(--ink); font-size: 19px; font-weight: 500; }
 	.v2-bar button { flex: none; height: 48px; padding: 0 24px; border: 0; background: var(--crimson); color: #fff; font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 	.v2-bar button:hover { background: #a01010; }
-	body.has-bar { padding-bottom: 72px; }
+	body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); } /* a phone held sideways */
+	body.has-bar { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
 
 	.v2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
