@@ -11,7 +11,6 @@
 	<!-- End Google Tag Manager -->
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-	<meta name="robots" content="noindex">
 	<title>Red Rock Party Rentals</title>
 	
 	<link rel="stylesheet" href="style.css" />
@@ -49,7 +48,9 @@
 	
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/easy-add.css">
-  <link rel="stylesheet" href="/cart-v3.css">
+<link rel="stylesheet" href="/rentals-list.css">
+<link rel="stylesheet" href="/cart-v2.css">
+<meta name="robots" content="noindex">
 </head>
 <body class="brand-page">
 	<!-- Google Tag Manager (noscript) -->
@@ -106,86 +107,10 @@
 	</div>
 
   
-  <section class="rentals" style="padding:6px;" >
-	  
-	<div class="accordion" id="inventoryAccordion">
+  <nav class="rl-chips rl-tabs" id="rlChips" aria-label="Jump to a group"><div></div></nav>
 
-	  <div class="accordion-item" data-category="tablesandchairs">
-		<button class="accordion-header">
-		  Tables & Chairs
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Tables And Chairs"></div>
-		</div>
-	  </div>
+  <section class="rentals rl" id="rlList">
 
-	  <div class="accordion-item" data-category="tablecovers">
-		<button class="accordion-header">
-		  Table Covers
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Table Covers"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="tablerunners">
-		<button class="accordion-header">
-		  Table Runners
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Table Runners"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="chaircovers">
-		<button class="accordion-header">
-		  Chair Covers
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Chair Covers"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="games">
-		<button class="accordion-header">
-		  Games
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Games"></div>	
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="Marquee Letters">
-		<button class="accordion-header">
-		  Marquee Letters
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Marquee Letters"></div>	
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="addons">
-		<button class="accordion-header">
-		  Party Essentials
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Other"></div>	
-		</div>
-	  </div>
-
-	</div>
-
- 	
-	<div class="cta-button">
-      <button id="RentalPageBookNowBtn" onclick="handleBookNowBtn()">BOOK NOW</button>
-    </div>
 	
   </section>
 
@@ -200,11 +125,13 @@
 
 
 	
-	<!-- cart.js works on these; the cart itself comes from cart-sheet.js and this version's script -->
-	<div id="cartOverlay" style="display:none;">
-	  <div id="cartItems"></div>
-	  <span id="cartSubtotal"></span><span id="cartDelivery"></span><span id="cartTax"></span><span id="cartTotal"></span>
-	</div>
+	<!-- CART OVERLAY -->
+	<!-- cart.js works on these; the cart itself comes from cart-sheet.js and cart-v2.js -->
+<div id="cartOverlay" style="display:none;">
+  <div id="cartItems"></div>
+  <span id="cartSubtotal"></span><span id="cartDelivery"></span><span id="cartTax"></span><span id="cartTotal"></span>
+</div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script src="product_data.js"></script>
@@ -213,22 +140,73 @@
 <script src="availabilityService.js"></script>
 <script src="pricing.js"></script>
 <script src="cart.js"></script>
+<script src="book-now-component.js"></script>
 <script src="delivery-times.js"></script>
+<script src="checkout.js"></script>
 
 <script src="/easy-add.js"></script>
 
 <script>
-document.querySelectorAll(".ea-grid").forEach(grid => EasyAdd.category(grid.dataset.category, grid));
+// The whole list on one page, in groups, each with a photo; the links at the top jump to a group
+(function () {
+  const chair = p => (p.category_tags || []).includes("tac-cat-chairs") || /chair|stool|bench/i.test(p["Item Name"]);
+  // the kinds inside a group, in order; each gets a small heading
+  const LINENS = ["Table Covers", "Table Runners", "Chair Covers"];
+  const EXTRAS = ["Marquee Letters", "Games", "Other"];
+  const NAMES = { Other: "Party Essentials" };
+  const GROUPS = [
+    { id: "tables",  title: "Tables",           has: p => p.Category === "Tables And Chairs" && !chair(p) },
+    { id: "chairs",  title: "Chairs",           has: p => p.Category === "Tables And Chairs" && chair(p) },
+    { id: "linens",  title: "Linens",           kinds: LINENS },
+    { id: "extras",  title: "Extras",           kinds: EXTRAS }
+  ];
+  const list = document.getElementById("rlList"), chips = document.querySelector("#rlChips div"), end = list.firstElementChild;
+  const all = window.PRODUCT_DATA.filter(p => !p.HideFromListings);
+  GROUPS.forEach(g => {
+    const own = all.filter(g.has || (p => g.kinds.includes(p.Category)));
+    if (!own.length) return;
+    const group = document.createElement("div");
+    group.className = "rl-group";
+    group.id = g.id;
+    group.innerHTML = `<div class="rl-band"><img alt="" src="/images/spots/band-${g.id}.webp" width="1200" height="400"><h2></h2></div><div class="rl-rows"></div>`;
+    group.querySelector("h2").textContent = g.title;
+    const kinds = (g.kinds || []).filter(k => own.some(p => p.Category === k));
+    kinds.forEach((k, i) => {
+      const h = document.createElement("h3");
+      h.className = "rl-sub";
+      h.textContent = NAMES[k] || k;
+      const rows = i ? document.createElement("div") : group.lastChild;
+      rows.className = "rl-rows";
+      rows.dataset.kind = k;
+      if (i) group.append(h, rows); else group.insertBefore(h, rows);
+    });
+    const rowsFor = p => (kinds.length && group.querySelector(`.rl-rows[data-kind="${p.Category}"]`)) || group.lastChild;
+    own.forEach(p => rowsFor(p).append(EasyAdd.card({ id: p.Product_ID, name: p["Item Name"], price: p["Rental Price"], image: p.Image, stock: p["Quantity Available"] })));
+    list.insertBefore(group, end);
+    const a = document.createElement("a");
+    a.href = "#" + g.id;
+    a.textContent = g.title;
+    chips.append(a);
+  });
+  // the link of the group on screen is marked, and kept in view in the row of links
+  const links = [...chips.children];
+  const mark = () => {
+    const line = chips.parentNode.getBoundingClientRect().bottom + 24;
+    const now = [...list.querySelectorAll(".rl-group")].filter(g => g.getBoundingClientRect().top <= line).pop();
+    links.forEach(a => {
+      const on = !!now && a.hash === "#" + now.id;
+      a.classList.toggle("is-on", on);
+    });
+  };
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
 EasyAdd.useDate(document.getElementById("dateLine"));
 
-function handleBookNowBtn() {
-  // nothing in the cart yet: the booking page; otherwise the cart, which asks for the date if needed
-  if (getCart().length === 0) window.location.href = "/book"; else openCart();
-}
 
 </script>
-<script src="/cart-sheet.js"></script>
-<script src="/cart-v3.js"></script>
 <script src="/site-footer.js"></script>
+<script src="/cart-sheet.js"></script>
+<script src="/cart-v2.js"></script>
 </body>
 </html>

@@ -10,6 +10,13 @@
 .rl-chips a:hover { background: #ebe3d9; }
 .rl-chips a.is-on { background: var(--ink); color: #fff; }
 
+/* The same links as a bar of tabs that always fits the screen: a line under the group you are in */
+.rl-tabs > div { gap: 0; padding-block: 0; overflow: visible; }
+.rl-tabs a, .rl-tabs a:hover, .rl-tabs a.is-on { flex: 1 1 0; justify-content: center; height: 50px; padding: 0 4px; border-radius: 0; background: none; color: var(--ink); font-size: 15px; font-weight: 400; box-shadow: inset 0 -2px 0 transparent; }
+.rl-tabs a:hover { box-shadow: inset 0 -2px 0 var(--border); }
+.rl-tabs a.is-on { font-weight: 500; box-shadow: inset 0 -2px 0 #c9a96e; }
+@media (min-width: 900px) { .rl-tabs a, .rl-tabs a:hover, .rl-tabs a.is-on { flex: none; padding: 0 28px; font-size: 16px; } }
+
 .rl.rentals { max-width: 1180px; margin: 0 auto; padding: 0 16px 10px; }
 .rl-group { padding-top: 22px; }
 .rl-group + .rl-group { padding-top: 52px; }
