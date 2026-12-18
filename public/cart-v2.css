@@ -75,6 +75,10 @@
 #cart2 .c2-line { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--muted); }
 #cart2 .c2-line.c2-total { margin-top: 4px; font-size: 18px; font-weight: 500; color: var(--ink); }
 #cart2 .c2-foot small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+#cart2 .c2-btns { display: flex; gap: 10px; }
+#cart2 .c2-btns button { flex: 1 1 0; box-sizing: border-box; min-width: 0; height: 50px; padding: 0 12px; font-size: 16px; font-weight: 500; white-space: nowrap; }
+#cart2 .c2-keep { border: 1px solid #cfc6bc; background: #fff; color: var(--ink); }
+#cart2 .c2-keep:hover { background: #f4efe9; }
 #cart2 .c2-go { flex: none; min-width: 150px; height: 50px; padding: 0 22px; border: 0; background: var(--crimson); color: #fff; font-size: 16px; font-weight: 500; }
 #cart2 .c2-go:hover { background: #a01010; }
 #cart2 .c2-go:disabled { background: #cfcac6; color: #fff; cursor: default; }
@@ -88,6 +92,8 @@
   #cart2 .c2-row { grid-template-columns: 48px 1fr auto; gap: 10px; }
   #cart2 .c2-row img { width: 48px; height: 48px; }
   #cart2 .c2-go { min-width: 0; }
+  #cart2 .c2-btns { gap: 8px; }
+  #cart2 .c2-btns button { padding: 0 4px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { #cart2 * { transition: none !important; } }
 

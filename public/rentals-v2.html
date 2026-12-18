@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-N67L88MK');</script>
+	<script src="/source-tracking.js"></script>
+	<!-- End Google Tag Manager -->
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+	<title>Red Rock Party Rentals</title>
+	
+	<link rel="stylesheet" href="style.css" />
+	<link rel="stylesheet" href="accordion.css" />
+	<link rel="stylesheet" href="cart.css" />
+	<link rel="stylesheet" href="book-now-component.css" />
+
+
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+	<!-- datepicker -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+	
+	<!-- font awesome cart icon -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+
+	<link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
+	<link rel="icon" type="image/png" href="/images/other-assets/favicon.png">
+	<link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
+	<link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
+	
+	
+	<style>
+		.checking-availability-message {
+	  padding: 24px;
+	  text-align: center;
+	  font-size: 18px;
+	  color: #555;
+	} 
+	  
+	  </style>	
+	
+	
+	
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/easy-add.css">
+<link rel="stylesheet" href="/rentals-list.css">
+<link rel="stylesheet" href="/cart-v2.css">
+<meta name="robots" content="noindex">
+</head>
+<body class="brand-page">
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK"
+	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+
+
+<header>
+  <nav class="navbar" id="navbar" style="position:static;">
+    <div class="logo">
+		<a href="index.html" >
+			<img src="/images/logo/rrpr-primary.svg" alt="Red Rock Logo" />
+			<span style="Color:rgba(0,0,0,.8);">Red Rock Party Rentals</span>
+		</a>
+    </div>
+	<div style="display:flex;">
+		<button class="cart-toggle-mobile" aria-label="Open cart" onclick="openCart()">
+		  <i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i>
+		</button>
+		<button class="menu-toggle" id="menu-toggle" aria-label="Open Menu" style="color:#ccc;">&#9776;</button>
+	</div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" style="color: rgba(0,0,0,.8);">Home</a></li>
+      <li><a href="rentals.html" style="color: rgba(0,0,0,.8);">Rentals</a></li>
+      <li><a href="book.html" style="color: rgba(0,0,0,.8);">Book</a></li>
+      <li><a href="contact.html" style="color: rgba(0,0,0,.8);">Contact</a></li>
+	  <button class="cart-toggle" aria-label="Open cart" onclick="openCart()">
+		  <i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i>
+	  </button>
+    </ul>
+  </nav>
+</header>
+
+  <div class="title-band">
+    <h1>Rentals</h1>
+  </div>
+  <p class="ea-date" id="dateLine" hidden></p>
+  
+	<section class="booking-form" style="margin:0 auto 20px auto;max-width:850px;display:none;">
+	  <div class="form-section" style="background-color:#eee;padding:15px;">
+		<div class="form-container" style="display:flex;flex-wrap:wrap;gap:1rem;">
+		  <div class="dropdown-wrapper" style="width:100%;max-width:100%;">
+			<div class="dropdown-icon-calendar"></div>
+			<div class="dropdown-divider"></div>
+			<input type="text" id="dateStart" placeholder="Select Event Date">
+		  </div>
+		</div>
+	  </div>
+	</section>
+
+	<div id="inventoryLoadingProductPage" class="checking-availability-message" style="display:none;">
+	  Checking availability…
+	</div>
+
+  
+  <nav class="rl-chips" id="rlChips" aria-label="Jump to a group"><div></div></nav>
+
+  <section class="rentals rl" id="rlList">
+
+	
+  </section>
+
+  <hr class="solid">
+
+  <section class="booking">
+    <h3>Other Ways to Book:</h3>
+    <p>Email us at booking@redrockpartyrentals.com</p>
+    <p>Text us at 702-706-2455</p>
+  </section>
+
+
+
+	
+	<!-- CART OVERLAY -->
+	<!-- cart.js works on these; the cart itself comes from cart-sheet.js and cart-v2.js -->
+<div id="cartOverlay" style="display:none;">
+  <div id="cartItems"></div>
+  <span id="cartSubtotal"></span><span id="cartDelivery"></span><span id="cartTax"></span><span id="cartTotal"></span>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="product_data.js"></script>
+<script src="navbar-scroll.js"></script>
+<script src="accordion.js"></script>
+<script src="availabilityService.js"></script>
+<script src="pricing.js"></script>
+<script src="cart.js"></script>
+<script src="book-now-component.js"></script>
+<script src="delivery-times.js"></script>
+<script src="checkout.js"></script>
+
+<script src="/easy-add.js"></script>
+
+<script>
+// The whole list on one page, in groups, each with a photo; the links at the top jump to a group
+(function () {
+  const chair = p => (p.category_tags || []).includes("tac-cat-chairs") || /chair|stool|bench/i.test(p["Item Name"]);
+  const LINENS = ["Table Covers", "Table Runners", "Chair Covers"];
+  const GROUPS = [
+    { id: "tables",  title: "Tables",           has: p => p.Category === "Tables And Chairs" && !chair(p) },
+    { id: "chairs",  title: "Chairs",           has: p => p.Category === "Tables And Chairs" && chair(p) },
+    { id: "linens",  title: "Linens",           has: p => LINENS.includes(p.Category) },
+    { id: "games",   title: "Games",            has: p => p.Category === "Games" },
+    { id: "letters", title: "Marquee Letters",  has: p => p.Category === "Marquee Letters" },
+    { id: "extras",  title: "Party Essentials", has: p => p.Category === "Other" }
+  ];
+  const list = document.getElementById("rlList"), chips = document.querySelector("#rlChips div"), end = list.firstElementChild;
+  const all = window.PRODUCT_DATA.filter(p => !p.HideFromListings);
+  GROUPS.forEach(g => {
+    const own = all.filter(g.has);
+    if (g.id === "linens") own.sort((a, b) => LINENS.indexOf(a.Category) - LINENS.indexOf(b.Category));
+    if (!own.length) return;
+    const group = document.createElement("div");
+    group.className = "rl-group";
+    group.id = g.id;
+    group.innerHTML = `<div class="rl-band"><img alt="" src="/images/spots/band-${g.id}.webp" width="1200" height="400"><h2></h2></div><div class="rl-rows"></div>`;
+    group.querySelector("h2").textContent = g.title;
+    // Linens: a small heading for each kind
+    const kinds = g.id === "linens" ? LINENS.filter(k => own.some(p => p.Category === k)) : [];
+    kinds.forEach((k, i) => {
+      const h = document.createElement("h3");
+      h.className = "rl-sub";
+      h.textContent = k;
+      const rows = i ? document.createElement("div") : group.lastChild;
+      rows.className = "rl-rows";
+      rows.dataset.kind = k;
+      if (i) group.append(h, rows); else group.insertBefore(h, rows);
+    });
+    const rowsFor = p => (kinds.length && group.querySelector(`.rl-rows[data-kind="${p.Category}"]`)) || group.lastChild;
+    own.forEach(p => rowsFor(p).append(EasyAdd.card({ id: p.Product_ID, name: p["Item Name"], price: p["Rental Price"], image: p.Image, stock: p["Quantity Available"] })));
+    list.insertBefore(group, end);
+    const a = document.createElement("a");
+    a.href = "#" + g.id;
+    a.textContent = g.title;
+    chips.append(a);
+  });
+  // the link of the group on screen is marked, and kept in view in the row of links
+  const links = [...chips.children];
+  const mark = () => {
+    const line = chips.parentNode.getBoundingClientRect().bottom + 24;
+    const now = [...list.querySelectorAll(".rl-group")].filter(g => g.getBoundingClientRect().top <= line).pop();
+    links.forEach(a => {
+      const on = !!now && a.hash === "#" + now.id;
+      if (on && !a.classList.contains("is-on")) chips.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+      a.classList.toggle("is-on", on);
+    });
+  };
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
+EasyAdd.useDate(document.getElementById("dateLine"));
+
+
+</script>
+<script src="/site-footer.js"></script>
+<script src="/cart-sheet.js"></script>
+<script src="/cart-v2.js"></script>
+</body>
+</html>
