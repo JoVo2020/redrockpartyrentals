@@ -150,10 +150,14 @@
 // The whole list on one page, in groups, each with a photo; the links at the top jump to a group
 (function () {
   const chair = p => (p.category_tags || []).includes("tac-cat-chairs") || /chair|stool|bench/i.test(p["Item Name"]);
-  // the kinds inside a group, in order; each gets a small heading
-  const LINENS = ["Table Covers", "Table Runners", "Chair Covers"];
-  const EXTRAS = ["Marquee Letters", "Games", "Other"];
-  const NAMES = { Other: "Party Essentials" };
+  const tagged = (p, t) => (p.category_tags || []).includes(t);
+  // the small headings inside a group, in order, and which one an item goes under
+  const LINENS = ["Rectangular Table Covers", "Round Table Covers", "Cocktail Table Covers", "Table Runners", "Chair Covers"];
+  const EXTRAS = ["Patio Heaters", "Games", "Marquee Letters", "Other Party Essentials"];
+  const kind = p =>
+    p.Category === "Table Covers" ? (tagged(p, "tac-cocktail") ? "Cocktail" : tagged(p, "tac-round") ? "Round" : "Rectangular") + " Table Covers" :
+    p.Category === "Other" ? (tagged(p, "outdoor-heaters") ? "Patio Heaters" : "Other Party Essentials") :
+    p.Category;
   const GROUPS = [
     { id: "tables",  title: "Tables",           has: p => p.Category === "Tables And Chairs" && !chair(p) },
     { id: "chairs",  title: "Chairs",           has: p => p.Category === "Tables And Chairs" && chair(p) },
@@ -163,24 +167,24 @@
   const list = document.getElementById("rlList"), chips = document.querySelector("#rlChips div"), end = list.firstElementChild;
   const all = window.PRODUCT_DATA.filter(p => !p.HideFromListings);
   GROUPS.forEach(g => {
-    const own = all.filter(g.has || (p => g.kinds.includes(p.Category)));
+    const own = all.filter(g.has || (p => g.kinds.includes(kind(p))));
     if (!own.length) return;
     const group = document.createElement("div");
     group.className = "rl-group";
     group.id = g.id;
     group.innerHTML = `<div class="rl-band"><img alt="" src="/images/spots/band-${g.id}.webp" width="1200" height="400"><h2></h2></div><div class="rl-rows"></div>`;
     group.querySelector("h2").textContent = g.title;
-    const kinds = (g.kinds || []).filter(k => own.some(p => p.Category === k));
+    const kinds = (g.kinds || []).filter(k => own.some(p => kind(p) === k));
     kinds.forEach((k, i) => {
       const h = document.createElement("h3");
       h.className = "rl-sub";
-      h.textContent = NAMES[k] || k;
+      h.textContent = k;
       const rows = i ? document.createElement("div") : group.lastChild;
       rows.className = "rl-rows";
       rows.dataset.kind = k;
       if (i) group.append(h, rows); else group.insertBefore(h, rows);
     });
-    const rowsFor = p => (kinds.length && group.querySelector(`.rl-rows[data-kind="${p.Category}"]`)) || group.lastChild;
+    const rowsFor = p => (kinds.length && group.querySelector(`.rl-rows[data-kind="${kind(p)}"]`)) || group.lastChild;
     own.forEach(p => rowsFor(p).append(EasyAdd.card({ id: p.Product_ID, name: p["Item Name"], price: p["Rental Price"], image: p.Image, stock: p["Quantity Available"] })));
     list.insertBefore(group, end);
     const a = document.createElement("a");
