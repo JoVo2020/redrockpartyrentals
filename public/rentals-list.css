@@ -19,7 +19,7 @@
 
 .rl.rentals { max-width: 1180px; margin: 0 auto; padding: 0 16px 10px; }
 .rl-group { padding-top: 22px; }
-.rl-group + .rl-group { padding-top: 52px; }
+.rl-group + .rl-group { padding-top: 52px; scroll-margin-top: calc(var(--rl-top, 0px) + 23px); }
 .rl-group { scroll-margin-top: calc(var(--rl-top, 0px) + 56px); }
 .rl-band { position: relative; height: 140px; margin-bottom: 6px; overflow: hidden; }
 .rl-band img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -58,7 +58,7 @@
   .rl-chips > div { padding-inline: 24px; }
   .rl.rentals { padding-inline: 24px; }
   .rl-group { padding-top: 34px; }
-  .rl-group + .rl-group { padding-top: 72px; }
+  .rl-group + .rl-group { padding-top: 72px; scroll-margin-top: calc(var(--rl-top, 0px) + 3px); }
   .rl-band { height: 190px; margin-bottom: 10px; }
   .rl-rows .ea-item:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
   .rl-band h2 { padding: 12px 22px 6px 0; font-size: 34px; }
