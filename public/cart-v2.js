@@ -34,7 +34,7 @@
 
         <footer class="c2-foot">
           <p id="c2Sum"></p>
-          <button type="button" class="c2-go" id="c2Go"></button>
+          <div class="c2-btns"><button type="button" class="c2-keep" id="c2Keep" hidden>Keep browsing</button><button type="button" class="c2-go" id="c2Go"></button></div>
         </footer>
       </section>
     </div>`);
@@ -96,6 +96,7 @@
   });
 
   $("c2Undo").querySelector("button").onclick = () => rows.putBack();
+  $("c2Keep").onclick = () => sheet.hide();
   $("c2Go").onclick = () => {
     const b = CartSheet.booking();
     if (dates) return view(false);
@@ -154,6 +155,7 @@
     if (removed) $("c2Undo").querySelector("span").textContent = `${removed.name} removed`;
 
     const sum = $("c2Sum"), go = $("c2Go");
+    $("c2Keep").hidden = dates || !b.count; // with items showing: keep browsing, or go on
     if (dates) {
       sum.innerHTML = b.busy ? `<small>${b.busy === "times" ? "Finding our delivery times…" : "Checking what’s available that day…"}</small>` : !long ? `<small>Pick your event date</small>` : "";
       go.textContent = "Done";
