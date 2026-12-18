@@ -60,9 +60,10 @@
 #cart2 .flatpickr-rContainer, #cart2 .flatpickr-days, #cart2 .dayContainer { width: 100%; min-width: 0; max-width: none; }
 #cart2 .flatpickr-day { max-width: none; height: 42px; border-radius: 0; line-height: 42px; }
 #cart2 .flatpickr-day.selected { background: var(--crimson); border-color: var(--crimson); }
-#cart2 .c2-picked { margin-bottom: 4px; }
-#cart2 .c2-times h3 { margin: 20px 0 8px; font: 500 16px/1.3 var(--font-body); color: var(--ink); text-align: left; }
-#cart2 .c2-choices { display: grid; gap: 8px; }
+#cart2 .c2-picked { border-top: 0; }
+#cart2 .c2-picked small { margin: 0 0 2px; }
+#cart2 .c2-picked em { display: block; font-style: normal; font-size: 15px; line-height: 1.5; color: var(--ink); }
+#cart2 .c2-choices { display: grid; gap: 8px; padding: 14px 0 16px; border-bottom: 1px solid var(--border); }
 #cart2 .c2-choices button { display: flex; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 14px; border: 1px solid #cfcac6; background: #fff; color: var(--ink); font-size: 16px; text-align: left; align-items: center; }
 #cart2 .c2-choices button span { color: var(--muted); white-space: nowrap; }
 #cart2 .c2-choices button[aria-pressed="true"] { border-color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson); background: var(--crimson-pale); }
