@@ -1,0 +1,266 @@
+/* ------------------------------------------------------------------
+   theme-g.css: Design G. One look for the whole site.
+
+   Heavy serif headlines (Georgia) with red italics, plain Arial text,
+   deep red buttons with slightly rounded corners, white pages with a
+   sand band here and there, and an espresso footer.
+
+   Loaded last on every page (<html class="g">), so it wins over the
+   older style files. Layout stays in those files; this one sets the
+   lettering, colours, buttons and the homepage.
+------------------------------------------------------------------- */
+html.g {
+  --g-red: #8b0000;
+  --g-red-2: #a01010;
+  --g-ink: #1a1210;
+  --g-muted: #5f5651;
+  --g-line: #ddd2c6;
+  --g-field: #8d827c;
+  --g-sand: #f5ebde;
+  --g-gold: #c9a96e;
+  --g-r: 4px;
+  --g-display: Georgia, "Times New Roman", serif;
+  --g-body: Arial, Helvetica, sans-serif;
+}
+
+/* The older files read these names */
+html.g body {
+  --crimson: var(--g-red);
+  --crimson-light: var(--g-red-2);
+  --crimson-pale: var(--g-sand);
+  --red: var(--g-red);
+  --red-hover: var(--g-red-2);
+  --ink: var(--g-ink);
+  --muted: var(--g-muted);
+  --border: var(--g-line);
+  --warm-white: #fff;
+  --off-white: #fff;
+  --gold: var(--g-gold);
+  --gold-text: #7a5c22;
+  --font-display: var(--g-display);
+  --font-body: var(--g-body);
+  /* checkout.css */
+  --font: var(--g-body);
+  --display: var(--g-display);
+  --display-weight: 700;
+  --mute: var(--g-muted);
+  --soft: #faf5ee;
+  --line: var(--g-line);
+  --field-line: var(--g-field);
+  --r: var(--g-r);
+  --rf: var(--g-r);
+
+  font-family: var(--g-body);
+  color: var(--g-ink);
+  background: #fff;
+}
+html.g :is(button, input, select, textarea) { font-family: var(--g-body); }
+html.g .g-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Headlines: heavy serif, tight ---------- */
+html.g :is(.title-band h1, .info-hero h1, .info-main :is(h2, h3), .category-header, .product-title, .sl-question,
+  .booking :is(h2, h3), [class$="-section-head"], [class$="-final-cta"] h2, .accordion-header,
+  #cart2 .c2-head h2, .site-footer__brand, .v2-head, .v2-section h2, .tac-hero-copy h1, .info-card h2, .faq-item summary, .faq-question) {
+  font-family: var(--g-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.015em !important;
+  color: var(--g-ink);
+  text-shadow: none;
+}
+html.g :is(.title-band h1, .info-hero h1) { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.04; letter-spacing: -.02em !important; }
+html.g :is(h1, h2) em { font-style: italic; color: var(--g-red); }
+html.g .brand-page .category-header { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.08; }
+html.g .brand-page .product-title { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08; }
+html.g .brand-page .sl-question { font-size: 32px; line-height: 1.12; }
+html.g .brand-page [class$="-section-head"] { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; color: var(--g-ink); }
+html.g .brand-page.original-top [class$="-section-head"] { font-size: clamp(28px, 3.2vw, 40px); margin: 44px 16px 6px; color: var(--g-ink); text-wrap: balance; }
+html.g .original-top [class$="-section-sub"], html.g .brand-page [class$="-section-sub"] { font-family: var(--g-body); font-size: 16px; font-weight: 400; color: var(--g-muted); }
+html.g .brand-page [class$="-final-cta"] h2 { font-size: clamp(30px, 3.4vw, 44px); color: #fff; }
+html.g .brand-page .accordion-header { font-size: 24px; }
+html.g .info-eyebrow { display: none; }
+
+/* ---------- Header ---------- */
+html.g .navbar { background: #fff; padding: 14px max(18px, calc((100vw - 1168px) / 2)); font-family: var(--g-body); font-size: 17px; }
+html.g .navbar .logo a { display: flex; align-items: center; gap: 10px; }
+html.g .navbar .logo img { height: 40px; width: auto; }
+html.g .navbar .logo span { font-size: 17px; font-weight: 700; color: var(--g-ink) !important; }
+html.g .nav-links { align-items: center; gap: 32px; }
+html.g .nav-links a { color: var(--g-ink) !important; font-size: 17px; }
+html.g .nav-links a:hover { color: var(--g-red) !important; }
+html.g :is(.cart-toggle, .cart-toggle-mobile, .menu-toggle) { color: var(--g-ink) !important; }
+html.g :is(.cart-toggle, .cart-toggle-mobile):hover { background: none; color: var(--g-red) !important; }
+@media (max-width: 600px) {
+  html.g .navbar, html.g .navbar.scrolled { padding: 10px 18px; font-size: 17px; }
+  html.g .navbar .logo img { height: 36px; }
+  html.g .navbar .logo span { font-size: 16px; }
+  html.g .nav-links { top: 58px; gap: 8px; padding: 18px; }
+  html.g .nav-links a { display: block; padding: 12px 0; font: 700 26px/1.2 var(--g-display); letter-spacing: -.015em; }
+}
+
+/* ---------- Bands ---------- */
+html.g :is(.title-band, .info-hero) { background: var(--g-sand); }
+html.g .info-hero p.info-lead { color: var(--g-muted); }
+html.g .brand-page [class$="-temp-bar"], html.g .original-top [class$="-temp-bar"] {
+  background: var(--g-ink); color: #fff; font-family: var(--g-body); font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: none; padding: 11px 16px;
+}
+html.g .brand-page [class$="-final-cta"] { background: var(--g-sand); }
+html.g .brand-page [class$="-final-cta"] h2 { color: var(--g-ink); }
+html.g .brand-page [class$="-final-cta"] p { color: var(--g-muted); font-weight: 400; font-size: 17px; }
+html.g .brand-page [class$="-proof"] { background: #fff; border-color: var(--g-line); }
+html.g .brand-page [class$="-proof-text"] strong { font-weight: 700; }
+
+/* ---------- Buttons ---------- */
+html.g :is(.sl-next-btn, .bk-cart-bar-btn, .btn-primary, #RentalPageBookNowBtn, [class$="-final-cta-btn"], .ea-bar button, .v2-bar button, #cart2 .c2-go, .g-btn, .info-cta, .contact-btn) {
+  background: var(--g-red); color: #fff; border: 0; border-radius: var(--g-r);
+  font-family: var(--g-body); font-size: 17px; font-weight: 700; letter-spacing: 0; text-transform: none;
+}
+html.g :is(.sl-next-btn, .bk-cart-bar-btn, .btn-primary, #RentalPageBookNowBtn, [class$="-final-cta-btn"], .ea-bar button, .v2-bar button, #cart2 .c2-go, .g-btn):hover { background: var(--g-red-2); opacity: 1; }
+html.g :is(.sl-next-btn, .btn-primary, #RentalPageBookNowBtn, [class$="-final-cta-btn"]) { padding: 16px 28px; }
+html.g :is(.sl-next-btn, #cart2 .c2-go):disabled { background: #cfc6bd; color: #fff; }
+html.g :is(.ea-bar, .v2-bar) button { height: 46px; padding: 0 22px; font-size: 16px; }
+
+/* Add To Cart and the quantity box: thin outline, a little rounding */
+html.g .brand-page .ea-buy .rr-btn-addToCart, html.g .rr-btn-addToCart {
+  border: 1px solid #b9b0aa; border-radius: var(--g-r); background: #fff; color: var(--g-ink);
+  font-family: var(--g-body); font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none;
+}
+html.g .brand-page .ea-buy .rr-btn-addToCart:hover, html.g .rr-btn-addToCart:hover { background: #faf5ee; color: var(--g-ink); }
+html.g .brand-page .ea-buy .rr-btn-addToCart:disabled { border-color: var(--g-line); background: #fff; color: var(--g-muted); font-weight: 400; }
+html.g .cart-qty { border-color: #b9b0aa; border-radius: var(--g-r); overflow: hidden; }
+html.g .ea-more { border: 0; color: var(--g-red); font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+
+/* ---------- Items ---------- */
+html.g .ea-name { font-family: var(--g-body); font-size: 17px; font-weight: 700; color: var(--g-ink); }
+html.g .ea-price { font-size: 15px; color: var(--g-muted); }
+html.g .ea-price.is-note { color: var(--g-red); }
+html.g .ea-date { font-size: 16px; color: var(--g-muted); }
+html.g .ea-bar p { font-size: 16px; color: var(--g-ink); }
+html.g .brand-page .accordion-icon { color: var(--g-red); -webkit-text-fill-color: var(--g-red); }
+html.g .brand-page .accordion-header:hover { color: var(--g-red); -webkit-text-fill-color: var(--g-red); }
+html.g .brand-page .product-wrapper .product-price { font-size: 22px; font-weight: 700; color: var(--g-ink); }
+
+/* ---------- Booking steps ---------- */
+html.g .sl-back-btn, html.g .sl-ctx-edit-btn { font-family: var(--g-body); font-size: 15px; font-weight: 700; color: var(--g-red); }
+html.g .sl-step-label, html.g .sl-ctx-label { font-size: 12px; letter-spacing: .08em; color: var(--g-muted); }
+html.g .sl-ctx-body { font-size: 16px; color: var(--g-ink); }
+html.g .brand-page .sl-subtext { font-size: 16px; font-weight: 400; color: var(--g-muted); }
+html.g .brand-page .time-option-card { border-radius: var(--g-r); border-color: #b9b0aa; }
+html.g .brand-page .time-option-card:has(input:checked) { border-color: var(--g-red); background: #fbf3ea; }
+html.g .brand-page :is(.time-option-card__date, .time-option-card:has(input:checked) .time-option-card__date) { font-weight: 700; }
+html.g .brand-page .dropdown-wrapper { border: 1px solid var(--g-field); border-radius: var(--g-r); }
+html.g .sl-progress-fill { background: var(--g-red); }
+
+/* ---------- The cart ---------- */
+html.g #cart2 .c2-panel { border-radius: 12px 12px 0 0; }
+html.g #cart2 .c2-head h2 { font-size: 26px; }
+html.g #cart2 .c2-when strong, html.g #cart2 .c2-row b { font-weight: 700; }
+html.g #cart2 .c2-link, html.g #cart2 .c2-undo button { font-weight: 700; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+html.g #cart2 .c2-qty { border-color: #b9b0aa; border-radius: var(--g-r); overflow: hidden; }
+html.g #cart2 .c2-choices button { border-radius: var(--g-r); border-color: #b9b0aa; }
+html.g #cart2 .c2-choices button[aria-pressed="true"] { border-color: var(--g-red); box-shadow: inset 0 0 0 1px var(--g-red); background: #fbf3ea; }
+html.g #cart2 .c2-news { border-radius: var(--g-r); }
+html.g #cart2 .c2-go { height: 54px; }
+html.g #cart2 .c2-line.c2-total { font-weight: 700; }
+html.g #cart2 .flatpickr-day { border-radius: var(--g-r); }
+html.g .flatpickr-day.selected, html.g .flatpickr-day.selected:hover { background: var(--g-red); border-color: var(--g-red); }
+@media (min-width: 700px) { html.g #cart2 .c2-panel { border-radius: 12px 12px 0 0; } }
+
+/* ---------- Footer ---------- */
+html.g .site-footer { background: var(--g-ink); color: rgba(255,255,255,.82); font-family: var(--g-body); font-size: 16px; line-height: 1.7; padding: 52px 24px 28px; }
+html.g .site-footer a { color: rgba(255,255,255,.82); }
+html.g .site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+html.g .site-footer__brand { color: #fff !important; font-size: 22px; }
+html.g .site-footer__heading { color: #fff; font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+html.g .site-footer__copy { font-size: 14px; color: rgba(255,255,255,.6); }
+html.g .site-footer__grid, html.g .site-footer__copy { max-width: 1168px; }
+
+/* ---------- Checkout pages ---------- */
+html.g .site-head { border-bottom: 1px solid var(--g-line); }
+
+/* ==================================================================
+   The homepage
+================================================================== */
+html.g .g-home { display: block; }
+html.g .g-home section { margin: 0; }
+html.g .g-home :is(h1, h2, blockquote) { font-family: var(--g-display); font-weight: 700; color: var(--g-ink); text-shadow: none; text-align: left; margin: 0; }
+
+/* You host. We haul. */
+.g-hero { display: grid; grid-template-columns: 1fr 1fr; height: min(620px, calc(100vh - 68px)); min-height: 460px; background: #fff; }
+.g-hero-photo { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 45%; display: block; }
+.g-hero-text { align-self: center; padding: 0 56px 0 max(24px, calc(50vw - 584px)); }
+html.g .g-hero h1 { font-size: clamp(54px, 5.9vw, 76px); line-height: 1.04; letter-spacing: -.02em; }
+.g-hero-text > p { max-width: 25em; margin: 22px 0 28px; font-size: 18px; line-height: 1.5; color: var(--g-ink); }
+.g-date { display: flex; gap: 10px; max-width: 500px; }
+.g-field { flex: 1; display: flex; align-items: center; height: 54px; border: 1px solid var(--g-field); border-radius: var(--g-r); background: #fff; cursor: pointer; }
+.g-field:focus-within { outline: 2px solid var(--g-red); outline-offset: 2px; }
+.g-field input { width: 100%; height: 100%; padding: 0 18px; border: 0; background: none; outline: 0; font-size: 17px; color: var(--g-ink); cursor: pointer; }
+.g-field input::placeholder { color: var(--g-ink); opacity: 1; }
+html.g .g-btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 26px; white-space: nowrap; cursor: pointer; }
+
+/* Four ways in */
+.g-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 52px 24px; max-width: 1216px; margin: 0 auto !important; padding: 72px 24px 20px; }
+.g-photos a { display: block; color: var(--g-ink); text-decoration: none; }
+.g-photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--g-r); margin-bottom: 16px; background: var(--g-sand); }
+html.g .g-photos h2 { font-size: 29px; line-height: 1.1; letter-spacing: -.01em; margin-bottom: 5px; }
+.g-photos a:hover h2 { color: var(--g-red); }
+.g-photos p { font-size: 18px; color: var(--g-ink); }
+.g-all { max-width: 1216px; margin: 0 auto; padding: 36px 24px 84px; }
+.g-all a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--g-red); font-size: 18px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+
+/* What a customer said */
+.g-review { background: var(--g-sand); text-align: center; padding: 72px 24px; }
+.g-stars { display: inline-flex; gap: 4px; color: var(--g-gold); margin-bottom: 18px; }
+html.g .g-review blockquote { max-width: 24em; margin: 0 auto 16px; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; text-align: center; text-wrap: balance; }
+.g-review p { font-size: 17px; color: var(--g-ink); }
+
+@media (max-width: 760px) {
+  .g-hero { display: flex; flex-direction: column-reverse; height: auto; min-height: 0; }
+  .g-hero-photo { height: min(340px, 34vh); height: min(340px, 34svh); }
+  .g-hero-text { padding: 26px 18px 30px; }
+  html.g .g-hero h1 { font-size: clamp(44px, 12.7vw, 50px); }
+  .g-hero-text > p { margin: 14px 0 20px; font-size: 17px; }
+  .g-date { flex-direction: column; max-width: none; }
+  .g-field { flex: none; }
+  .g-photos { grid-template-columns: 1fr; gap: 34px; padding: 30px 18px 10px; }
+  html.g .g-photos h2 { font-size: 25px; }
+  .g-all { padding: 28px 18px 52px; }
+  .g-review { padding: 48px 22px; }
+  html.g .g-review blockquote { font-size: 24px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .g-hero-photo { height: 30svh; }
+  .g-hero-text { padding-top: 18px; }
+  html.g .g-hero h1 { font-size: 42px; }
+  .g-hero-text > p { margin: 10px 0 14px; font-size: 16px; }
+  .g-field, html.g .g-btn { height: 50px; }
+}
+
+/* ---------- Tables and chairs page (its own copy of the item cards) ---------- */
+html.g .v2-name { font-weight: 700; }
+html.g .brand-page .v2-buy .rr-btn-addToCart { border: 1px solid #b9b0aa; font-weight: 700; }
+html.g .brand-page .v2-buy .rr-btn-addToCart:hover { background: #faf5ee; }
+html.g .brand-page .v2-buy .rr-btn-addToCart:disabled { border-color: var(--g-line); font-weight: 400; }
+html.g .v2-buy .cart-qty { border-color: #b9b0aa; }
+html.g .v2-nav a { font-size: 16px; }
+html.g .v2-nav a.is-here { border-bottom-color: var(--g-red); font-weight: 700; }
+html.g .v2-tabs button { font-size: 16px; }
+html.g .v2-tabs button[aria-pressed="true"] { border-bottom: 2px solid var(--g-red); font-weight: 700; }
+html.g .v2-more { border: 0; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+html.g .original-top.brand-page .v2-section > .tac-section-head { font-size: clamp(26px, 3vw, 34px); }
+html.g .v2-bar p { font-size: 16px; color: var(--g-ink); }
+
+/* ---------- Checkout pages: same lettering and buttons ---------- */
+html.g .site-head .brand { font-weight: 700; font-size: 17px; }
+html.g :is(.continue-btn, .back-btn2) { font-weight: 700; min-height: 54px; border-radius: var(--g-r); }
+html.g .back-btn2 { border-color: #b9b0aa; color: var(--g-ink); }
+
+/* ---------- Small fixes ---------- */
+html.g .navbar .logo span { white-space: nowrap; }
+html.g .menu-toggle:hover { background: none; }
+.g-date { flex-wrap: wrap; }
+.g-field { min-width: 200px; }
+@media (max-width: 350px) {
+  html.g .navbar, html.g .navbar.scrolled { padding-inline: 12px; }
+  html.g .navbar .logo span { font-size: 14px; }
+  html.g .navbar .logo img { height: 30px; }
+}
