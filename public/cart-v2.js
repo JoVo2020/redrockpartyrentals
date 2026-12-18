@@ -52,13 +52,12 @@
   const rows = CartSheet.rows($("c2Rows"), item => {
     const el = document.createElement("div");
     el.className = "c2-row";
-    el.innerHTML = `<img alt=""><div><b></b><span></span></div>
+    el.innerHTML = `<img alt=""><div><b></b><span></span><button type="button" class="c2-remove" data-drop>Remove</button></div>
       <div class="c2-qty cart-qty-plain">
         <button type="button" data-less aria-label="One less">−</button>
         <input type="number" inputmode="numeric" min="0" class="cart-qty-input" aria-label="Quantity">
         <button type="button" data-more aria-label="One more">+</button>
-      </div>
-      <button type="button" class="c2-remove" data-drop>Remove</button>`;
+      </div>`;
     el.querySelector("img").src = item.image;
     el.querySelector("b").textContent = item.name;
     return el;
