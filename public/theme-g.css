@@ -188,7 +188,7 @@ html.g .g-home :is(h1, h2, blockquote) { font-family: var(--g-display); font-wei
 .g-hero { display: grid; grid-template-columns: 1fr 1fr; height: min(620px, calc(100vh - 68px)); min-height: 460px; background: #fff; }
 .g-hero-photo { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 45%; display: block; }
 .g-hero-text { align-self: center; padding: 0 56px 0 max(24px, calc(50vw - 584px)); }
-html.g .g-hero h1 { font-size: clamp(54px, 5.9vw, 76px); line-height: 1.04; letter-spacing: -.02em; }
+html.g .g-hero h1 { font-size: clamp(46px, 4.9vw, 64px); line-height: 1.04; letter-spacing: -.02em; }
 .g-hero-text > p { max-width: 25em; margin: 22px 0 28px; font-size: 18px; line-height: 1.5; color: var(--g-ink); }
 .g-date { display: flex; gap: 10px; max-width: 500px; }
 .g-field { flex: 1; display: flex; align-items: center; height: 54px; border: 1px solid var(--g-field); border-radius: var(--g-r); background: #fff; cursor: pointer; }
@@ -217,7 +217,7 @@ html.g .g-review blockquote { max-width: 24em; margin: 0 auto 16px; font-size: 3
   .g-hero { display: flex; flex-direction: column-reverse; height: auto; min-height: 0; }
   .g-hero-photo { height: min(340px, 34vh); height: min(340px, 34svh); }
   .g-hero-text { padding: 26px 18px 30px; }
-  html.g .g-hero h1 { font-size: clamp(44px, 12.7vw, 50px); }
+  html.g .g-hero h1 { font-size: clamp(36px, 10.4vw, 41px); }
   .g-hero-text > p { margin: 14px 0 20px; font-size: 17px; }
   .g-date { flex-direction: column; max-width: none; }
   .g-field { flex: none; }
@@ -230,7 +230,7 @@ html.g .g-review blockquote { max-width: 24em; margin: 0 auto 16px; font-size: 3
 @media (max-width: 760px) and (max-height: 700px) {
   .g-hero-photo { height: 30svh; }
   .g-hero-text { padding-top: 18px; }
-  html.g .g-hero h1 { font-size: 42px; }
+  html.g .g-hero h1 { font-size: 36px; }
   .g-hero-text > p { margin: 10px 0 14px; font-size: 16px; }
   .g-field, html.g .g-btn { height: 50px; }
 }
