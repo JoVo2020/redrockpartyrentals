@@ -174,9 +174,9 @@
     const add = e.target.closest(".ea-item .rr-btn-addToCart, .v2-item .rr-btn-addToCart");
     if (!add || still.matches) return;
     const img = add.closest(".ea-item, .v2-item").querySelector("img");
-    // once the page has added it, so the bar with View Cart is there; without a bar, the cart icon
+    // once the page has added it, so the bar is there: to its "3 items"; without a bar, the cart icon
     requestAnimationFrame(() => {
-      const to = [".ea-bar button", ".v2-bar button", ".cart-toggle-mobile", ".cart-toggle"].map(q => document.querySelector(q)).find(el => el && showing(el));
+      const to = [".ea-bar p", ".v2-bar p", ".cart-toggle-mobile", ".cart-toggle"].map(q => document.querySelector(q)).find(el => el && showing(el));
       if (!to || !img.isConnected) return;
       const a = img.getBoundingClientRect(), z = to.getBoundingClientRect();
       const size = Math.min(a.width, a.height), end = 34;
@@ -186,14 +186,16 @@
       fly.className = "c2-fly";
       fly.style.cssText = `left:${a.left + (a.width - size) / 2}px;top:${a.top + (a.height - size) / 2}px;width:${size}px;height:${size}px;object-fit:${img.classList.contains("is-scene") ? "cover" : "contain"}`;
       document.body.append(fly);
-      const dx = z.left + z.width / 2 - (a.left + a.width / 2), dy = z.top + z.height / 2 - (a.top + a.height / 2);
+      const count = to.tagName === "P"; // lands on the number at the start of the line
+      const dx = (count ? z.left + Math.min(26, z.width / 2) : z.left + z.width / 2) - (a.left + a.width / 2), dy = z.top + z.height / 2 - (a.top + a.height / 2);
       fly.animate([
         { transform: "none", opacity: 1 },
         { transform: `translate(${dx * .5}px, ${dy * .35 - 40}px) scale(.6)`, opacity: 1, offset: .5 },
         { transform: `translate(${dx}px, ${dy}px) scale(${end / size})`, opacity: .85 }
       ], { duration: 650, easing: "cubic-bezier(.4,0,.3,1)" }).onfinish = () => {
         fly.remove();
-        to.animate([{ transform: "none" }, { transform: "scale(1.08)" }, { transform: "none" }], { duration: 320, easing: "ease-out" });
+        to.style.transformOrigin = count ? "13px 50%" : "";
+        to.animate([{ transform: "none" }, { transform: `scale(${count ? 1.12 : 1.08})` }, { transform: "none" }], { duration: 340, easing: "ease-out" });
       };
     });
   }, true);
