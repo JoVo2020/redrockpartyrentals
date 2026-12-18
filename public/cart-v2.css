@@ -90,3 +90,6 @@
   #cart2 .c2-go { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) { #cart2 * { transition: none !important; } }
+
+/* The picture that travels to the cart when an item is added */
+.c2-fly { position: fixed; z-index: 2500; border-radius: 50%; background: #fff; pointer-events: none; box-shadow: 0 8px 24px rgba(26,18,16,.22); }
