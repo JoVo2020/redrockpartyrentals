@@ -181,6 +181,19 @@
     goToSlide(2);
   };
 
+  // The date or times were changed in the cart: show them here too, and go on to the rentals
+  window.stepperOnBookingChanged = function (iso) {
+    currentEventIso = iso;
+    enableDateNextBtn();
+    populateTimeOptions(iso);
+    if (currentSlide !== TOTAL_SLIDES) {
+      jumpToSlide(TOTAL_SLIDES);
+      if (typeof loadInventory === 'function') loadInventory();
+    } else {
+      updateContextBar(currentSlide);
+    }
+  };
+
   window.stepperAutoConfirmDefaults = autoConfirmDefaults;
 
   function autoConfirmDefaults() {

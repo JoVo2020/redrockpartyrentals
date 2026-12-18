@@ -199,6 +199,8 @@ window.EasyAdd = (function () {
     eventPage,
     category,
     useDate,
+    setQty,
+    limit,
     clear() { cards = []; },                          // before drawing a new list
     showBarWhen(test) { barAllowed = test; sync(); }  // e.g. only on the last booking step
   };
