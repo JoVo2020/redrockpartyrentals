@@ -48,6 +48,7 @@
 	
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/easy-add.css">
+<link rel="stylesheet" href="/rentals-list.css">
 <link rel="stylesheet" href="/cart-v2.css">
 </head>
 <body class="brand-page">
@@ -105,83 +106,10 @@
 	</div>
 
   
-  <section class="rentals" style="padding:6px;" >
-	  
-	<div class="accordion" id="inventoryAccordion">
+  <nav class="rl-chips" id="rlChips" aria-label="Jump to a group"><div></div></nav>
 
-	  <div class="accordion-item" data-category="tablesandchairs">
-		<button class="accordion-header">
-		  Tables & Chairs
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Tables And Chairs"></div>
-		</div>
-	  </div>
+  <section class="rentals rl" id="rlList">
 
-	  <div class="accordion-item" data-category="tablecovers">
-		<button class="accordion-header">
-		  Table Covers
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Table Covers"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="tablerunners">
-		<button class="accordion-header">
-		  Table Runners
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Table Runners"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="chaircovers">
-		<button class="accordion-header">
-		  Chair Covers
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Chair Covers"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="games">
-		<button class="accordion-header">
-		  Games
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Games"></div>	
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="Marquee Letters">
-		<button class="accordion-header">
-		  Marquee Letters
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Marquee Letters"></div>	
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="addons">
-		<button class="accordion-header">
-		  Party Essentials
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Other"></div>	
-		</div>
-	  </div>
-
-	</div>
-
- 	
 	<div class="cta-button">
       <button id="RentalPageBookNowBtn" onclick="handleBookNowBtn()">BOOK NOW</button>
     </div>
@@ -221,7 +149,50 @@
 <script src="/easy-add.js"></script>
 
 <script>
-document.querySelectorAll(".ea-grid").forEach(grid => EasyAdd.category(grid.dataset.category, grid));
+// The whole list on one page, in groups, each with a photo; the links at the top jump to a group
+(function () {
+  const chair = p => (p.category_tags || []).includes("tac-cat-chairs") || /chair|stool|bench/i.test(p["Item Name"]);
+  const LINENS = ["Table Covers", "Table Runners", "Chair Covers"];
+  const GROUPS = [
+    { id: "tables",  title: "Tables",           has: p => p.Category === "Tables And Chairs" && !chair(p) },
+    { id: "chairs",  title: "Chairs",           has: p => p.Category === "Tables And Chairs" && chair(p) },
+    { id: "linens",  title: "Linens",           has: p => LINENS.includes(p.Category) },
+    { id: "games",   title: "Games",            has: p => p.Category === "Games" },
+    { id: "letters", title: "Marquee Letters",  has: p => p.Category === "Marquee Letters" },
+    { id: "extras",  title: "Party Essentials", has: p => p.Category === "Other" }
+  ];
+  const list = document.getElementById("rlList"), chips = document.querySelector("#rlChips div"), end = list.firstElementChild;
+  const all = window.PRODUCT_DATA.filter(p => !p.HideFromListings);
+  GROUPS.forEach(g => {
+    const own = all.filter(g.has);
+    if (g.id === "linens") own.sort((a, b) => LINENS.indexOf(a.Category) - LINENS.indexOf(b.Category));
+    if (!own.length) return;
+    const group = document.createElement("div");
+    group.className = "rl-group";
+    group.id = g.id;
+    group.innerHTML = `<div class="rl-band"><img alt="" src="/images/spots/band-${g.id}.webp" width="1200" height="400"><h2></h2></div><div class="rl-rows"></div>`;
+    group.querySelector("h2").textContent = g.title;
+    own.forEach(p => group.lastChild.append(EasyAdd.card({ id: p.Product_ID, name: p["Item Name"], price: p["Rental Price"], image: p.Image, stock: p["Quantity Available"] })));
+    list.insertBefore(group, end);
+    const a = document.createElement("a");
+    a.href = "#" + g.id;
+    a.textContent = g.title;
+    chips.append(a);
+  });
+  // the link of the group on screen is marked, and kept in view in the row of links
+  const links = [...chips.children];
+  const mark = () => {
+    const line = chips.parentNode.getBoundingClientRect().bottom + 24;
+    const now = [...list.querySelectorAll(".rl-group")].filter(g => g.getBoundingClientRect().top <= line).pop();
+    links.forEach(a => {
+      const on = !!now && a.hash === "#" + now.id;
+      if (on && !a.classList.contains("is-on")) chips.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+      a.classList.toggle("is-on", on);
+    });
+  };
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
 EasyAdd.useDate(document.getElementById("dateLine"));
 
 function handleBookNowBtn() {
