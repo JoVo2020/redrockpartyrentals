@@ -43,9 +43,12 @@
 #cart2 .c2-qty input { width: 40px; height: 100%; padding: 0; border: 0; border-radius: 0; background: #fff; color: var(--ink); font: 400 17px var(--font-body); text-align: center; outline: none; appearance: textfield; -moz-appearance: textfield; transition: background-color .5s ease; }
 #cart2 .c2-qty input.is-hinting, #cart2 .c2-qty input:focus { background: #efedeb; }
 #cart2 .c2-qty input::-webkit-inner-spin-button { display: none; }
-#cart2 .c2-remove { display: none; height: 44px; padding: 0 4px; border: 0; background: none; color: var(--crimson); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+/* Quiet, under the price; the tap area is larger than the word */
+#cart2 .c2-remove { position: relative; display: block; margin-top: 4px; padding: 2px 0; border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; text-decoration-color: #cfcac6; text-underline-offset: 3px; }
+#cart2 .c2-remove::after { content: ""; position: absolute; inset: -8px -12px; }
+#cart2 .c2-remove:hover { background: none; color: var(--ink); }
 #cart2 .c2-row.is-gone .c2-qty { display: none; }
-#cart2 .c2-row.is-gone .c2-remove { display: block; }
+#cart2 .c2-row.is-gone .c2-remove { color: var(--crimson); font-size: 15px; text-decoration-color: currentColor; }
 
 #cart2 .c2-undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 0; color: var(--muted); font-size: 15px; }
 #cart2 .c2-undo button { min-height: 44px; border: 0; background: none; color: var(--crimson); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
