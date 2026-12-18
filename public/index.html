@@ -680,6 +680,21 @@
       .site-footer { padding: 0 24px 24px; }
     }
 
+    /* ─── PHONES: the date box and its button are on the first screen ─── */
+    @media (max-width: 600px) {
+      .hero { display: flex; flex-direction: column; min-height: 0; }
+      /* the photo takes what the first screen has left: taller phones see more of it */
+      .hero-right { height: 150px; height: clamp(104px, calc(100svh - 478px), 320px); flex: none; }
+      .hero-left { padding: 20px 24px 44px; }
+      .hero-eyebrow { margin-bottom: 10px; }
+      .hero-h1 { font-size: 40px; margin-bottom: 18px; }
+      .booking-card { padding: 0; border: 0; background: none; box-shadow: none; }
+      .booking-card-label { display: none; }
+      .form-row { gap: 10px; }
+      .btn-book { margin-top: 0; padding: 17px; }
+      .hero-sub { order: 5; margin: 26px 0 0; max-width: none; }
+    }
+
     /* Flatpickr overrides */
     .flatpickr-input {
       border: none !important;
