@@ -199,6 +199,33 @@
     });
   };
   addEventListener("scroll", mark, { passive: true });
+
+  // A tab glides to its group's photo, just under the bar. A long way is skipped: the page lands
+  // close by first, so only the last stretch moves. People who ask for less motion get no glide.
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const NEAR = 420, GLIDE = 420;
+  let run = 0;
+  const stop = () => { run = 0; };
+  ["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, stop, { passive: true }));
+  chips.addEventListener("click", e => {
+    const a = e.target.closest("a"), group = a && document.getElementById(a.hash.slice(1));
+    if (!group) return;
+    e.preventDefault();
+    const to = Math.max(0, Math.min(Math.round(group.querySelector(".rl-band").getBoundingClientRect().top + scrollY - chips.parentNode.offsetHeight - 14), document.documentElement.scrollHeight - innerHeight));
+    const put = y => scrollTo({ top: y, behavior: "instant" });
+    history.replaceState(history.state, "", a.hash);
+    if (still.matches) return put(to);
+    let from = scrollY;
+    if (Math.abs(to - from) > NEAR) put(from = to - Math.sign(to - from) * NEAR);
+    const mine = run = performance.now();
+    const step = now => {
+      if (run !== mine) return;
+      const t = Math.min(1, (now - mine) / GLIDE);
+      put(from + (to - from) * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(step); else run = 0;
+    };
+    requestAnimationFrame(step);
+  });
   mark();
 })();
 EasyAdd.useDate(document.getElementById("dateLine"));
