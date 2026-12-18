@@ -1,0 +1,41 @@
+/* ------------------------------------------------------------------
+   d-checkout.css: Design D on the checkout pages and the thank-you page.
+   Loaded after checkout.css. Same pages and steps; the look of the rest of the site.
+------------------------------------------------------------------- */
+:root {
+  --font: 'DM Sans', system-ui, sans-serif;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --display-weight: 300;
+  --ink: #1a1210; --mute: #6b6460; --soft: #f6efe6; --line: #e8e0da;
+  --field-line: #d9d0c7; --r: 28px; --rf: 16px; --foot: #1a1210;
+}
+body { font: 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--act); outline-offset: 3px; }
+
+.site-head .wrap { min-height: 64px; }
+.brand { gap: 10px; font: 500 21px/1 var(--display); }
+.brand img { width: 34px; height: 34px; }
+.head-tools > * { font-weight: 400; font-size: 15px; }
+
+.checkout-title { margin-top: 26px; font: 300 clamp(52px, 9vw, 76px)/.98 var(--display); letter-spacing: -.01em; }
+.checkout-header { margin: 34px 0 16px; font: 400 30px/1.15 var(--display); }
+.form-group label { margin-bottom: 6px; font-weight: 500; font-size: 14px; color: var(--mute); }
+.form-group input, .form-group textarea { border-width: 1px; font-size: 16px; padding-inline: 18px; transition: border-color .2s; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--ink); outline: none; }
+.continue-btn, .back-btn2 { min-height: 56px; border-width: 1px; font-weight: 500; font-size: 16px; transition: background-color .2s; }
+.back-btn2 { border-color: var(--field-line); color: var(--ink); }
+.back-btn2:hover { border-color: var(--ink); }
+.button-row { margin-top: 26px; }
+
+.accordion { border-bottom: 1px solid var(--line); }
+.accordion-header { min-height: 64px; font: 400 26px/1.2 var(--display); color: var(--ink); }
+.accordion-icon { font: 300 24px/1 var(--font); color: var(--mute); }
+.checkout-container .summary, body > .summary { margin-top: 30px; padding: 22px 24px; border: 0; border-radius: 22px; background: var(--soft); }
+.summary-line { color: var(--mute); font-size: 15px; }
+.summary-line.total { margin-top: 10px; padding-top: 14px; color: var(--ink); font-size: 20px; font-weight: 500; }
+.pay-terms { font-size: 14px; color: var(--mute); }
+.pay-terms a { font-weight: 500; color: var(--ink); }
+
+.site-footer { font-size: 14px; }
+.site-footer--slim { padding: 26px 16px; }
+.review-part h2 { font: 400 28px/1.15 var(--display); }

@@ -19,7 +19,7 @@
 	<link rel="stylesheet" href="book-now-component.css" />
 
 
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
 	<!-- datepicker -->
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -48,38 +48,31 @@
 	
   <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/easy-add.css">
-<link rel="stylesheet" href="/cart-v2.css">
+<link rel="stylesheet" href="/cart-v3.css">
+<link rel="stylesheet" href="/d.css">
 </head>
-<body class="brand-page">
+<body class="brand-page d">
 	<!-- Google Tag Manager (noscript) -->
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK"
 	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<!-- End Google Tag Manager (noscript) -->
 
 
-<header>
-  <nav class="navbar" id="navbar" style="position:static;">
-    <div class="logo">
-		<a href="index.html" >
-			<img src="/images/logo/rrpr-primary.svg" alt="Red Rock Logo" />
-			<span style="Color:rgba(0,0,0,.8);">Red Rock Party Rentals</span>
-		</a>
-    </div>
-	<div style="display:flex;">
-		<button class="cart-toggle-mobile" aria-label="Open cart" onclick="openCart()">
-		  <i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i>
-		</button>
-		<button class="menu-toggle" id="menu-toggle" aria-label="Open Menu" style="color:#ccc;">&#9776;</button>
-	</div>
+<header class="d-head">
+  <nav class="navbar" id="navbar">
+    <a class="d-logo" href="/" aria-label="Red Rock Party Rentals, home">
+      <img src="/images/logo/rrpr-primary.svg" alt="" width="34" height="34">
+      <span>Red Rock <i>Party Rentals</i></span>
+    </a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="index.html" style="color: rgba(0,0,0,.8);">Home</a></li>
-      <li><a href="rentals.html" style="color: rgba(0,0,0,.8);">Rentals</a></li>
-      <li><a href="book.html" style="color: rgba(0,0,0,.8);">Book</a></li>
-      <li><a href="contact.html" style="color: rgba(0,0,0,.8);">Contact</a></li>
-	  <button class="cart-toggle" aria-label="Open cart" onclick="openCart()">
-		  <i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i>
-	  </button>
+      <li><a href="/rentals">Rentals</a></li>
+      <li><a href="/tables-and-chairs-for-any-occasion">Tables &amp; chairs</a></li>
+      <li><a href="/party-games">Games</a></li>
+      <li><a href="/outdoor-heaters">Heaters</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li class="d-menu-foot"><a href="sms:+17027062455">Text 702-706-2455</a><a href="mailto:booking@redrockpartyrentals.com">booking@redrockpartyrentals.com</a></li>
     </ul>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </nav>
 </header>
 
@@ -87,118 +80,43 @@
     <h1>Rentals</h1>
   </div>
   <p class="ea-date" id="dateLine" hidden></p>
-  
-	<section class="booking-form" style="margin:0 auto 20px auto;max-width:850px;display:none;">
-	  <div class="form-section" style="background-color:#eee;padding:15px;">
-		<div class="form-container" style="display:flex;flex-wrap:wrap;gap:1rem;">
-		  <div class="dropdown-wrapper" style="width:100%;max-width:100%;">
-			<div class="dropdown-icon-calendar"></div>
-			<div class="dropdown-divider"></div>
-			<input type="text" id="dateStart" placeholder="Select Event Date">
-		  </div>
-		</div>
-	  </div>
-	</section>
 
-	<div id="inventoryLoadingProductPage" class="checking-availability-message" style="display:none;">
-	  Checking availability…
-	</div>
+  <nav class="r-nav" id="rNav" aria-label="Groups"><div><a href="#tables-chairs">Tables &amp; chairs</a><a href="#table-covers">Table covers</a><a href="#table-runners">Table runners</a><a href="#chair-covers">Chair covers</a><a href="#games">Games</a><a href="#marquee-letters">Marquee letters</a><a href="#party-essentials">Party essentials</a></div></nav>
 
-  
-  <section class="rentals" style="padding:6px;" >
-	  
-	<div class="accordion" id="inventoryAccordion">
-
-	  <div class="accordion-item" data-category="tablesandchairs">
-		<button class="accordion-header">
-		  Tables & Chairs
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Tables And Chairs"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="tablecovers">
-		<button class="accordion-header">
-		  Table Covers
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Table Covers"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="tablerunners">
-		<button class="accordion-header">
-		  Table Runners
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Table Runners"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="chaircovers">
-		<button class="accordion-header">
-		  Chair Covers
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Chair Covers"></div>
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="games">
-		<button class="accordion-header">
-		  Games
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Games"></div>	
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="Marquee Letters">
-		<button class="accordion-header">
-		  Marquee Letters
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Marquee Letters"></div>	
-		</div>
-	  </div>
-
-	  <div class="accordion-item" data-category="addons">
-		<button class="accordion-header">
-		  Party Essentials
-		  <span class="accordion-icon">+</span>
-		</button>
-		<div class="accordion-content">
-			<div class="ea-grid" data-category="Other"></div>	
-		</div>
-	  </div>
-
-	</div>
-
- 	
-	<div class="cta-button">
-      <button id="RentalPageBookNowBtn" onclick="handleBookNowBtn()">BOOK NOW</button>
-    </div>
-	
+  <section class="r-group" id="tables-chairs">
+    <h2>Tables &amp; chairs</h2>
+    <div class="ea-grid" data-category="Tables And Chairs"></div>
+  </section>
+  <section class="r-group" id="table-covers">
+    <h2>Table covers</h2>
+    <div class="ea-grid" data-category="Table Covers"></div>
+  </section>
+  <section class="r-group" id="table-runners">
+    <h2>Table runners</h2>
+    <div class="ea-grid" data-category="Table Runners"></div>
+  </section>
+  <section class="r-group" id="chair-covers">
+    <h2>Chair covers</h2>
+    <div class="ea-grid" data-category="Chair Covers"></div>
+  </section>
+  <section class="r-group" id="games">
+    <h2>Games</h2>
+    <div class="ea-grid" data-category="Games"></div>
+  </section>
+  <section class="r-group" id="marquee-letters">
+    <h2>Marquee letters</h2>
+    <div class="ea-grid" data-category="Marquee Letters"></div>
+  </section>
+  <section class="r-group" id="party-essentials">
+    <h2>Party essentials</h2>
+    <div class="ea-grid" data-category="Other"></div>
   </section>
 
-  <hr class="solid">
+  <div class="r-help"><div>
+    <p>Don&rsquo;t see what you need? Ask us.</p>
+    <span><a class="d-btn d-btn--quiet" href="sms:+17027062455">Text 702-706-2455</a><a class="d-btn d-btn--quiet" href="mailto:booking@redrockpartyrentals.com">Email us</a></span>
+  </div></div>
 
-  <section class="booking">
-    <h3>Other Ways to Book:</h3>
-    <p>Email us at booking@redrockpartyrentals.com</p>
-    <p>Text us at 702-706-2455</p>
-  </section>
-
-
-
-	
 	<!-- CART OVERLAY -->
 	<!-- cart.js works on these; the cart itself comes from cart-sheet.js and cart-v2.js -->
 <div id="cartOverlay" style="display:none;">
@@ -224,14 +142,29 @@
 document.querySelectorAll(".ea-grid").forEach(grid => EasyAdd.category(grid.dataset.category, grid));
 EasyAdd.useDate(document.getElementById("dateLine"));
 
-function handleBookNowBtn() {
-  // nothing in the cart yet: the booking page; otherwise the cart, which asks for the date if needed
-  if (getCart().length === 0) window.location.href = "/book"; else openCart();
-}
-
+// The jump links show where you are
+(function () {
+  const nav = document.getElementById("rNav"), links = [...nav.querySelectorAll("a")];
+  const groups = links.map(a => document.getElementById(a.hash.slice(1)));
+  let here = null;
+  function mark() {
+    const line = nav.getBoundingClientRect().bottom + 40;
+    let now = groups[0];
+    groups.forEach(g => { if (g.getBoundingClientRect().top <= line) now = g; });
+    if (now === here) return;
+    here = now;
+    links.forEach((a, i) => {
+      a.classList.toggle("is-here", groups[i] === now);
+      if (groups[i] === now) a.parentNode.scrollTo({ left: a.offsetLeft - 24, behavior: "smooth" });
+    });
+  }
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+})();
 </script>
 <script src="/site-footer.js"></script>
 <script src="/cart-sheet.js"></script>
-<script src="/cart-v2.js"></script>
+<script src="/cart-v3.js"></script>
+<script src="/d.js"></script>
 </body>
 </html>

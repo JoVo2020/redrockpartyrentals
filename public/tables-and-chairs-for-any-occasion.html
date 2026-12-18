@@ -95,38 +95,40 @@
 	  .tac-proof-item { width: 100%; max-width: 320px; }
 	}
 	</style>
-<link rel="stylesheet" href="/cart-v2.css">
+<link rel="stylesheet" href="/cart-v3.css">
+<link rel="stylesheet" href="/d.css">
 </head>
-<body class="brand-page original-top" style="--accent:#a67c00;">
+<body class="brand-page d" style="--accent:#a67c00;">
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N67L88MK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-	<header>
-	  <nav class="navbar" id="navbar" style="position:static;">
-		<div class="logo">
-		  <a href="index.html"><img src="/images/logo/rrpr-primary.svg" alt="Red Rock Logo" /><span style="color:rgba(0,0,0,.8);">Red Rock Party Rentals</span></a>
-		</div>
-		<div style="display:flex;">
-		  <button class="cart-toggle-mobile" aria-label="Open cart" onclick="openCart()"><i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i></button>
-		  <button class="menu-toggle" id="menu-toggle" aria-label="Open Menu" style="color:#ccc;">&#9776;</button>
-		</div>
-		<ul class="nav-links" id="nav-links">
-		  <li><a href="index.html" style="color:rgba(0,0,0,.8);">Home</a></li>
-		  <li><a href="rentals.html" style="color:rgba(0,0,0,.8);">Rentals</a></li>
-		  <li><a href="book.html" style="color:rgba(0,0,0,.8);">Book</a></li>
-		  <li><a href="contact.html" style="color:rgba(0,0,0,.8);">Contact</a></li>
-		  <button class="cart-toggle" aria-label="Open cart" onclick="openCart()"><i class="fa-solid fa-cart-shopping" style="line-height:1.6;"></i></button>
-		</ul>
-	  </nav>
-	</header>
+	<header class="d-head">
+  <nav class="navbar" id="navbar">
+    <a class="d-logo" href="/" aria-label="Red Rock Party Rentals, home">
+      <img src="/images/logo/rrpr-primary.svg" alt="" width="34" height="34">
+      <span>Red Rock <i>Party Rentals</i></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/rentals">Rentals</a></li>
+      <li><a href="/tables-and-chairs-for-any-occasion">Tables &amp; chairs</a></li>
+      <li><a href="/party-games">Games</a></li>
+      <li><a href="/outdoor-heaters">Heaters</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li class="d-menu-foot"><a href="sms:+17027062455">Text 702-706-2455</a><a href="mailto:booking@redrockpartyrentals.com">booking@redrockpartyrentals.com</a></li>
+    </ul>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+</header>
 
 	<div class="tac-temp-bar">🪑 Tables & chairs for weddings, parties & every occasion — book before your dates fill up</div>
 
-	<img class="v2-hero" src="/images/headers/tables-and-chairs-1.webp" alt="Tables and chairs for any occasion" width="1600" height="848" />
-
 	<main>
-	<div class="v2-intro">
-	  <h1 class="tac-section-head">Tables &amp; Chairs for Every Occasion</h1>
-	  <div class="tac-section-sub" id="v2Date">Add what you need, then pick your date.</div>
-	</div>
+	<section class="e-hero">
+	  <div class="e-ask">
+	    <p class="d-eyebrow">Tables, chairs and linens</p>
+	    <h1 class="d-title">Tables &amp; chairs<br><em>for every occasion.</em></h1>
+	    <div class="tac-section-sub" id="v2Date">Add what you need, then pick your date.</div>
+	  </div>
+	  <div class="e-photo"><img src="/images/headers/rtgc-plain-1080x1080.webp" alt="Round tables set with white linens and white chairs on a lawn"></div>
+	</section>
 
 	<nav class="v2-nav" aria-label="On this page">
 	  <a href="#tables">Tables</a><a href="#chairs">Chairs</a><a href="#linens">Linens</a><a href="#extras">Extras</a>
@@ -367,6 +369,7 @@
 	</script>
 <script src="/site-footer.js"></script>
 <script src="/cart-sheet.js"></script>
-<script src="/cart-v2.js"></script>
+<script src="/cart-v3.js"></script>
+<script src="/d.js"></script>
 </body>
 </html>
