@@ -78,7 +78,7 @@ body.d .info-hero p.info-lead { max-width: 620px; margin: 18px 0 0; color: var(-
 body.d .breadcrumb { max-width: calc(var(--wrap) + 48px); margin: 18px auto 0 !important; padding: 0 24px !important; color: var(--muted); font-size: 13px; }
 body.d .breadcrumb a { color: var(--muted); }
 body.d .breadcrumb a:hover { color: var(--crimson); }
-body.d .category-header { max-width: calc(var(--wrap) + 48px); margin: 0 auto; padding: 22px 24px 0; }
+body.d div.category-header { max-width: calc(var(--wrap) + 48px); margin: 0 auto; padding: 22px 24px 0; }
 
 /* ---------- "Available on Saturday": the date, always one tap away ---------- */
 body.d .ea-date, body.d .d-when { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: calc(100% - 48px); min-height: 44px; margin: 18px auto 0 max(24px, calc((100% - var(--wrap)) / 2)); padding: 6px 18px 6px 14px; border: 1px solid var(--line); border-radius: 22px; background: #fff; color: var(--ink); font-size: 15px; line-height: 1.3; text-align: left; cursor: pointer; }
@@ -394,3 +394,8 @@ body.d .flatpickr-day.selected { background: var(--crimson); border-color: var(-
   body.d *, body.d *::before, body.d *::after { animation: none !important; transition: none !important; }
 }
 .h-note.is-problem { color: var(--crimson); }
+body.d .info-main a { overflow-wrap: anywhere; } /* long web addresses in the policies */
+body.d #otherWaysSection { max-width: calc(var(--wrap) + 48px) !important; padding: 10px 24px 60px !important; }
+body.d #otherWaysSection a { font-size: 16px !important; overflow-wrap: anywhere; color: var(--crimson) !important; }
+body.d #otherWaysSection p:first-child { font: 400 28px/1.2 var(--font-display) !important; color: var(--ink) !important; }
+body.d #otherWaysSection p { font-size: 16px !important; }
