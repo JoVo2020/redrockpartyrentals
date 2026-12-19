@@ -376,7 +376,17 @@ window.CartSheet = (function () {
     onChange(f) { listeners.push(f); },
     start() {
       const b = booking();
-      if (b.date) loadTimes(b.date).then(changed); // so the choices are there when the sheet opens
+      // so the choices are there when the sheet opens
+      const mine = turn;
+      if (b.date) loadTimes(b.date).then(ok => {
+        // A date saved without times (picked on the booking page, then left): take our usual times,
+        // as picking the date here would. The booking page asks for the times itself.
+        const now = booking();
+        const usual = list => list.find(c => c.usual) || list[0];
+        if (ok && mine === turn && now.date === b.date && !(now.dropoff && now.pickup) && typeof window.stepperOnDateSelected !== "function" && choices.dropoff.length && choices.pickup.length)
+          return chooseTimes(usual(choices.dropoff), usual(choices.pickup));
+        changed();
+      });
       changed();
     },
     show: { day, hours, money, fromIso, toIso }
