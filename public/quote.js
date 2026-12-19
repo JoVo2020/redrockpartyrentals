@@ -75,7 +75,11 @@
       button.classList.add('is-busy'); button.replaceChildren(el('span', { class: 'pay-spinner' }), 'Opening secure payment…');
       let answer;
       try { answer = await ask({ action: 'pay', all, terms: true }); } catch { answer = { ok: false, reason: 'unavailable' }; }
-      if (answer.ok && /^https:\/\/checkout\.stripe\.com\//.test(answer.url)) { window.location.assign(answer.url); return; }
+      if (answer.ok && /^https:\/\/checkout\.stripe\.com\//.test(answer.url)) {
+        // Remembered for the way back: wait until this payment has arrived too.
+        try { sessionStorage.setItem(`paid-${token}`, JSON.stringify({ paid: order.paid_cents, kind: order.kind })); } catch { /* private mode */ }
+        window.location.assign(answer.url); return;
+      }
       const why = answer.reason || 'unavailable';
       buttons.forEach((b) => { b.disabled = false; }); button.classList.remove('is-busy'); button.textContent = label;
       if (why !== 'unavailable' && why !== 'busy') { await load(); if (why === 'changed') say(WHY.changed); return; } // show how it is now
@@ -156,7 +160,7 @@
       try { before = JSON.parse(sessionStorage.getItem(`paid-${token}`) || '{}'); } catch { /* private mode */ }
       for (let i = 0; i < 12; i++) {
         const answer = await ask({ action: 'view' }).catch(() => null);
-        if (answer && answer.ok && answer.order.paid_cents > (before.paid || 0)) { order = answer.order; booked = before.kind === 'quote'; show(); title.focus(); return; }
+        if (answer && answer.ok && answer.order.paid_cents > (before.paid || 0)) { order = answer.order; booked = before.kind === 'quote'; show(); window.history.replaceState(null, '', window.location.pathname + window.location.hash); title.focus(); return; }
         await new Promise((r) => setTimeout(r, 1500));
       }
       title.textContent = 'Thank you!'; say('Your payment is still being processed. You don’t need to pay again. Reload this page in a few minutes, or call us if anything looks wrong.');
@@ -167,5 +171,4 @@
 
   // Coming back with the browser's Back button: buttons must work again, and the amounts be up to date.
   window.addEventListener('pageshow', (e) => { if (e.persisted) void load(); });
-  window.addEventListener('pagehide', () => { if (order && from.get('paid') !== '1') { try { sessionStorage.setItem(`paid-${token}`, JSON.stringify({ paid: order.paid_cents, kind: order.kind })); } catch { /* private mode */ } } });
 })();
