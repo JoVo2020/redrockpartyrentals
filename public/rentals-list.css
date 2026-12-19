@@ -1,0 +1,69 @@
+/* ------------------------------------------------------------------
+   rentals-list.css: the Rentals page as one list. Links to each group stay
+   at the top, every group starts with a photo, and each item is a row with
+   a plus that becomes its quantity. The rows are easy-add.js cards.
+------------------------------------------------------------------- */
+.rl-chips { position: sticky; top: var(--rl-top, 0px); z-index: 800; background: #fff; border-bottom: 1px solid var(--border); }
+.rl-chips > div { display: flex; gap: 8px; max-width: 1180px; margin: 0 auto; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; }
+.rl-chips > div::-webkit-scrollbar { display: none; }
+.rl-chips a { flex: none; display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 20px; background: #f4efe9; color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.rl-chips a:hover { background: #ebe3d9; }
+.rl-chips a.is-on { background: var(--ink); color: #fff; }
+
+/* The same links as a bar of tabs that always fits the screen: a line under the group you are in */
+.rl-tabs > div { gap: 0; padding-block: 0; overflow: visible; }
+.rl-tabs a, .rl-tabs a:hover, .rl-tabs a.is-on { flex: 1 1 0; justify-content: center; height: 50px; padding: 0 4px; border-radius: 0; background: none; color: var(--ink); font-size: 15px; font-weight: 400; box-shadow: inset 0 -2px 0 transparent; }
+.rl-tabs a:hover { box-shadow: inset 0 -2px 0 var(--border); }
+.rl-tabs a.is-on { font-weight: 500; box-shadow: inset 0 -2px 0 #c9a96e; }
+@media (min-width: 900px) { .rl-tabs a, .rl-tabs a:hover, .rl-tabs a.is-on { flex: none; padding: 0 28px; font-size: 16px; } }
+
+.rl.rentals { max-width: 1180px; margin: 0 auto; padding: 0 16px 10px; }
+.rl-group { padding-top: 22px; }
+.rl-group + .rl-group { padding-top: 52px; scroll-margin-top: calc(var(--rl-top, 0px) + 23px); }
+.rl-group { scroll-margin-top: calc(var(--rl-top, 0px) + 56px); }
+.rl-band { position: relative; height: 140px; margin-bottom: 6px; overflow: hidden; }
+.rl-band img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rl-band h2 { position: absolute; left: 0; bottom: 0; margin: 0; padding: 8px 16px 4px 14px; background: #fff; color: var(--ink); font: 400 31px/1.15 var(--font-display); letter-spacing: 0; text-align: left; }
+
+/* Inside Linens: a small heading for each kind */
+.rl-sub { margin: 26px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--ink); font: 500 22px/1.2 var(--font-display); letter-spacing: 0; text-align: left; }
+.rl-band + .rl-sub { margin-top: 14px; }
+
+/* A row: picture, name and price, then the plus */
+.rl-rows .ea-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "pic name buy" "pic price buy"; column-gap: 14px; align-items: center; width: auto; min-height: 84px; padding: 10px 0; border-bottom: 1px solid var(--border); text-align: left; }
+.rl-rows .ea-item > a { display: contents; }
+.rl-rows .ea-item img { grid-area: pic; width: 64px; height: 64px; aspect-ratio: auto; }
+.rl-rows .ea-name { grid-area: name; align-self: end; margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; }
+.rl-rows .ea-price { grid-area: price; align-self: start; margin: 2px 0 0; font-size: 14px; }
+.rl-rows .ea-buy { grid-area: buy; margin: 0; }
+.rl-rows .ea-item:last-child { border-bottom: 0; }
+
+/* Plus: a quiet square. Its words are read out, not shown */
+.brand-page .rl-rows .ea-buy .rr-btn-addToCart { position: relative; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 12px; background: #f4efe9; color: transparent; font-size: 0; }
+.brand-page .rl-rows .ea-buy .rr-btn-addToCart::before { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--crimson); font: 400 26px/1 var(--font-body); }
+.brand-page .rl-rows .ea-buy .rr-btn-addToCart:hover { background: #ebe3d9; color: transparent; }
+.brand-page .rl-rows .ea-buy .rr-btn-addToCart:disabled { width: auto; height: auto; padding: 0; background: none; color: var(--muted); font-size: 13px; }
+.brand-page .rl-rows .ea-buy .rr-btn-addToCart:disabled::before { content: none; }
+
+/* Once added: the quantity, in red */
+.rl-rows .ea-buy .cart-qty { width: 116px; height: 48px; padding: 0; border: 0; border-radius: 12px; background: var(--crimson); overflow: hidden; }
+.brand-page .rl-rows .ea-buy .cart-qty button { width: 38px; color: #fff; -webkit-text-fill-color: #fff; font-size: 22px; }
+.brand-page .rl-rows .ea-buy .cart-qty button:hover { background: rgba(255,255,255,.12); }
+.rl-rows .ea-buy .cart-qty .cart-qty-input { flex: 1; width: 40px; min-width: 0; background: none; color: #fff; -webkit-text-fill-color: #fff; font-size: 17px; font-weight: 500; box-shadow: none; }
+.rl-rows .ea-buy .cart-qty .cart-qty-input.is-hinting, .rl-rows .ea-buy .cart-qty .cart-qty-input:focus { background: rgba(255,255,255,.2); box-shadow: none; }
+
+.rl .cta-button { margin-top: 34px; }
+
+@media (min-width: 900px) {
+  .rl-chips > div { padding-inline: 24px; }
+  .rl.rentals { padding-inline: 24px; }
+  .rl-group { padding-top: 34px; }
+  .rl-group + .rl-group { padding-top: 72px; scroll-margin-top: calc(var(--rl-top, 0px) + 3px); }
+  .rl-band { height: 190px; margin-bottom: 10px; }
+  .rl-rows .ea-item:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+  .rl-band h2 { padding: 12px 22px 6px 0; font-size: 34px; }
+  .rl-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .rl-rows .ea-item { grid-template-columns: 80px minmax(0, 1fr) auto; min-height: 100px; }
+  .rl-rows .ea-item img { width: 80px; height: 80px; }
+  .rl-rows .ea-name { font-size: 17px; }
+}
