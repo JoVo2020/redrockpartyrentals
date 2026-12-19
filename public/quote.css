@@ -1,0 +1,19 @@
+/* quote.css: what the customer's quote and order page adds to checkout.css. */
+.lead { padding: 12px 0 4px; color: var(--mute); font-size: 17px; }
+.lead + #order > .review-part:first-child { border-top: 0; }
+.quote-item { display: flex; align-items: center; gap: 14px; padding: 8px 0; }
+.quote-item img { width: 56px; height: 56px; object-fit: contain; flex: none; background: #fff; }
+.quote-item > span:nth-of-type(1) { flex: 1; }
+.quote-item small, .pay-part small { display: block; font-size: 14px; color: var(--mute); }
+.pay-part { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; }
+.pay-part + .pay-part { border-top: 1px solid var(--line); }
+.pay-part .is-late { color: var(--warn); font-weight: 700; }
+.held { margin-top: 14px; padding: 12px 15px; background: var(--soft); }
+.terms { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; line-height: 1.5; cursor: pointer; }
+.terms input { width: 24px; height: 24px; flex: none; accent-color: var(--act); }
+.terms a { color: var(--pop); text-underline-offset: 2px; }
+.pay-buttons { display: grid; gap: 12px; }
+.pay-buttons button { width: 100%; }
+.pay-error { margin-top: 12px; color: var(--warn); font-weight: 700; }
+.ask { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ask a { padding-inline: 8px; }
