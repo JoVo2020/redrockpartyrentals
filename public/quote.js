@@ -37,6 +37,7 @@
     expired: 'This quote has expired. Call, text or email us and we’ll send you a new one.',
     declined: 'This quote is closed. Call, text or email us if you’d like to book.',
     cancelled: 'This order was cancelled. Call, text or email us if you have questions.',
+    dates_missing: 'We still need to set your drop-off and pickup dates. Once that’s done, you can pay here.',
     details_missing: 'We still need to set your dates or address. Once that’s done, you can pay here.',
     not_enough_stock: 'Some of these items are no longer available on your dates. Contact us and we’ll work it out.',
     changed: 'This quote was just updated. Please check it again before you pay.',
