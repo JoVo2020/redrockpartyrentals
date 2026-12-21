@@ -45,6 +45,7 @@
     unavailable: 'We couldn’t open the payment page. You haven’t been charged. Please try again, or call us.',
     paid: 'This is already paid.',
     too_small: 'Please contact us about the last part of this payment.',
+    details_needed: 'Before you book, please fill in your details below.',
   };
 
   function schedule(which, name) {
@@ -103,6 +104,46 @@
 
   const say = (text) => { lead.textContent = text; lead.hidden = !text; };
 
+  // What the quote still needs from the customer (owner 2026-12-20): only those fields are asked for, and they are needed to book.
+  function details() {
+    const needs = order.needs || [];
+    if (order.status !== 'quote' || !needs.length) return null;
+    const error = el('p', { class: 'pay-error', role: 'alert', hidden: true });
+    const field = (id, label, attrs) => el('div', { class: 'form-group' }, el('label', { for: `d-${id}` }, label), el('input', { id: `d-${id}`, name: id, ...attrs }));
+    const form = el('form', { novalidate: true },
+      needs.includes('name') ? field('name', 'Your name', { type: 'text', autocomplete: 'name', maxlength: '120', required: true }) : null,
+      needs.includes('phone') ? field('phone', 'Phone', { type: 'tel', autocomplete: 'tel', maxlength: '40', required: true }) : null,
+      needs.includes('email') ? field('email', 'Email', { type: 'email', autocomplete: 'email', maxlength: '254', required: true }) : null,
+      needs.includes('address') ? [
+        el('p', { class: 'held' }, 'Where should we deliver?'),
+        field('street', 'Street address', { type: 'text', autocomplete: 'address-line1', maxlength: '200', required: true }),
+        field('unit', 'Apt, suite or gate code (optional)', { type: 'text', autocomplete: 'address-line2', maxlength: '40' }),
+        field('city', 'City', { type: 'text', autocomplete: 'address-level2', maxlength: '80', required: true }),
+        field('state', 'State', { type: 'text', autocomplete: 'address-level1', maxlength: '40', required: true, value: 'NV' }),
+        field('postal_code', 'ZIP code', { type: 'text', autocomplete: 'postal-code', inputmode: 'numeric', maxlength: '10', required: true }),
+      ] : null,
+      el('button', { type: 'submit', class: 'continue-btn' }, 'Save my details'), error);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); error.hidden = true;
+      const sent = {};
+      for (const input of form.querySelectorAll('input')) sent[input.name] = input.value.trim();
+      const wrong = needs.includes('name') && sent.name.length < 2 ? 'Please enter your name.'
+        : needs.includes('phone') && sent.phone.replace(/\D/g, '').length < 7 ? 'Please enter a phone number we can reach you at.'
+          : needs.includes('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sent.email) ? 'Please check your email address.'
+            : needs.includes('address') && (!sent.street || !sent.city || !sent.state) ? 'Please enter the full delivery address.'
+              : needs.includes('address') && !/^[0-9]{5}(-[0-9]{4})?$/.test(sent.postal_code) ? 'Please check the ZIP code.' : '';
+      if (wrong) { error.textContent = wrong; error.hidden = false; return; }
+      const button = form.querySelector('button'); button.disabled = true; button.textContent = 'Saving…';
+      let answer;
+      try { answer = await ask({ action: 'details', details: sent }); } catch { answer = { ok: false, reason: 'unavailable' }; }
+      button.disabled = false; button.textContent = 'Save my details';
+      if (answer.ok) { await load(); say('Thank you! You can book below.'); return; }
+      error.textContent = answer.reason === 'invalid' ? 'Something doesn’t look right. Please check what you entered.' : answer.reason === 'busy' ? WHY.busy : answer.reason === 'closed' ? 'This quote can’t be changed anymore. Please call us.' : WHY.unavailable;
+      error.hidden = false;
+    });
+    return el('section', { class: 'review-part' }, el('h2', {}, 'Your details'), form);
+  }
+
   function show() {
     const quote = order.kind === 'quote';
     const first = (order.customer_name || '').trim().split(/\s+/)[0] || '';
@@ -112,7 +153,7 @@
     const open = !order.blocked;
     if (justPaid) say(`Thank you${first ? `, ${first}` : ''}! We received your payment.${order.left_cents ? ` ${money(order.left_cents)} is left. Use this same link to pay it.` : ''}`);
     else if (from.get('back') === '1' && open) say('You haven’t been charged. You can pay whenever you’re ready.');
-    else if (!open) say(quote || order.blocked !== 'paid' ? WHY[order.blocked] || WHY.unavailable : `Hi ${first || 'there'}, this order is paid in full. Thank you!`);
+    else if (!open) say(order.blocked === 'details_needed' ? `Hi${first ? ` ${first}` : ''}, here is your quote. ${WHY.details_needed}` : quote || order.blocked !== 'paid' ? WHY[order.blocked] || WHY.unavailable : `Hi ${first || 'there'}, this order is paid in full. Thank you!`);
     else if (quote) say(`Hi ${first || 'there'}, here is your quote. Look it over, then book it below.`);
     else say(`Hi ${first || 'there'}, ${money(order.left_cents)} is left on your order.`);
 
@@ -136,6 +177,7 @@
         order.paid_cents > 0 && order.left_cents ? line('Left to pay', money(order.left_cents)) : null,
         quote && open && order.valid_until ? el('p', { class: 'held' }, `This quote is good until ${day(order.valid_until, true)}.`) : null),
       payments(),
+      details(),
       open ? pay() : null,
       contact(),
     ].filter(Boolean));
