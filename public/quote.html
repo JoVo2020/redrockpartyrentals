@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- The customer's own page for a quote or order from Party Rentals OS. No tag manager or source tracking here on purpose:
+       the address of this page is private to the customer. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Your Quote | Red Rock Party Rentals</title>
+  <link rel="stylesheet" href="/checkout.css" />
+  <link rel="stylesheet" href="/quote.css" />
+  <link rel="icon" href="/images/other-assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/images/other-assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/other-assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/other-assets/apple-touch-icon.png">
+</head>
+
+<body data-page="quote">
+
+  <header class="site-head site-head--slim">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/images/logo/rrpr-primary.svg" alt="" width="44" height="44" />
+        <span>Red Rock Party Rentals</span>
+      </a>
+      <div class="head-tools">
+        <a href="tel:+17027062455"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg><span>702-706-2455</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="checkout-title" id="title" tabindex="-1">Loading…</h1>
+    <div class="checkout-container">
+      <p class="lead" id="lead" role="status"></p>
+      <div id="order"></div>
+      <noscript><p>Please turn on JavaScript to see your quote, or call 702-706-2455.</p></noscript>
+    </div>
+  </main>
+
+  <script src="/quote.js"></script>
+  <script src="/site-footer.js" data-variant="slim"></script>
+</body>
+</html>

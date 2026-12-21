@@ -475,8 +475,18 @@ window.addEventListener('pageshow', (e) => {
   if (e.persisted && payInProgress) setPayBusy(false);
 });
 
+// Ticking the box to agree takes its reminder away
+document.addEventListener('change', (e) => {
+  const error = document.getElementById('agreeError');
+  if (e.target.id === 'agree' && e.target.checked && error) error.hidden = true;
+});
+
 async function payNow() {
 	if (payInProgress) return;
+	// The box to agree to the Rental Policy and Terms of Service must be ticked first, as on the quote page
+	const agree = document.getElementById('agree'), agreeError = document.getElementById('agreeError');
+	if (agreeError) agreeError.hidden = !agree || agree.checked;
+	if (agree && !agree.checked) { agree.focus(); return; }
 	setPayBusy(true);
 	
 	const notesInput = document.getElementById('notes');
