@@ -115,7 +115,7 @@
       needs.includes('phone') ? field('phone', 'Phone', { type: 'tel', autocomplete: 'tel', maxlength: '40', required: true }) : null,
       needs.includes('email') ? field('email', 'Email', { type: 'email', autocomplete: 'email', maxlength: '254', required: true }) : null,
       needs.includes('address') ? [
-        el('p', { class: 'held' }, 'Where should we deliver?'),
+        el('p', {}, el('strong', {}, 'Where should we deliver?')),
         field('street', 'Street address', { type: 'text', autocomplete: 'address-line1', maxlength: '200', required: true }),
         field('unit', 'Apt, suite or gate code (optional)', { type: 'text', autocomplete: 'address-line2', maxlength: '40' }),
         field('city', 'City', { type: 'text', autocomplete: 'address-level2', maxlength: '80', required: true }),
