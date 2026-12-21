@@ -70,7 +70,8 @@
 
 	<!-- <div class="checking-availability-message">Payment via cash or Zelle due at time of drop off.</div> -->
 
-	<p class="pay-terms">By paying, you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/rental-policy.html" target="_blank" rel="noopener">Rental Policy</a>.</p>
+	<label class="terms"><input type="checkbox" id="agree"><span>I agree to the <a href="/rental-policy.html" target="_blank" rel="noopener">Rental Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a>.</span></label>
+	<p class="pay-error" id="agreeError" role="alert" hidden>Please tick the box to agree first.</p>
 
 	<div class="button-row">
 		<button class="back-btn2" onclick="goBackToCheckoutDeliveryPage()">Back</button>

@@ -103,6 +103,12 @@ body > .summary { max-width: 648px; width: calc(100% - 32px); margin: 0 auto 24p
 .pay-spinner { width: 18px; height: 18px; margin-right: 10px; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: pay-spin .8s linear infinite; }
 @keyframes pay-spin { to { transform: rotate(360deg); } }
 .pay-terms { font-size: 16px; }
+/* The box to agree, as on the quote page */
+.terms { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; font-size: 16px; line-height: 1.5; cursor: pointer; }
+.terms input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--act); }
+.terms a { color: var(--pop); text-underline-offset: 2px; }
+.pay-error { margin: 0 0 12px; color: var(--warn); font-weight: 700; }
+.pay-error[hidden] { display: none; }
 .pay-terms a { font-weight: 700; }
 .summary-line, .cart-row { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; }
 .summary-line.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; font-size: 22px; font-weight: 800; }
