@@ -382,13 +382,18 @@ function appCheckoutUrl() {
   return live ? APP_CHECKOUT_URLS.production : APP_CHECKOUT_URLS.development;
 }
 
-// Party Rentals OS booking API (owner 2026-12-22, step 2): every address but the live site books through the booking API, which
-// works out the prices itself (the browser sends no prices) and answers with Stripe's page as before. The live site keeps
-// website-checkout until it moves over.
+// Party Rentals OS booking API (owner 2026-12-22, step 3): Pay goes through the booking API, which works out the prices itself
+// (the browser sends no prices) and answers with Stripe's page as before: the live site with Red Rock's site key on the production
+// app, every other address with the test company's key on the development app. To go back to the website-checkout link, set
+// USE_BOOKING_API to false.
+const USE_BOOKING_API = true;
 const BOOKING_API = (() => {
+  if (!USE_BOOKING_API) return null;
   const host = window.location.hostname;
   const live = host === 'redrockpartyrentals.com' || host === 'www.redrockpartyrentals.com';
-  return live ? null : { url: 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/booking-api/v1/book', site: 'site_d6333ece1c2945de99024cb310d98583' };
+  return live
+    ? { url: 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/booking-api/v1/book', site: 'site_9696a90318e94d85ad9bbf08b860e7c6' }
+    : { url: 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/booking-api/v1/book', site: 'site_d6333ece1c2945de99024cb310d98583' };
 })();
 
 // The same booking for the booking API: no prices, items by their website id.

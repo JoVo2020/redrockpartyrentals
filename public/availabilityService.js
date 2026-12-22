@@ -17,10 +17,13 @@ window.AvailabilityService = (function () {
   const AVAILABILITY_ENDPOINT = LIVE_SITE
     ? 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/website-availability'
     : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/website-availability';
-  // Party Rentals OS booking API (owner 2026-12-22, step 2): every address but the live site asks the booking API with the
-  // company's site key (public: it only names the company). The live site keeps the website-availability link until it moves over.
-  const BOOKING_API = LIVE_SITE ? null : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/booking-api/v1';
-  const SITE_KEY = 'site_d6333ece1c2945de99024cb310d98583';
+  // Party Rentals OS booking API (owner 2026-12-22, step 3): the live site asks the production booking API with Red Rock's site
+  // key, every other address the development one with its test company's key (keys are public: they only name the company).
+  // If the booking API does not answer, the website-availability link above answers instead, as before.
+  const BOOKING_API = LIVE_SITE
+    ? 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/booking-api/v1'
+    : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/booking-api/v1';
+  const SITE_KEY = LIVE_SITE ? 'site_9696a90318e94d85ad9bbf08b860e7c6' : 'site_d6333ece1c2945de99024cb310d98583';
 
   // The booking API's catalog and availability, in the form the old link answers (so nothing else on the site changes).
   async function fetchFromBookingApi(start, end) {
@@ -218,13 +221,15 @@ window.AvailabilityService = (function () {
       `${AVAILABILITY_ENDPOINT}?start_date=${start}&end_date=${end}`;
 
     inflightKey = key;
-    const promise = (BOOKING_API ? fetchFromBookingApi(start, end) : fetch(url)
+    const fromOldLink = () => fetch(url)
       .then(res => {
         if (!res.ok) {
           throw new Error('Availability request failed');
         }
         return res.json();
-      }))
+      });
+    const promise = fetchFromBookingApi(start, end)
+      .catch(err => { console.warn('Booking API did not answer; using the availability link.', err); return fromOldLink(); })
       .finally(() => {
         if (inflightPromise === promise) inflightPromise = null;
       });
