@@ -17,6 +17,31 @@ window.AvailabilityService = (function () {
   const AVAILABILITY_ENDPOINT = LIVE_SITE
     ? 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/website-availability'
     : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/website-availability';
+  // Party Rentals OS booking API (owner 2026-12-22, step 2): every address but the live site asks the booking API with the
+  // company's site key (public: it only names the company). The live site keeps the website-availability link until it moves over.
+  const BOOKING_API = LIVE_SITE ? null : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/booking-api/v1';
+  const SITE_KEY = 'site_d6333ece1c2945de99024cb310d98583';
+
+  // The booking API's catalog and availability, in the form the old link answers (so nothing else on the site changes).
+  async function fetchFromBookingApi(start, end) {
+    const get = (path) => fetch(`${BOOKING_API}/${path}`).then(res => {
+      if (!res.ok) throw new Error('Availability request failed');
+      return res.json();
+    });
+    const [catalog, left] = await Promise.all([
+      get(`catalog?site=${SITE_KEY}`),
+      get(`availability?site=${SITE_KEY}&start_date=${start}&end_date=${end}`)
+    ]);
+    const available = {};
+    left.items.forEach(i => { available[i.id] = i.available; });
+    return {
+      success: catalog.ok && left.ok, start_date: left.start_date, end_date: left.end_date,
+      items: catalog.items.map(i => ({
+        item_id: i.id, product_id: i.id, item_name: i.name, item_description: i.description || '', category: i.category,
+        image: i.image || '', rental_price: i.price_cents / 100, available_qty: available[i.id] ?? 0
+      }))
+    };
+  }
 
 
   let inflightPromise = null;
@@ -193,13 +218,13 @@ window.AvailabilityService = (function () {
       `${AVAILABILITY_ENDPOINT}?start_date=${start}&end_date=${end}`;
 
     inflightKey = key;
-    const promise = fetch(url)
+    const promise = (BOOKING_API ? fetchFromBookingApi(start, end) : fetch(url)
       .then(res => {
         if (!res.ok) {
           throw new Error('Availability request failed');
         }
         return res.json();
-      })
+      }))
       .finally(() => {
         if (inflightPromise === promise) inflightPromise = null;
       });

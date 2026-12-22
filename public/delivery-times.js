@@ -11,6 +11,10 @@ window.DeliveryTimes = (function () {
   const ENDPOINT = LIVE_SITE
     ? 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/website-availability'
     : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/website-availability';
+  // Party Rentals OS booking API (owner 2026-12-22, step 2): every address but the live site asks the booking API with the
+  // company's site key (public: it only names the company). The live site keeps the website-availability link until it moves over.
+  const BOOKING_API = LIVE_SITE ? null : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/booking-api/v1';
+  const SITE_KEY = 'site_d6333ece1c2945de99024cb310d98583';
   const KEEP_MS = 5 * 60 * 1000; // ask again after this; checkout always checks once more
   const asked = {};              // event date -> { at, answer }
 
@@ -23,7 +27,9 @@ window.DeliveryTimes = (function () {
   function ask(eventDate) {
     const old = asked[eventDate];
     if (old && Date.now() - old.at < KEEP_MS) return old.answer;
-    const answer = fetch(`${ENDPOINT}?event_date=${encodeURIComponent(eventDate)}`, { cache: 'no-store' })
+    const answer = fetch(BOOKING_API
+        ? `${BOOKING_API}/delivery-times?site=${SITE_KEY}&event_date=${encodeURIComponent(eventDate)}`
+        : `${ENDPOINT}?event_date=${encodeURIComponent(eventDate)}`, { cache: 'no-store' })
       .then(res => { if (!res.ok) throw new Error(`Delivery times failed: ${res.status}`); return res.json(); });
     asked[eventDate] = { at: Date.now(), answer };
     answer.catch(() => { delete asked[eventDate]; });
