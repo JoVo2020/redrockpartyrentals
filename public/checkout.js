@@ -382,6 +382,35 @@ function appCheckoutUrl() {
   return live ? APP_CHECKOUT_URLS.production : APP_CHECKOUT_URLS.development;
 }
 
+// Party Rentals OS booking API (owner 2026-12-22, step 3): Pay goes through the booking API, which works out the prices itself
+// (the browser sends no prices) and answers with Stripe's page as before: the live site with Red Rock's site key on the production
+// app, every other address with the test company's key on the development app. To go back to the website-checkout link, set
+// USE_BOOKING_API to false.
+const USE_BOOKING_API = true;
+const BOOKING_API = (() => {
+  if (!USE_BOOKING_API) return null;
+  const host = window.location.hostname;
+  const live = host === 'redrockpartyrentals.com' || host === 'www.redrockpartyrentals.com';
+  return live
+    ? { url: 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/booking-api/v1/book', site: 'site_9696a90318e94d85ad9bbf08b860e7c6' }
+    : { url: 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/booking-api/v1/book', site: 'site_d6333ece1c2945de99024cb310d98583' };
+})();
+
+// The same booking for the booking API: no prices, items by their website id.
+function buildBookingApiPayload(old) {
+  return {
+    site: BOOKING_API.site,
+    customer: old.customer,
+    address: old.address,
+    event_date: old.check_times_for,
+    dropoff: old.dropoff,
+    pickup: old.pickup,
+    items: old.items.map((i) => ({ id: i.website_product_id, quantity: i.quantity })),
+    notes: old.notes,
+    source: old.source,
+  };
+}
+
 // The day the customer picked, wherever they are: the stored moment is midnight on their own clock
 function localDay(isoStr) {
   const d = new Date(isoStr);
@@ -510,13 +539,13 @@ async function payNow() {
     }
 
     const response = await fetch(
-      appCheckoutUrl(),
+      BOOKING_API ? BOOKING_API.url : appCheckoutUrl(),
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(BOOKING_API ? buildBookingApiPayload(payload) : payload)
       }
     );
 
@@ -524,7 +553,15 @@ async function payNow() {
       const refusal = await response.json().catch(() => null);
       if (refusal?.error === 'not_enough_stock') {
         setPayBusy(false);
-        handleNotEnoughStock(refusal.items);
+        handleNotEnoughStock(refusal.items || refusal.short);
+        return;
+      }
+      if (refusal?.error === 'items_unknown' || refusal?.error === 'outside_area') {
+        setPayBusy(false);
+        alert(refusal.error === 'outside_area'
+          ? 'Sorry, that address is outside our delivery area. Please call or email us and we’ll see what we can do.'
+          : 'Sorry, something in your cart is no longer available online. We’ll take you back to your cart.');
+        if (refusal.error === 'items_unknown') window.location.href = '/book';
         return;
       }
       if (refusal?.error === 'times_unavailable') {
@@ -539,6 +576,12 @@ async function payNow() {
     }
 
     const data = await response.json();
+
+    // Booking API: a company that doesn't take payment now answers "booked" or "requested" instead of a payment page.
+    if (data.next === 'booked' || data.next === 'requested') {
+      window.location.href = '/thank-you';
+      return;
+    }
 
     if (!data.url) {
       throw new Error("Stripe checkout URL missing");

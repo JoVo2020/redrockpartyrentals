@@ -17,6 +17,34 @@ window.AvailabilityService = (function () {
   const AVAILABILITY_ENDPOINT = LIVE_SITE
     ? 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/website-availability'
     : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/website-availability';
+  // Party Rentals OS booking API (owner 2026-12-22, step 3): the live site asks the production booking API with Red Rock's site
+  // key, every other address the development one with its test company's key (keys are public: they only name the company).
+  // If the booking API does not answer, the website-availability link above answers instead, as before.
+  const BOOKING_API = LIVE_SITE
+    ? 'https://ozpbedbceaepqkybinix.supabase.co/functions/v1/booking-api/v1'
+    : 'https://bqthzydzjryzsaxhagwa.supabase.co/functions/v1/booking-api/v1';
+  const SITE_KEY = LIVE_SITE ? 'site_9696a90318e94d85ad9bbf08b860e7c6' : 'site_d6333ece1c2945de99024cb310d98583';
+
+  // The booking API's catalog and availability, in the form the old link answers (so nothing else on the site changes).
+  async function fetchFromBookingApi(start, end) {
+    const get = (path) => fetch(`${BOOKING_API}/${path}`).then(res => {
+      if (!res.ok) throw new Error('Availability request failed');
+      return res.json();
+    });
+    const [catalog, left] = await Promise.all([
+      get(`catalog?site=${SITE_KEY}`),
+      get(`availability?site=${SITE_KEY}&start_date=${start}&end_date=${end}`)
+    ]);
+    const available = {};
+    left.items.forEach(i => { available[i.id] = i.available; });
+    return {
+      success: catalog.ok && left.ok, start_date: left.start_date, end_date: left.end_date,
+      items: catalog.items.map(i => ({
+        item_id: i.id, product_id: i.id, item_name: i.name, item_description: i.description || '', category: i.category,
+        image: i.image || '', rental_price: i.price_cents / 100, available_qty: available[i.id] ?? 0
+      }))
+    };
+  }
 
 
   let inflightPromise = null;
@@ -193,13 +221,15 @@ window.AvailabilityService = (function () {
       `${AVAILABILITY_ENDPOINT}?start_date=${start}&end_date=${end}`;
 
     inflightKey = key;
-    const promise = fetch(url)
+    const fromOldLink = () => fetch(url)
       .then(res => {
         if (!res.ok) {
           throw new Error('Availability request failed');
         }
         return res.json();
-      })
+      });
+    const promise = fetchFromBookingApi(start, end)
+      .catch(err => { console.warn('Booking API did not answer; using the availability link.', err); return fromOldLink(); })
       .finally(() => {
         if (inflightPromise === promise) inflightPromise = null;
       });
