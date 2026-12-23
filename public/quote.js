@@ -165,7 +165,7 @@
     if (justPaid) say(`Thank you${first ? `, ${first}` : ''}! We received your payment.${order.left_cents ? ` ${money(order.left_cents)} is left. Use this same link to pay it.` : ''}`);
     else if (from.get('back') === '1' && open) say('You haven’t been charged. You can pay whenever you’re ready.');
     else if (!open) say(quote || order.blocked !== 'paid' ? WHY[order.blocked] || WHY.unavailable : `Hi ${first || 'there'}, this order is paid in full. Thank you!`);
-    else if (quote) say(`Hi ${first || 'there'}, here is your quote. Look it over, then book it below.`);
+    else if (quote) say(`Hi ${first || 'there'}, your quote is ready for review. Once you’ve looked it over, please finalize your booking below.`);
     else say(`Hi ${first || 'there'}, ${money(order.left_cents)} is left on your order.`);
 
     const address = [[order.street, order.unit].filter(Boolean).join(' '), [order.city, [order.state, order.postal_code].filter(Boolean).join(' ')].filter(Boolean).join(', ')].filter(Boolean);
