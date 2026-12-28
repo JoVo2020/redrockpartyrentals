@@ -86,6 +86,7 @@ async function loadInventory() {
     // -------------------------
     // 3️⃣ Render inventory
     // -------------------------
+    await window.PRODUCT_DATA_READY; // which items are sizes of another (from the app, product_data.js)
     renderInventory(Object.values(availability));
 
     loadingEl.style.display = 'none';
@@ -118,7 +119,7 @@ function renderInventory(items) {
     .forEach(grid => grid.innerHTML = '');
   EasyAdd.clear();
 
-  // Products flagged HideFromListings in product_data.js (e.g. alternate sizes)
+  // Items not listed on their own (a size of another item), from the app (product_data.js)
   const hiddenIds = new Set(
     (window.PRODUCT_DATA || [])
       .filter(p => p.HideFromListings)
