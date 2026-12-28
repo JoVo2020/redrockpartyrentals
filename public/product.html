@@ -158,7 +158,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ----------------------------
   // STATIC PRODUCT DATA
   // ----------------------------
-	const item = window.PRODUCT_DATA.find(
+	// The items come from the app (product_data.js); wait for the list.
+	const item = (await window.PRODUCT_DATA_READY).find(
 	  p => p.Product_ID === productId
 	);
 	

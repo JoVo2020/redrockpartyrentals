@@ -147,7 +147,8 @@
 
 <script>
 // The whole list on one page, in groups, each with a photo; the links at the top jump to a group
-(function () {
+// (the items come from the app, product_data.js: wait for the list)
+(async function () {
   const chair = p => (p.category_tags || []).includes("tac-cat-chairs") || /chair|stool|bench/i.test(p["Item Name"]);
   const tagged = (p, t) => (p.category_tags || []).includes(t);
   // the small headings inside a group, in order, and which one an item goes under
@@ -164,7 +165,7 @@
     { id: "extras",  title: "Extras",           kinds: EXTRAS }
   ];
   const list = document.getElementById("rlList"), chips = document.querySelector("#rlChips div"), end = list.firstElementChild;
-  const all = window.PRODUCT_DATA.filter(p => !p.HideFromListings);
+  const all = (await window.PRODUCT_DATA_READY).filter(p => !p.HideFromListings);
   GROUPS.forEach(g => {
     const own = all.filter(g.has || (p => g.kinds.includes(kind(p))));
     if (!own.length) return;
@@ -230,6 +231,9 @@
     requestAnimationFrame(step);
   });
   mark();
+  // the groups appear after the page has opened, so a link to one (/rentals#chairs) goes there now
+  const opened = location.hash && document.getElementById(location.hash.slice(1));
+  if (opened) opened.scrollIntoView();
 })();
 EasyAdd.useDate(document.getElementById("dateLine"));
 

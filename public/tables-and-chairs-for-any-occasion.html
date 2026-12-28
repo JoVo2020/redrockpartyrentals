@@ -191,11 +191,11 @@
 	<script src="/book-now-component.js"></script>
 	<script src="/delivery-times.js"></script>
 	<script>
-	(function () {
-	  // Which items show here: category_tags in product_data.js
+	(async function () {
+	  // Which items show here: their tags (category_tags) from the app (product_data.js); wait for the list
 	  const PAGE = "tables-and-chairs-for-any-occasion";
 	  const has = (p, tag) => Array.isArray(p.category_tags) && p.category_tags.includes(tag);
-	  const all = window.PRODUCT_DATA;
+	  const all = await window.PRODUCT_DATA_READY;
 	  const main = all.filter(p => has(p, PAGE));
 	  const linens = all.filter(p => has(p, PAGE + "-linens"));
 	  const extras = all.filter(p => has(p, PAGE + "-extras"));
@@ -363,6 +363,9 @@
 	  };
 	  window.addEventListener("scroll", here, { passive: true });
 	  here();
+	  // the items appear after the page has opened, so a link to a section goes there now
+	  const opened = location.hash && document.getElementById(location.hash.slice(1));
+	  if (opened) opened.scrollIntoView();
 	})();
 	</script>
 <script src="/site-footer.js"></script>
