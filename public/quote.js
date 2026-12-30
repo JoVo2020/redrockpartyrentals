@@ -176,7 +176,9 @@
       order.held_until ? el('p', { class: 'held' }, `We’re holding these items for you until ${day(order.held_until)}.`) : null),
       part('Delivery', order.event_date ? el('div', { class: 'cart-row' }, el('span', {}, el('strong', {}, 'Event: '), day(order.event_date))) : null, schedule('dropoff', 'Drop-off'), schedule('pickup', 'Pickup')),
       order.show_address === false ? null : part('Address', address.length ? address.map((a) => el('div', {}, a)) : 'To be confirmed'),
-      order.notes ? part('Notes', el('div', { style: 'white-space: pre-line' }, order.notes)) : null,
+      // Notes for the customer, written by the company (Party Rentals OS, owner 2026-12-29), and the customer's own notes.
+      order.customer_note ? part('Notes from us', el('div', { style: 'white-space: pre-line' }, order.customer_note)) : null,
+      order.notes ? part('Your notes', el('div', { style: 'white-space: pre-line' }, order.notes)) : null,
       el('section', { class: 'review-part' },
         order.total_cents !== order.subtotal_cents || (order.adjustments || []).length ? line('Subtotal', money(order.subtotal_cents)) : null,
         order.delivery_fee_cents ? line('Delivery', money(order.delivery_fee_cents)) : null,
